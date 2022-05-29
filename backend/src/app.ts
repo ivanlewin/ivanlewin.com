@@ -6,4 +6,5 @@ const port = 3000;
 
 registerRoutes(app);
 
+// eslint-disable-next-line no-console
 app.listen(port, () => console.log(`Express is listening at http://localhost:${port}`));
