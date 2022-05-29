@@ -16,6 +16,8 @@ module.exports = {
   ],
   rules: {
     'import/extensions': 'off',
+    'max-len': 'off',
+    'no-console': 'off',
   },
   settings: {
     'import/resolver': {
