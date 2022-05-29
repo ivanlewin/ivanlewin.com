@@ -2,7 +2,7 @@
 import { Place } from './places';
 
 export type Package = {
-    trackingNumber: string;
+    trackingCode: string;
     sender?: string;
 };
 
