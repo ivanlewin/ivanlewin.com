@@ -1,1 +1,5 @@
-export const COURIERS = ['correo-argentino', 'andreani'] as const;
+export const COURIERS = {
+  'correo-argentino': 'Correo Argentino',
+  andreani: 'Andreani',
+  oca: 'OCA',
+} as const;

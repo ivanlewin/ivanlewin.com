@@ -1,11 +1,11 @@
 import axios from 'axios';
-import { COURIER } from '../../types/couriers';
+import { fetchPackageType } from '../../types/couriers';
 import {
   API_BASE, DESTINATIONS, PRODUCT_CODES, TRACKS,
 } from './constants';
 import { SHIPMENT_TYPE } from './types';
 
-export const fetchPackage = async (trackingCode: string, shipmentType: SHIPMENT_TYPE, courier: COURIER) => {
+export const fetchPackage: fetchPackageType = async (trackingCode, shipmentType) => {
   try {
     const track = TRACKS[shipmentType];
     const url = new URL(API_BASE + track);
