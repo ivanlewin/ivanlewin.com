@@ -4,7 +4,6 @@ export type RepeatString<S extends string, N extends number> =
     `${S}${RepeatString<S, Decrement[N]>}`;
 
 type TWO_DIGITS = RepeatString<`${number}`, 2>;
-type FOUR_DIGITS = RepeatString<`${number}`, 4>;
 type SIX_DIGITS = RepeatString<`${number}`, 6>;
 
 type ISO_DATE = `${TWO_DIGITS}-${TWO_DIGITS}-${TWO_DIGITS}`;
@@ -12,6 +11,3 @@ type ISO_TIME = `${TWO_DIGITS}:${TWO_DIGITS}:${TWO_DIGITS}.${SIX_DIGITS}Z`;
 export type ISO_DATETIME = `${ISO_DATE}T${ISO_TIME}`;
 
 export type EPOCH = RepeatString<`${number}`, 13>;
-
-export type DDMMYYYY = `${TWO_DIGITS}/${TWO_DIGITS}/${FOUR_DIGITS}`;
-export type YYYYMMDD = `${FOUR_DIGITS}/${TWO_DIGITS}/${TWO_DIGITS}`;
