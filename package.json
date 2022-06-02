@@ -3,8 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/app.js",
+  "engines": {
+    "node": "16.15.0",
+    "npm": "8.5.5"
+  },
   "scripts": {
-    "start": "tsc && node dist/app.js",
+    "build": "tsc",
+    "postinstall": "npm run build",
+    "start": "node dist/app.js",
     "lint": "eslint . --ext .ts",
     "compile": "tsc && node dist/app.js || exit 1",
     "dev": "nodemon -e ts --exec \"npm run compile\"",

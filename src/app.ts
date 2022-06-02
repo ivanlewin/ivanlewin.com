@@ -9,4 +9,4 @@ app.use(cors());
 registerRoutes(app);
 
 // eslint-disable-next-line no-console
-app.listen(port, () => console.log(`Express is listening at http://localhost:${port}`));
+app.listen(port, () => console.log(`Express is listening at port ${port}`));
