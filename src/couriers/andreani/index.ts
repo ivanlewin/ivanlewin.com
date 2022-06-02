@@ -13,16 +13,18 @@ const buildURL = (trackingCode: string, trazas?: boolean): string => {
 
 export const fetchPackage: fetchPackageType = async (trackingCode) => {
   try {
-    // const endpoint = buildURL(trackingCode);
-    // const response = await axios.get<ShipmentResponse>(endpoint);
-    // const { data } = response;
-    // console.log(data);
+    const endpoint = buildURL(trackingCode);
+    const response = await axios.get<ShipmentResponse>(endpoint);
+    const { data } = response;
 
     const tracesEndpoint = buildURL(trackingCode, true);
     const tracesResponse = await axios.get<ShipmentResponse>(tracesEndpoint);
     const { data: traces } = tracesResponse;
-    // console.log(traces);
-    return traces;
+
+    return {
+      data,
+      traces,
+    };
   } catch (error) {
     console.error(error);
     return null;
