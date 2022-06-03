@@ -1,10 +1,48 @@
-import { useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+
+const COURIERS = {
+    'correo-argentino': 'Correo Argentino',
+    andreani: 'Andreani',
+    oca: 'OCA',
+} as const;
+
+type COURIER = keyof typeof COURIERS;
 
 const Form = (): JSX.Element => {
 
     const [courier, setCourier] = useState('');
     const [trackingCode, setTrackingCode] = useState('');
+    const [shipmentType, setShipmentType] = useState('');
+
+    const shipmentTypeMap = {
+        'correo-argentino': [
+            'NACIONAL_NACIONAL_PLUS',
+            'NACIONAL_NACIONAL_REGULAR',
+            'NACIONAL_INTERNACIONAL',
+            'INTERNACIONAL_NACIONAL',
+            'DNI',
+            'PASAPORTE',
+            'ECOMMERCE',
+            'MERCADOLIBRE'
+        ],
+        andreani: [],
+        oca: [
+            'PAQUETE',
+            'ENTRADA_A_ESPECTACULO',
+            'DNI_PASAPORTE',
+            'TARJETA_OCA_GEO',
+            'TARJETA_SUBE',
+            'POSTAL',
+            'CARTADOCUMENTO_TELEGRMA_CONFRONTE',
+        ]
+    };
+
+    useEffect(() => {
+        setShipmentType('');
+    }, [courier]);
+
+    const shipmentTypeOptions = COURIERS.hasOwnProperty(courier) ? shipmentTypeMap[(courier as COURIER)] : [];
 
     const handleCourierChange = (event: React.ChangeEvent<HTMLSelectElement>): void => {
         event.preventDefault();
@@ -16,6 +54,11 @@ const Form = (): JSX.Element => {
         event.stopPropagation();
         setTrackingCode(event.target.value);
     };
+    const handleShipmentTypeChange = (event: React.ChangeEvent<HTMLSelectElement>): void => {
+        event.preventDefault();
+        event.stopPropagation();
+        setShipmentType(event.target.value);
+    };
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>): Promise<void> => {
         event.preventDefault();
@@ -24,6 +67,7 @@ const Form = (): JSX.Element => {
         const url = new URL('http://localhost:3000/shipment-status');
         url.searchParams.append('courier', courier);
         url.searchParams.append('trackingCode', trackingCode);
+        url.searchParams.append('shipmentType', shipmentType);
         try {
             const response = await axios.get(url.toString());
             console.log(response);
@@ -33,21 +77,49 @@ const Form = (): JSX.Element => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className='text-gray-200'>
-            <label>
-                Courier
-                <select className='text-black' required id="lang" onChange={handleCourierChange} value={courier}>
-                    <option value='' disabled>-- Couriers --</option>
-                    <option value='correo-argentino'>Correo Argentino</option>
-                    <option value='andreani'>Andreani</option>
-                    <option value='oca'>OCA</option>
-                </select>
-            </label>
-            <label>
-                Número de seguimiento
-                <input required value={trackingCode} onChange={handleTrackingCodeChange} />
-            </label>
-            <button type='submit'>Buscar</button>
+        <form onSubmit={handleSubmit} >
+            <div className='flex flex-col items-center text-gray-200'>
+                <label>
+                    Courier
+                    <select
+                        required
+                        value={courier}
+                        onChange={handleCourierChange}
+                        className='ml-4 text-black'
+                    >
+                        <option disabled value='' >-- Couriers --</option>
+                        {Object.entries(COURIERS).map(([value, label]) => (
+                            <option key={value} value={value}>{label}</option>
+                        ))}
+                    </select>
+                </label>
+                {shipmentTypeOptions.length > 0 ? (
+                    <label>
+                        Tipo de envío
+                        <select
+                            required
+                            value={shipmentType}
+                            onChange={handleShipmentTypeChange}
+                            className='ml-4 text-black'
+                        >
+                            <option disabled value='' >-- Tipos de envío --</option>
+                            {shipmentTypeOptions.map((opt) => (
+                                <option key={opt} value={opt}>{opt}</option>
+                            ))}
+                        </select>
+                    </label>
+                ) : null}
+                <label>
+                    Número de seguimiento
+                    <input
+                        required
+                        value={trackingCode}
+                        onChange={handleTrackingCodeChange}
+                        className='ml-4 text-black'
+                    />
+                </label>
+                <button type='submit'>Buscar</button>
+            </div>
         </form>
     );
 };
