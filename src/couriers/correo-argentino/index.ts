@@ -1,12 +1,21 @@
 import axios from 'axios';
 import { fetchPackageType } from '../../types/couriers';
 import {
-  API_BASE, DESTINATIONS, PRODUCT_CODES, TRACKS,
+  API_BASE, DESTINATIONS, MERCADOLIBRE_HTML_BASE, PRODUCT_CODES, TRACKS,
 } from './constants';
 import { SHIPMENT_TYPE } from './types';
+import { parseMercadolibreHTMLTable } from './utils';
 
 export const fetchPackage: fetchPackageType = async (trackingCode, shipmentType) => {
   try {
+    if (shipmentType === 'MERCADOLIBRE') {
+      const url = new URL(MERCADOLIBRE_HTML_BASE);
+      url.searchParams.append('id', trackingCode);
+      const { data: page } = await axios.get(url.toString());
+      const data = parseMercadolibreHTMLTable(page);
+      return data;
+    }
+
     const track = TRACKS[shipmentType];
     const url = new URL(API_BASE + track);
 
@@ -16,13 +25,11 @@ export const fetchPackage: fetchPackageType = async (trackingCode, shipmentType)
     url.searchParams.append('destination', DESTINATIONS[shipmentType]);
     url.searchParams.append('product_code', productCode);
     url.searchParams.append('id_shipping', trackingNumber);
-    console.log(url);
     const response = await axios.get(url.toString());
-    // console.log(response);
-    const { data } = response;
-    console.log('data', data);
+    return response;
   } catch (error) {
     console.error(error);
+    return null;
   }
 };
 

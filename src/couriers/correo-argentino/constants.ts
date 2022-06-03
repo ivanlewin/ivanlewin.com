@@ -1,6 +1,7 @@
 import { SHIPMENT_TYPE } from './types';
 
 export const API_BASE = 'https://api.correoargentino.com.ar/backendappcorreo/api/api/shipping-tracking-';
+export const MERCADOLIBRE_HTML_BASE = 'https://www.correoargentino.com.ar/empresas/tyt/service.php?cliente=16276000';
 
 export const SHIPMENT_TYPES = [
   'NACIONAL_NACIONAL_PLUS',
