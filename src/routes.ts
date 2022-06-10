@@ -1,9 +1,7 @@
 import { Express } from 'express';
 import type { COURIER } from './types/couriers';
 import { COURIERS } from './couriers/constants';
-import type { SHIPMENT_TYPE } from './couriers/correo-argentino/types';
-import { SHIPMENT_TYPES } from './couriers/correo-argentino/constants';
-import fetchMap from './couriers';
+import { fetch, SHIPMENT_TYPES } from './couriers';
 
 const registerRoutes = (app: Express) => {
   app.get('/', (req, res) => {
@@ -28,7 +26,7 @@ const registerRoutes = (app: Express) => {
     //   res.status(400).send('El tipo de envío (param:shipmentType) es requerido y no se encontró');
     //   return;
     // }
-    if (shipmentType && !SHIPMENT_TYPES.includes(shipmentType as any)) {
+    if (shipmentType && !SHIPMENT_TYPES[courier as COURIER].includes(shipmentType as any)) {
       res.status(400).send(`El tipo de envío (param:shipmentType) "${shipmentType}" es inválido`);
       return;
     }
@@ -43,8 +41,7 @@ const registerRoutes = (app: Express) => {
       return;
     }
 
-    const fetch = fetchMap[courier as COURIER];
-    const r = await fetch(trackingCode, shipmentType as SHIPMENT_TYPE);
+    const r = await fetch[courier as COURIER](trackingCode, shipmentType as any);
     res.json(r);
   });
 };
