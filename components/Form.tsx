@@ -70,7 +70,8 @@ const Form = (): JSX.Element => {
         url.searchParams.append('shipmentType', shipmentType);
         try {
             const response = await axios.get(url.toString());
-            console.log(response);
+            const { data } = response;
+            console.log(data);
         } catch (error) {
             console.error(error);
         }
@@ -83,6 +84,7 @@ const Form = (): JSX.Element => {
                     Courier
                     <select
                         required
+                        name='courier'
                         value={courier}
                         onChange={handleCourierChange}
                         className='ml-4 text-black'
@@ -98,6 +100,7 @@ const Form = (): JSX.Element => {
                         Tipo de envío
                         <select
                             required
+                            name='shipmentType'
                             value={shipmentType}
                             onChange={handleShipmentTypeChange}
                             className='ml-4 text-black'
@@ -113,6 +116,7 @@ const Form = (): JSX.Element => {
                     Número de seguimiento
                     <input
                         required
+                        name='trackingCode'
                         value={trackingCode}
                         onChange={handleTrackingCodeChange}
                         className='ml-4 text-black'
