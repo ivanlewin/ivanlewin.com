@@ -1,11 +1,22 @@
 import axios from 'axios';
+import dayjs from 'dayjs';
 import { fetchPackageType } from '../../types/couriers';
-import { ShipmentResponse } from './types';
+import { LogEstado, ShipmentResponse } from './types';
 import { API_BASE } from './constants';
+import { Response } from '../../types/packages';
 
 export const formatTrackingCode = (): string => '';
 
 export const validateTrackingCode = (): boolean => true;
+
+const getDatetime = (date: LogEstado['FechaCompleta']): string => {
+  const match = date.match(/\/Date\((\d+)\)\//);
+  const epoch = match[1];
+  if (epoch) {
+    return dayjs(parseInt(epoch, 10)).local().format();
+  }
+  throw new Error('Couldnt parse FechaCompletaa');
+};
 
 // method to generate the verification code for a given tracking code
 const getCV = ((trackingCode: string) => {
@@ -47,12 +58,32 @@ const buildURL = (trackingCode: string): string => {
   return url.toString();
 };
 
+const formatResponse = (response: ShipmentResponse): Response => ({
+  package: {
+    status: response.EnSeguimiento ? 'en-route' : 'delivered',
+    trackingCode: response.Envio.NumeroEnvio,
+    recipient: {
+      name: response.Envio.DestinatarioNombre,
+      address: response.Envio.DestinatarioDomicilio,
+    },
+    sender: {
+      name: response.Envio.RemitenteNombre,
+      address: response.Envio.RemitenteDomicilio,
+    },
+  },
+  history: response.LogEstados.map((log) => ({
+    status: log.Estado,
+    datetime: getDatetime(log.FechaCompleta),
+    event: log.Estado,
+  })),
+});
+
 export const fetchPackage: fetchPackageType = async (trackingCode) => {
   try {
     const endpoint = buildURL(trackingCode);
     const response = await axios.get<ShipmentResponse>(endpoint);
     const { data } = response;
-    return data;
+    return formatResponse(data);
   } catch (error) {
     console.error(error);
     return null;

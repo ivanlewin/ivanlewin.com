@@ -1,17 +1,33 @@
 /* eslint-disable import/no-unresolved */
 import { Place } from './places';
 
-export type Package = {
-    trackingCode: string;
-    sender?: string;
+type status = 'en-route' | 'delivered' | 'not-delivered' | 'unknown';
+
+type sender = {
+    name: string;
+    address?: string;
 };
 
-export type Trace = {
+type recipient = sender;
+
+export type Package = {
+    status: status;
+    trackingCode: string;
+    sender?: sender;
+    recipient?: recipient;
+};
+
+type History = {
     status: string;
-    event: string;
+    event?: string;
     datetime: string;
-    legend: string;
+    legend?: string;
     secondaryLegend?: string;
-    rectified: boolean;
-    location: Place;
+    rectified?: boolean;
+    location?: Place;
+};
+
+export type Response = {
+    package: Package;
+    history: History[];
 };

@@ -27,7 +27,7 @@ type Estados_LogEstado =
 type Estado_LogEstado = `${Extract<Estados_LogEstado, string>} - ${Sucursal}`;
 
 type Fecha = `${RepeatString<`${number}`, 2>}/${RepeatString<`${number}`, 2>}/${RepeatString<`${number}`, 4>}`;
-type LogEstado = {
+export type LogEstado = {
   Idestado: number;
   Estado: Estado_LogEstado;
   Fecha: Fecha;
