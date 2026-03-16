@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { categories } from "@/lib/nominees"
 import { usePredictions } from "@/hooks/use-predictions"
 import { useWinners } from "@/hooks/use-winners"
@@ -20,7 +19,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Award, RotateCcw, Settings, Share2, Copy, Check } from "lucide-react"
+import { Award, RotateCcw, Share2, Copy, Check } from "lucide-react"
 
 export function OscarBallot() {
   const { predictions, setPrediction, clearPrediction, clearAll, isLoaded } =
@@ -115,12 +114,7 @@ export function OscarBallot() {
                   </div>
                 </DialogContent>
               </Dialog>
-              <Link href="/admin">
-                <Button variant="outline" size="icon" className="h-9 w-9">
-                  <Settings className="h-4 w-4" />
-                  <span className="sr-only">Admin settings</span>
-                </Button>
-              </Link>
+              
               <ThemeToggle />
               {filledCount > 0 && (
                 <Button

@@ -8,12 +8,28 @@ import type { Category } from "@/lib/nominees"
 interface CategoryCardProps {
   category: Category
   selectedNominee: string | undefined
-  winner?: string | undefined
+  winner?: string | string[] | undefined
   onSelect: (nominee: string) => void
   onClear: () => void
   readOnly?: boolean
   comparisonNominee?: string | undefined
   comparisonName?: string
+}
+
+function isNomineeWinner(nominee: string, winner?: string | string[]): boolean {
+  if (!winner) return false
+  if (Array.isArray(winner)) {
+    return winner.includes(nominee)
+  }
+  return winner === nominee
+}
+
+function isPredictionCorrect(prediction: string | undefined, winner?: string | string[]): boolean {
+  if (!prediction || !winner) return false
+  if (Array.isArray(winner)) {
+    return winner.includes(prediction)
+  }
+  return winner === prediction
 }
 
 export function CategoryCard({
@@ -27,8 +43,8 @@ export function CategoryCard({
   comparisonName
 }: CategoryCardProps) {
   const hasWinner = !!winner
-  const isCorrect = hasWinner && selectedNominee === winner
-  const isIncorrect = hasWinner && selectedNominee && selectedNominee !== winner
+  const isCorrect = hasWinner && isPredictionCorrect(selectedNominee, winner)
+  const isIncorrect = hasWinner && selectedNominee && !isPredictionCorrect(selectedNominee, winner)
 
   return (
     <Card className="border-border/50">
@@ -78,7 +94,7 @@ export function CategoryCard({
         <div className="flex flex-col gap-2">
           {category.nominees.map((nominee) => {
             const isSelected = selectedNominee === nominee
-            const isWinner = winner === nominee
+            const isWinner = isNomineeWinner(nominee, winner)
             const isComparisonPick = comparisonNominee === nominee
             
             return (

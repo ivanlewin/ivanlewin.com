@@ -7,12 +7,27 @@ import { categories } from "@/lib/nominees"
 import { usePredictions } from "@/hooks/use-predictions"
 import { useWinners } from "@/hooks/use-winners"
 import { decodePredictions } from "@/lib/encoding"
-import { CategoryCard } from "@/components/category-card"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ArrowLeft, Users, Trophy, Target, AlertCircle } from "lucide-react"
+
+function isNomineeWinner(nominee: string, winner?: string | string[]): boolean {
+  if (!winner) return false
+  if (Array.isArray(winner)) {
+    return winner.includes(nominee)
+  }
+  return winner === nominee
+}
+
+function isPredictionCorrect(prediction: string | undefined, winner?: string | string[]): boolean {
+  if (!prediction || !winner) return false
+  if (Array.isArray(winner)) {
+    return winner.includes(prediction)
+  }
+  return winner === prediction
+}
 
 function CompareContent() {
   const searchParams = useSearchParams()
@@ -65,11 +80,11 @@ function CompareContent() {
       if (winner) {
         if (predictions[category.id]) {
           myTotal++
-          if (predictions[category.id] === winner) myCorrect++
+          if (isPredictionCorrect(predictions[category.id], winner)) myCorrect++
         }
         if (friendPredictions[category.id]) {
           friendTotal++
-          if (friendPredictions[category.id] === winner) friendCorrect++
+          if (isPredictionCorrect(friendPredictions[category.id], winner)) friendCorrect++
         }
       }
     })
@@ -236,7 +251,7 @@ function CompareContent() {
                     {category.nominees.map((nominee) => {
                       const isMyPick = myPick === nominee
                       const isTheirPick = theirPick === nominee
-                      const isWinner = winner === nominee
+                      const isWinner = isNomineeWinner(nominee, winner)
 
                       let bgClass = "bg-secondary/50 text-secondary-foreground"
                       if (isWinner) {

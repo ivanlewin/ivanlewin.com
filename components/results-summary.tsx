@@ -11,6 +11,14 @@ interface ResultsSummaryProps {
   winners: Winners
 }
 
+function isPredictionCorrect(prediction: string | undefined, winner?: string | string[]): boolean {
+  if (!prediction || !winner) return false
+  if (Array.isArray(winner)) {
+    return winner.includes(prediction)
+  }
+  return winner === prediction
+}
+
 export function ResultsSummary({ predictions, winners }: ResultsSummaryProps) {
   const announcedCategories = Object.keys(winners).length
   
@@ -26,7 +34,7 @@ export function ResultsSummary({ predictions, winners }: ResultsSummaryProps) {
     const prediction = predictions[category.id]
     
     if (winner && prediction) {
-      if (winner === prediction) {
+      if (isPredictionCorrect(prediction, winner)) {
         correct++
       } else {
         incorrect++
