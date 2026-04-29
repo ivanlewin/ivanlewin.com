@@ -1,7 +1,7 @@
 "use client";
 
 import { parseMetar, decodeWeather, type ParsedMetar } from "@/lib/metar-parser";
-import type { MetarEntry } from "@/lib/metar-fetcher";
+import type { MetarEntry } from "@/app/api/metar/route";
 import { cn } from "@/lib/utils";
 
 interface MetarCardProps {

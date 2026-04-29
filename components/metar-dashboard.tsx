@@ -2,12 +2,17 @@
 
 import { useState, useCallback } from "react";
 import useSWR from "swr";
-import { fetchMetar, type MetarEntry, type MetarResponse } from "@/lib/metar-fetcher";
+import type { MetarEntry } from "@/app/api/metar/route";
 import { MetarCard } from "./metar-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
+
+interface MetarResponse {
+  entries: MetarEntry[];
+  fetchedAt: string;
+}
 
 const PRESETS: { label: string; codes: string[] }[] = [
   { label: "Buenos Aires", codes: ["SABE", "SAEZ", "SADF", "SADP", "SADM"] },
@@ -20,17 +25,22 @@ const PRESETS: { label: string; codes: string[] }[] = [
 
 const DEFAULT_CODES = PRESETS[0].codes;
 
+const fetcher = (url: string) =>
+  fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json() as Promise<MetarResponse>;
+  });
+
 export function MetarDashboard() {
   const [activeCodes, setActiveCodes] = useState<string[]>(DEFAULT_CODES);
   const [inputValue, setInputValue] = useState(DEFAULT_CODES.join(", "));
   const [refreshKey, setRefreshKey] = useState(0);
 
-  // SWR key includes the codes and refresh counter so refetch is triggered correctly
-  const swrKey = `metar:${activeCodes.join(",")}:${refreshKey}`;
+  const apiUrl = `/api/metar?codes=${activeCodes.join(",")}&_k=${refreshKey}`;
 
   const { data, error, isLoading, isValidating } = useSWR<MetarResponse>(
-    swrKey,
-    () => fetchMetar(activeCodes),
+    apiUrl,
+    fetcher,
     { refreshInterval: 0, revalidateOnFocus: false }
   );
 
