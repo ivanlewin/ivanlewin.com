@@ -97,7 +97,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Print",
     },
     summary:
-      "I build AI-powered SaaS tools on a modern product stack, moving comfortably between product, engineering, operations, and go-to-market work.",
+      "I build AI-powered tools on a modern product stack, moving comfortably between product, engineering, operations, and go-to-market work.",
     sectionLabels: {
       contact: "Contact",
       stack: "Stack",
@@ -144,9 +144,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         company: "Menta Comunicación",
         period: "Feb 2020 - Apr 2021",
         bullets: [
-          "Built web and social scraping tools with Selenium, Python, and JavaScript for recurring analysis workflows.",
+          "Built web and social media scraping tools with Selenium, Python, and JavaScript for recurring sentiment analysis workflows.",
           "Worked with REST and GraphQL APIs, Python and R libraries, and reporting pipelines for KPI analysis.",
-          "Created data wrangling and visualization assets with Tidyverse, Shiny, and other R ecosystem tools.",
+          "Created data wrangling and visualization scripts with Tidyverse, Shiny, and other R ecosystem tools.",
         ],
       },
     ],
@@ -181,7 +181,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Imprimir",
     },
     summary:
-      "Construyo herramientas SaaS con IA sobre un stack moderno de producto, moviéndome cómodo entre producto, ingeniería, operaciones y go-to-market.",
+      "Construyo herramientas con IA sobre un stack moderno de producto, moviéndome cómodo entre producto, ingeniería, operaciones y go-to-market.",
     sectionLabels: {
       contact: "Contacto",
       stack: "Stack",
@@ -228,9 +228,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         company: "Menta Comunicación",
         period: "Feb 2020 - Abr 2021",
         bullets: [
-          "Armé herramientas de scraping web y social con Selenium, Python y JavaScript para flujos recurrentes de análisis.",
+          "Armé herramientas de scraping web y de redes sociales con Selenium, Python y JavaScript para flujos recurrentes de análisis de sentimiento.",
           "Trabajé con APIs REST y GraphQL, librerías de Python y R, y pipelines de reporting para análisis de KPIs.",
-          "Creé recursos de data wrangling y visualización con Tidyverse, Shiny y otras herramientas del ecosistema R.",
+          "Creé scripts de data wrangling y visualización con Tidyverse, Shiny y otras herramientas del ecosistema R.",
         ],
       },
     ],
