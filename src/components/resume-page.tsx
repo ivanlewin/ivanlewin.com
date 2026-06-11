@@ -53,7 +53,7 @@ export function ResumePage({ resume }: ResumePageProps) {
           <span className="mark">{resume.person.initials}</span>
           <span className="brand-text">
             <strong>{resume.person.name}</strong>
-            <span>{resume.localeLabel} resume</span>
+            <span>{resume.title}</span>
           </span>
         </Link>
 

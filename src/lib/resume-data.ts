@@ -3,6 +3,7 @@ export type ResumeLanguage = "en" | "es";
 export type Resume = {
   language: ResumeLanguage;
   localeLabel: string;
+  title: string;
   fileName: string;
   person: {
     name: string;
@@ -86,6 +87,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
   en: {
     language: "en",
     localeLabel: "English",
+    title: "Resume",
     fileName: "ivan-lewin-resume-en.pdf",
     person: {
       ...shared.person,
@@ -170,6 +172,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
   es: {
     language: "es",
     localeLabel: "Español",
+    title: "Currículum",
     fileName: "ivan-lewin-cv-es.pdf",
     person: {
       ...shared.person,

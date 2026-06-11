@@ -1,71 +1,75 @@
-import { Document, Font, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Document, Font, Image, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 
 import type { Resume } from "@/lib/resume-data";
+
+const geistSansPath = `${process.cwd()}/node_modules/geist/dist/fonts/geist-sans`;
+Font.register({
+  family: "Geist",
+  src: `${geistSansPath}/Geist-Regular.ttf`,
+});
 
 Font.registerHyphenationCallback((word) => [word]);
 
 const styles = StyleSheet.create({
   page: {
-    padding: 28,
+    paddingVertical: 32,
+    paddingHorizontal: 50,
     backgroundColor: "#ffffff",
     color: "#000000",
-    fontFamily: "Courier",
+    fontFamily: "Geist",
     fontSize: 8.4,
-    lineHeight: 1.35,
+    lineHeight: 1.5,
   },
   header: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginBottom: 18,
-    paddingBottom: 12,
+    alignItems: "center",
+    gap: 111,
+    marginBottom: 20,
+    paddingBottom: 14,
     borderBottomWidth: 1,
     borderBottomColor: "#b8b8b8",
   },
-  mark: {
-    width: 42,
-    height: 42,
-    backgroundColor: "#000000",
-    color: "#ffffff",
-    fontSize: 20,
-    fontWeight: 700,
-    textAlign: "center",
-    paddingTop: 10,
+  markImage: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    objectFit: "cover",
   },
   identity: {
     width: 330,
   },
   name: {
-    fontSize: 34,
-    lineHeight: 0.95,
-    marginBottom: 8,
-    fontFamily: "Helvetica",
+    fontSize: 26,
+    lineHeight: 1,
+    marginBottom: 6,
+    fontFamily: "Geist",
   },
   role: {
     color: "#1f1f1f",
     fontSize: 9.5,
   },
   summary: {
-    marginTop: 9,
+    marginTop: 8,
     color: "#1f1f1f",
     fontSize: 8.5,
   },
   layout: {
     flexDirection: "row",
-    gap: 20,
+    gap: 30,
   },
   sidebar: {
     width: 145,
-    gap: 14,
+    gap: 20,
   },
   main: {
     flex: 1,
-    gap: 14,
+    gap: 20,
   },
   section: {
-    gap: 6,
+    gap: 8,
   },
   sectionTitle: {
+    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7.5,
     textTransform: "uppercase",
@@ -75,9 +79,10 @@ const styles = StyleSheet.create({
     borderBottomColor: "#b8b8b8",
   },
   metaItem: {
-    marginBottom: 8,
+    marginBottom: 11,
   },
   metaLabel: {
+    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7,
     textTransform: "uppercase",
@@ -87,22 +92,15 @@ const styles = StyleSheet.create({
     fontSize: 8.2,
   },
   skillWrap: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 4,
+    gap: 6,
   },
   skill: {
-    paddingTop: 3,
-    paddingBottom: 3,
-    paddingHorizontal: 5,
-    borderWidth: 1,
-    borderColor: "#b8b8b8",
-    borderRadius: 7,
-    color: "#1f1f1f",
-    fontSize: 6.8,
+    fontFamily: "Geist",
+    color: "#000000",
+    fontSize: 8,
   },
   languageRow: {
-    marginBottom: 7,
+    marginBottom: 10,
   },
   languageTop: {
     flexDirection: "row",
@@ -124,11 +122,10 @@ const styles = StyleSheet.create({
     backgroundColor: "#000000",
   },
   job: {
-    flexDirection: "row",
-    gap: 16,
-    marginBottom: 10,
+    marginBottom: 18,
   },
   period: {
+    fontFamily: "Geist",
     width: 78,
     color: "#4d4d4d",
     fontSize: 7.4,
@@ -137,19 +134,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   itemTitle: {
-    fontFamily: "Helvetica",
-    fontSize: 14,
-    marginBottom: 2,
+    fontFamily: "Geist",
+    fontSize: 11.2,
+    marginBottom: 5,
   },
-  itemCompany: {
+  itemPeriod: {
+    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7.6,
-    marginBottom: 5,
+    marginBottom: 8,
   },
   bullet: {
     flexDirection: "row",
     gap: 6,
-    marginBottom: 3,
+    marginBottom: 5,
   },
   dash: {
     color: "#000000",
@@ -172,7 +170,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   projectTitle: {
-    fontFamily: "Helvetica",
+    fontFamily: "Geist",
     fontSize: 10,
     marginBottom: 5,
   },
@@ -187,20 +185,22 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   tag: {
+    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 6.5,
   },
   compactItem: {
     flexDirection: "row",
     gap: 16,
-    marginBottom: 9,
+    marginBottom: 11,
   },
   compactTitle: {
-    fontFamily: "Helvetica",
+    fontFamily: "Geist",
     fontSize: 10.5,
     marginBottom: 2,
   },
   compactDetail: {
+    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7.5,
   },
@@ -211,11 +211,14 @@ export function ResumePdf({ resume }: { resume: Resume }) {
     <Document
       author={resume.person.name}
       subject={resume.person.role}
-      title={`${resume.person.name} - ${resume.localeLabel} Resume`}
+      title={`${resume.person.name} - ${resume.title}`}
     >
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
-          <Text style={styles.mark}>{resume.person.initials}</Text>
+          <Image
+            src="https://nlwvnjztfczoiaelysqb.supabase.co/storage/v1/object/public/dual/shape_Mr00S9js5Dj1jZCLGLsqG.png"
+            style={styles.markImage}
+          />
           <View style={styles.identity}>
             <Text style={styles.name}>{resume.person.name}</Text>
             <Text style={styles.role}>{resume.person.role}</Text>
@@ -266,17 +269,16 @@ export function ResumePdf({ resume }: { resume: Resume }) {
               <Text style={styles.sectionTitle}>{resume.sectionLabels.experience}</Text>
               {resume.experience.map((job) => (
                 <View style={styles.job} key={`${job.company}-${job.role}`} wrap={false}>
-                  <Text style={styles.period}>{job.period}</Text>
-                  <View style={styles.itemBody}>
-                    <Text style={styles.itemTitle}>{job.role}</Text>
-                    <Text style={styles.itemCompany}>{job.company}</Text>
-                    {job.bullets.map((bullet) => (
-                      <View style={styles.bullet} key={bullet}>
-                        <Text style={styles.dash}>-</Text>
-                        <Text style={styles.bulletText}>{bullet}</Text>
-                      </View>
-                    ))}
-                  </View>
+                  <Text style={styles.itemTitle}>
+                    {job.role}, {job.company}
+                  </Text>
+                  <Text style={styles.itemPeriod}>{job.period}</Text>
+                  {job.bullets.map((bullet) => (
+                    <View style={styles.bullet} key={bullet}>
+                      <Text style={styles.dash}>-</Text>
+                      <Text style={styles.bulletText}>{bullet}</Text>
+                    </View>
+                  ))}
                 </View>
               ))}
             </View>
