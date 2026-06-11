@@ -8,13 +8,13 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
+import path from "node:path";
 
 import type { Resume } from "@/lib/resume-data";
 
-const geistSansPath = `${process.cwd()}/node_modules/geist/dist/fonts/geist-sans`;
 Font.register({
   family: "Geist",
-  src: `${geistSansPath}/Geist-Regular.ttf`,
+  src: path.join(process.cwd(), "public", "fonts", "Geist-Regular.ttf"),
 });
 
 Font.registerHyphenationCallback((word) => [word]);
