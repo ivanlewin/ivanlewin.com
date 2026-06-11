@@ -73,15 +73,14 @@ const shared = {
     "React",
     "Next.js",
     "TypeScript",
+    "AI products",
+    "Product analytics",
     "Python",
-    "Django REST",
     "Node.js",
     "PostgreSQL",
+    "Cloud infrastructure",
     "Docker",
-    "i18n",
-    "Offline-first",
-    "Documentation",
-    "Customer Success",
+    "Marketing analytics",
   ],
 };
 
@@ -100,7 +99,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Print",
     },
     summary:
-      "Full-stack engineer building dependable SaaS interfaces, API-backed workflows, and operational tooling. Strongest around React, Next.js, TypeScript, Python, and the connective work between product, support, documentation, and onboarding.",
+      "Full-stack product engineer building AI-powered SaaS tools, API-backed workflows, and operational systems. Strongest around React, Next.js, TypeScript, PostgreSQL, analytics, cloud infrastructure, and the connective work between product, engineering, and go-to-market.",
     sectionLabels: {
       contact: "Contact",
       stack: "Stack",
@@ -123,9 +122,21 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     ],
     experience: [
       {
+        role: "Full-stack Product Engineer",
+        company: "Endless",
+        period: "Oct 2023 - Present",
+        bullets: [
+          "Build AI-powered tools for creative teams working across social research, content creation, media workflows, and campaign planning.",
+          "Work across a Next.js and TypeScript product stack, contributing to client experiences, server-side flows, APIs, PostgreSQL data modeling, and cloud infrastructure.",
+          "Helped evolve the product from separate Dual and MOD applications toward a unified Endless platform, balancing architecture work with active product development.",
+          "Own analytics and growth instrumentation across product analytics, marketing pixels, Google Tag Manager, Meta, LinkedIn Ads, and PostHog so product and marketing work stays measurable.",
+          "Joined as the sixth employee and contribute across product definition, backend architecture, AI-assisted development workflows, and day-to-day engineering execution on a small team.",
+        ],
+      },
+      {
         role: "Web Developer",
         company: "Brio Team",
-        period: "May 2021 - Present",
+        period: "May 2021 - Oct 2023",
         bullets: [
           "Develop and maintain a production web platform across React, Next.js, TypeScript, Django REST Framework, Python, and PostgreSQL.",
           "Led major front-end dependency upgrades and modernization work, reducing framework drift while keeping customer-facing workflows stable.",
@@ -146,28 +157,28 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     ],
     projects: [
       {
-        name: "Internationalization",
+        name: "AI creative platform",
         description:
-          "Helped move a live product toward multi-language support, touching UI structure, copy workflows, and translation-ready implementation details.",
-        tags: ["i18n", "React", "Product"],
+          "Build product surfaces for teams creating and researching content with AI chat, multi-model media workflows, and canvas-based collaboration.",
+        tags: ["AI", "Next.js", "Product"],
       },
       {
-        name: "Offline workflows",
+        name: "Platform unification",
         description:
-          "Contributed to offline-mode support for users operating in the field, balancing data availability, state, and reliability constraints.",
-        tags: ["Reliability", "UX", "SaaS"],
+          "Contribute to the migration from separate product applications toward a single Endless platform while keeping active development moving.",
+        tags: ["Architecture", "SaaS", "PostgreSQL"],
+      },
+      {
+        name: "Analytics instrumentation",
+        description:
+          "Maintain product and marketing measurement across PostHog, Google Tag Manager, Meta, LinkedIn Ads, and related tracking workflows.",
+        tags: ["Analytics", "Growth", "GTM"],
       },
       {
         name: "Platform modernization",
         description:
-          "Carried out dependency and front-end updates with attention to regression risk, maintainability, and day-to-day developer experience.",
-        tags: ["Next.js", "TypeScript", "DX"],
-      },
-      {
-        name: "Knowledge systems",
-        description:
-          "Maintained technical docs and onboarding material so product knowledge stays available across engineering, support, and customers.",
-        tags: ["Docs", "Support", "Onboarding"],
+          "Carry out full-stack updates with attention to regression risk, maintainability, and day-to-day developer experience.",
+        tags: ["TypeScript", "Cloud", "DX"],
       },
     ],
     education: [],
@@ -187,7 +198,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Imprimir",
     },
     summary:
-      "Ingeniero full-stack enfocado en interfaces SaaS confiables, flujos respaldados por APIs y herramientas operativas. Trabajo especialmente bien con React, Next.js, TypeScript, Python y el puente entre producto, soporte, documentación y onboarding.",
+      "Ingeniero de producto full-stack enfocado en herramientas SaaS con IA, flujos respaldados por APIs y sistemas operativos. Trabajo especialmente bien con React, Next.js, TypeScript, PostgreSQL, analytics, infraestructura cloud y el puente entre producto, ingeniería y go-to-market.",
     sectionLabels: {
       contact: "Contacto",
       stack: "Stack",
@@ -210,9 +221,21 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     ],
     experience: [
       {
+        role: "Ingeniero de producto full-stack",
+        company: "Endless",
+        period: "Oct 2023 - Presente",
+        bullets: [
+          "Construyo herramientas con IA para equipos creativos que trabajan en investigación de redes sociales, creación de contenido, medios y planificación de campañas.",
+          "Trabajo sobre un stack de Next.js y TypeScript, contribuyendo en experiencias client-side, flujos server-side, APIs, modelado de datos en PostgreSQL e infraestructura cloud.",
+          "Ayudé a evolucionar el producto desde aplicaciones separadas, Dual y MOD, hacia una plataforma Endless unificada, equilibrando arquitectura con desarrollo activo de producto.",
+          "Me ocupo de la instrumentación de analytics y growth con product analytics, píxeles de marketing, Google Tag Manager, Meta, LinkedIn Ads y PostHog para medir producto y marketing.",
+          "Entré como sexto empleado y colaboro en definición de producto, arquitectura backend, flujos de desarrollo asistidos por IA y ejecución diaria de ingeniería en un equipo chico.",
+        ],
+      },
+      {
         role: "Desarrollador web",
         company: "Brio Team",
-        period: "May 2021 - Presente",
+        period: "May 2021 - Oct 2023",
         bullets: [
           "Desarrollo y mantengo una plataforma web en producción con React, Next.js, TypeScript, Django REST Framework, Python y PostgreSQL.",
           "Llevé adelante actualizaciones importantes de dependencias front-end y modernización, reduciendo deuda sin desestabilizar flujos usados por clientes.",
@@ -233,28 +256,28 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     ],
     projects: [
       {
-        name: "Internacionalización",
+        name: "Plataforma creativa con IA",
         description:
-          "Ayudé a preparar un producto en producción para soporte multidioma, tocando estructura de UI, flujos de copy e implementación lista para traducciones.",
-        tags: ["i18n", "React", "Producto"],
+          "Construyo superficies de producto para equipos que crean e investigan contenido con chat con IA, flujos multi-modelo y colaboración en canvas.",
+        tags: ["IA", "Next.js", "Producto"],
       },
       {
-        name: "Flujos offline",
+        name: "Unificación de plataforma",
         description:
-          "Contribuí al soporte offline para usuarios que trabajan en campo, equilibrando disponibilidad de datos, estado y restricciones de confiabilidad.",
-        tags: ["Confiabilidad", "UX", "SaaS"],
+          "Contribuyo a la migración desde aplicaciones separadas hacia una única plataforma Endless sin frenar el desarrollo activo de producto.",
+        tags: ["Arquitectura", "SaaS", "PostgreSQL"],
+      },
+      {
+        name: "Instrumentación de analytics",
+        description:
+          "Mantengo medición de producto y marketing con PostHog, Google Tag Manager, Meta, LinkedIn Ads y flujos relacionados de tracking.",
+        tags: ["Analytics", "Growth", "GTM"],
       },
       {
         name: "Modernización",
         description:
-          "Realicé actualizaciones de dependencias y front-end cuidando regresiones, mantenibilidad y experiencia diaria de desarrollo.",
-        tags: ["Next.js", "TypeScript", "DX"],
-      },
-      {
-        name: "Sistemas de conocimiento",
-        description:
-          "Mantengo documentación técnica y material de onboarding para que el conocimiento de producto esté disponible entre ingeniería, soporte y clientes.",
-        tags: ["Docs", "Soporte", "Onboarding"],
+          "Realizo actualizaciones full-stack cuidando regresiones, mantenibilidad y experiencia diaria de desarrollo.",
+        tags: ["TypeScript", "Cloud", "DX"],
       },
     ],
     education: [],
