@@ -63,7 +63,7 @@ export type Resume = {
 
 const shared = {
   person: {
-    name: "Ivan Lewin",
+    name: "Iván Lewin",
     initials: "IL",
     location: "Buenos Aires, Argentina",
     github: "github.com/ivanlewin",
@@ -128,9 +128,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         bullets: [
           "Build AI-powered tools for creative teams working across social research, content creation, media workflows, and campaign planning.",
           "Work across a Next.js and TypeScript product stack, contributing to client experiences, server-side flows, APIs, PostgreSQL data modeling, and cloud infrastructure.",
-          "Helped evolve the product from separate Dual and MOD applications toward a unified Endless platform, balancing architecture work with active product development.",
+          "Collaborate closely with engineering, product, and operations on product decisions, business model work, goal-setting, and the systems needed to support them.",
           "Own analytics and growth instrumentation across product analytics, marketing pixels, Google Tag Manager, Meta, LinkedIn Ads, and PostHog so product and marketing work stays measurable.",
-          "Joined as the sixth employee and contribute across product definition, backend architecture, AI-assisted development workflows, and day-to-day engineering execution on a small team.",
+          "Joined as an early engineer and contribute across backend architecture, product definition, AI-assisted development workflows, and day-to-day execution on a small team.",
         ],
       },
       {
@@ -163,10 +163,10 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         tags: ["AI", "Next.js", "Product"],
       },
       {
-        name: "Platform unification",
+        name: "Cross-functional execution",
         description:
-          "Contribute to the migration from separate product applications toward a single Endless platform while keeping active development moving.",
-        tags: ["Architecture", "SaaS", "PostgreSQL"],
+          "Work with engineering, product, operations, and go-to-market stakeholders to turn ambiguous needs into shipped product and measurable systems.",
+        tags: ["Product", "Operations", "SaaS"],
       },
       {
         name: "Analytics instrumentation",
@@ -227,9 +227,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         bullets: [
           "Construyo herramientas con IA para equipos creativos que trabajan en investigación de redes sociales, creación de contenido, medios y planificación de campañas.",
           "Trabajo sobre un stack de Next.js y TypeScript, contribuyendo en experiencias client-side, flujos server-side, APIs, modelado de datos en PostgreSQL e infraestructura cloud.",
-          "Ayudé a evolucionar el producto desde aplicaciones separadas, Dual y MOD, hacia una plataforma Endless unificada, equilibrando arquitectura con desarrollo activo de producto.",
+          "Colaboro de cerca con ingeniería, producto y operaciones en decisiones de producto, modelo de negocio, definición de objetivos y los sistemas necesarios para sostenerlos.",
           "Me ocupo de la instrumentación de analytics y growth con product analytics, píxeles de marketing, Google Tag Manager, Meta, LinkedIn Ads y PostHog para medir producto y marketing.",
-          "Entré como sexto empleado y colaboro en definición de producto, arquitectura backend, flujos de desarrollo asistidos por IA y ejecución diaria de ingeniería en un equipo chico.",
+          "Entré como uno de los primeros ingenieros y colaboro en arquitectura backend, definición de producto, flujos de desarrollo asistidos por IA y ejecución diaria en un equipo chico.",
         ],
       },
       {
@@ -262,10 +262,10 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         tags: ["IA", "Next.js", "Producto"],
       },
       {
-        name: "Unificación de plataforma",
+        name: "Ejecución entre áreas",
         description:
-          "Contribuyo a la migración desde aplicaciones separadas hacia una única plataforma Endless sin frenar el desarrollo activo de producto.",
-        tags: ["Arquitectura", "SaaS", "PostgreSQL"],
+          "Trabajo con ingeniería, producto, operaciones y go-to-market para convertir necesidades ambiguas en producto lanzado y sistemas medibles.",
+        tags: ["Producto", "Operaciones", "SaaS"],
       },
       {
         name: "Instrumentación de analytics",
