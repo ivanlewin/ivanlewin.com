@@ -101,6 +101,9 @@ const styles = StyleSheet.create({
     fontSize: 8.2,
     textDecoration: "none",
   },
+  metaLink: {
+    textDecoration: "underline",
+  },
   skillWrap: {
     gap: 6,
   },
@@ -150,7 +153,7 @@ const styles = StyleSheet.create({
   },
   companyLink: {
     color: "#000000",
-    textDecoration: "none",
+    textDecoration: "underline",
   },
   itemPeriod: {
     fontFamily: "Geist",
@@ -381,7 +384,7 @@ function Meta({
     <View style={styles.metaItem}>
       <Text style={styles.metaLabel}>{label}</Text>
       {href ? (
-        <Link src={href} style={styles.metaValue}>
+        <Link src={href} style={[styles.metaValue, styles.metaLink]}>
           {value}
         </Link>
       ) : (
