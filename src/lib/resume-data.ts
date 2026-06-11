@@ -124,7 +124,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     experience: [
       {
         role: "Web Developer",
-        company: "Smart Safety",
+        company: "Brio Team",
         period: "May 2021 - Present",
         bullets: [
           "Develop and maintain a production web platform across React, Next.js, TypeScript, Django REST Framework, Python, and PostgreSQL.",
@@ -135,7 +135,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       },
       {
         role: "Data Analyst",
-        company: "Menta Comunicacion",
+        company: "Menta Comunicación",
         period: "Feb 2020 - Apr 2021",
         bullets: [
           "Built web and social scraping tools with Selenium, Python, and JavaScript for recurring analysis workflows.",
@@ -175,7 +175,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
   },
   es: {
     language: "es",
-    localeLabel: "Espanol",
+    localeLabel: "Español",
     fileName: "ivan-lewin-cv-es.pdf",
     person: {
       ...shared.person,
@@ -187,73 +187,73 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Imprimir",
     },
     summary:
-      "Ingeniero full-stack enfocado en interfaces SaaS confiables, flujos respaldados por APIs y herramientas operativas. Trabajo especialmente bien con React, Next.js, TypeScript, Python y el puente entre producto, soporte, documentacion y onboarding.",
+      "Ingeniero full-stack enfocado en interfaces SaaS confiables, flujos respaldados por APIs y herramientas operativas. Trabajo especialmente bien con React, Next.js, TypeScript, Python y el puente entre producto, soporte, documentación y onboarding.",
     sectionLabels: {
       contact: "Contacto",
       stack: "Stack",
       languages: "Idiomas",
       experience: "Experiencia",
       projects: "Impacto seleccionado",
-      education: "Educacion",
+      education: "Educación",
       courses: "Cursos",
     },
     contactLabels: {
-      location: "Ubicacion",
+      location: "Ubicación",
       github: "GitHub",
       linkedin: "LinkedIn",
     },
     skills: shared.skills,
     languages: [
-      { name: "Espanol", level: "Nativo", score: 5 },
-      { name: "Ingles", level: "Profesional", score: 4 },
-      { name: "Portugues", level: "Basico", score: 2 },
+      { name: "Español", level: "Nativo", score: 5 },
+      { name: "Inglés", level: "Profesional", score: 4 },
+      { name: "Portugués", level: "Básico", score: 2 },
     ],
     experience: [
       {
         role: "Desarrollador web",
-        company: "Smart Safety",
+        company: "Brio Team",
         period: "May 2021 - Presente",
         bullets: [
-          "Desarrollo y mantengo una plataforma web en produccion con React, Next.js, TypeScript, Django REST Framework, Python y PostgreSQL.",
-          "Lleve adelante actualizaciones importantes de dependencias front-end y modernizacion, reduciendo deuda sin desestabilizar flujos usados por clientes.",
-          "Internacionalice partes de la aplicacion y ayude a lanzar soporte offline para uso en campo con conectividad poco confiable.",
-          "Escribo documentacion tecnica interna y externa, colaboro con Customer Success y acompano el onboarding de nuevas personas del equipo.",
+          "Desarrollo y mantengo una plataforma web en producción con React, Next.js, TypeScript, Django REST Framework, Python y PostgreSQL.",
+          "Llevé adelante actualizaciones importantes de dependencias front-end y modernización, reduciendo deuda sin desestabilizar flujos usados por clientes.",
+          "Internacionalicé partes de la aplicación y ayudé a lanzar soporte offline para uso en campo con conectividad poco confiable.",
+          "Escribo documentación técnica interna y externa, colaboro con Customer Success y acompaño el onboarding de nuevas personas del equipo.",
         ],
       },
       {
         role: "Analista de datos",
-        company: "Menta Comunicacion",
+        company: "Menta Comunicación",
         period: "Feb 2020 - Abr 2021",
         bullets: [
-          "Arme herramientas de scraping web y social con Selenium, Python y JavaScript para flujos recurrentes de analisis.",
-          "Trabaje con APIs REST y GraphQL, librerias de Python y R, y pipelines de reporting para analisis de KPIs.",
-          "Cree recursos de data wrangling y visualizacion con Tidyverse, Shiny y otras herramientas del ecosistema R.",
+          "Armé herramientas de scraping web y social con Selenium, Python y JavaScript para flujos recurrentes de análisis.",
+          "Trabajé con APIs REST y GraphQL, librerías de Python y R, y pipelines de reporting para análisis de KPIs.",
+          "Creé recursos de data wrangling y visualización con Tidyverse, Shiny y otras herramientas del ecosistema R.",
         ],
       },
     ],
     projects: [
       {
-        name: "Internacionalizacion",
+        name: "Internacionalización",
         description:
-          "Ayude a preparar un producto en produccion para soporte multi-idioma, tocando estructura de UI, flujos de copy e implementacion lista para traducciones.",
+          "Ayudé a preparar un producto en producción para soporte multidioma, tocando estructura de UI, flujos de copy e implementación lista para traducciones.",
         tags: ["i18n", "React", "Producto"],
       },
       {
         name: "Flujos offline",
         description:
-          "Contribui al soporte offline para usuarios que trabajan en campo, equilibrando disponibilidad de datos, estado y restricciones de confiabilidad.",
+          "Contribuí al soporte offline para usuarios que trabajan en campo, equilibrando disponibilidad de datos, estado y restricciones de confiabilidad.",
         tags: ["Confiabilidad", "UX", "SaaS"],
       },
       {
-        name: "Modernizacion",
+        name: "Modernización",
         description:
-          "Realice actualizaciones de dependencias y front-end cuidando regresiones, mantenibilidad y experiencia diaria de desarrollo.",
+          "Realicé actualizaciones de dependencias y front-end cuidando regresiones, mantenibilidad y experiencia diaria de desarrollo.",
         tags: ["Next.js", "TypeScript", "DX"],
       },
       {
         name: "Sistemas de conocimiento",
         description:
-          "Mantengo documentacion tecnica y material de onboarding para que el conocimiento de producto este disponible entre ingenieria, soporte y clientes.",
+          "Mantengo documentación técnica y material de onboarding para que el conocimiento de producto esté disponible entre ingeniería, soporte y clientes.",
         tags: ["Docs", "Soporte", "Onboarding"],
       },
     ],
