@@ -79,8 +79,6 @@ const shared = {
     "Node.js",
     "PostgreSQL",
     "Cloud infrastructure",
-    "Docker",
-    "Marketing analytics",
   ],
 };
 
@@ -99,7 +97,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Print",
     },
     summary:
-      "Full-stack product engineer building AI-powered SaaS tools, API-backed workflows, and operational systems. Strongest around React, Next.js, TypeScript, PostgreSQL, analytics, cloud infrastructure, and the connective work between product, engineering, and go-to-market.",
+      "Full-stack product engineer building AI-powered SaaS tools on a modern product stack. Comfortable moving between product, engineering, operations, and go-to-market work.",
     sectionLabels: {
       contact: "Contact",
       stack: "Stack",
@@ -126,11 +124,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         company: "Endless",
         period: "Oct 2023 - Present",
         bullets: [
-          "Build AI-powered tools for creative teams working across social research, content creation, media workflows, and campaign planning.",
-          "Work across a Next.js and TypeScript product stack, contributing to client experiences, server-side flows, APIs, PostgreSQL data modeling, and cloud infrastructure.",
-          "Collaborate closely with engineering, product, and operations on product decisions, business model work, goal-setting, and the systems needed to support them.",
-          "Own analytics and growth instrumentation across product analytics, marketing pixels, Google Tag Manager, Meta, LinkedIn Ads, and PostHog so product and marketing work stays measurable.",
-          "Joined as an early engineer and contribute across backend architecture, product definition, AI-assisted development workflows, and day-to-day execution on a small team.",
+          "Build AI tools for creative teams across social research, content creation, media workflows, and campaign planning.",
+          "Work across the Next.js/TypeScript stack, from client flows and APIs to PostgreSQL data modeling, backend architecture, and cloud infrastructure.",
+          "Joined as an early engineer and regularly cover gaps across product definition, AI-assisted development workflows, and execution on a small team.",
         ],
       },
       {
@@ -138,10 +134,10 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         company: "Brio Team",
         period: "May 2021 - Oct 2023",
         bullets: [
-          "Develop and maintain a production web platform across React, Next.js, TypeScript, Django REST Framework, Python, and PostgreSQL.",
+          "Developed and maintained a production web platform across React, Next.js, TypeScript, Django REST Framework, Python, and PostgreSQL.",
           "Led major front-end dependency upgrades and modernization work, reducing framework drift while keeping customer-facing workflows stable.",
           "Internationalized the application and helped ship offline-mode support for field-heavy usage where connectivity is unreliable.",
-          "Write internal and customer-facing technical documentation, support Customer Success, and guide new teammates through onboarding.",
+          "Wrote technical documentation, supported Customer Success, and guided new teammates through onboarding.",
         ],
       },
       {
@@ -159,26 +155,14 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       {
         name: "AI creative platform",
         description:
-          "Build product surfaces for teams creating and researching content with AI chat, multi-model media workflows, and canvas-based collaboration.",
+          "Build product surfaces for AI chat, multi-model media workflows, and canvas-based collaboration.",
         tags: ["AI", "Next.js", "Product"],
       },
       {
         name: "Cross-functional execution",
         description:
-          "Work with engineering, product, operations, and go-to-market stakeholders to turn ambiguous needs into shipped product and measurable systems.",
+          "Turn ambiguous product, operations, and go-to-market needs into shipped software and measurable systems.",
         tags: ["Product", "Operations", "SaaS"],
-      },
-      {
-        name: "Analytics instrumentation",
-        description:
-          "Maintain product and marketing measurement across PostHog, Google Tag Manager, Meta, LinkedIn Ads, and related tracking workflows.",
-        tags: ["Analytics", "Growth", "GTM"],
-      },
-      {
-        name: "Platform modernization",
-        description:
-          "Carry out full-stack updates with attention to regression risk, maintainability, and day-to-day developer experience.",
-        tags: ["TypeScript", "Cloud", "DX"],
       },
     ],
     education: [],
@@ -198,7 +182,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Imprimir",
     },
     summary:
-      "Ingeniero de producto full-stack enfocado en herramientas SaaS con IA, flujos respaldados por APIs y sistemas operativos. Trabajo especialmente bien con React, Next.js, TypeScript, PostgreSQL, analytics, infraestructura cloud y el puente entre producto, ingeniería y go-to-market.",
+      "Ingeniero de producto full-stack enfocado en herramientas SaaS con IA sobre un stack moderno de producto. Me muevo cómodo entre producto, ingeniería, operaciones y go-to-market.",
     sectionLabels: {
       contact: "Contacto",
       stack: "Stack",
@@ -225,11 +209,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         company: "Endless",
         period: "Oct 2023 - Presente",
         bullets: [
-          "Construyo herramientas con IA para equipos creativos que trabajan en investigación de redes sociales, creación de contenido, medios y planificación de campañas.",
-          "Trabajo sobre un stack de Next.js y TypeScript, contribuyendo en experiencias client-side, flujos server-side, APIs, modelado de datos en PostgreSQL e infraestructura cloud.",
-          "Colaboro de cerca con ingeniería, producto y operaciones en decisiones de producto, modelo de negocio, definición de objetivos y los sistemas necesarios para sostenerlos.",
-          "Me ocupo de la instrumentación de analytics y growth con product analytics, píxeles de marketing, Google Tag Manager, Meta, LinkedIn Ads y PostHog para medir producto y marketing.",
-          "Entré como uno de los primeros ingenieros y colaboro en arquitectura backend, definición de producto, flujos de desarrollo asistidos por IA y ejecución diaria en un equipo chico.",
+          "Construyo herramientas con IA para equipos creativos en investigación de redes sociales, creación de contenido, medios y planificación de campañas.",
+          "Trabajo sobre el stack Next.js/TypeScript, desde flujos client-side y APIs hasta modelado en PostgreSQL, arquitectura backend e infraestructura cloud.",
+          "Entré como uno de los primeros ingenieros y cubro necesidades de producto, desarrollo asistido por IA y ejecución diaria en un equipo chico.",
         ],
       },
       {
@@ -237,10 +219,10 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         company: "Brio Team",
         period: "May 2021 - Oct 2023",
         bullets: [
-          "Desarrollo y mantengo una plataforma web en producción con React, Next.js, TypeScript, Django REST Framework, Python y PostgreSQL.",
+          "Desarrollé y mantuve una plataforma web en producción con React, Next.js, TypeScript, Django REST Framework, Python y PostgreSQL.",
           "Llevé adelante actualizaciones importantes de dependencias front-end y modernización, reduciendo deuda sin desestabilizar flujos usados por clientes.",
           "Internacionalicé partes de la aplicación y ayudé a lanzar soporte offline para uso en campo con conectividad poco confiable.",
-          "Escribo documentación técnica interna y externa, colaboro con Customer Success y acompaño el onboarding de nuevas personas del equipo.",
+          "Escribí documentación técnica, colaboré con Customer Success y acompañé el onboarding de nuevas personas del equipo.",
         ],
       },
       {
@@ -258,26 +240,14 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       {
         name: "Plataforma creativa con IA",
         description:
-          "Construyo superficies de producto para equipos que crean e investigan contenido con chat con IA, flujos multi-modelo y colaboración en canvas.",
+          "Construyo superficies para chat con IA, flujos multi-modelo y colaboración en canvas.",
         tags: ["IA", "Next.js", "Producto"],
       },
       {
         name: "Ejecución entre áreas",
         description:
-          "Trabajo con ingeniería, producto, operaciones y go-to-market para convertir necesidades ambiguas en producto lanzado y sistemas medibles.",
+          "Convierto necesidades de producto, operaciones y go-to-market en software lanzado y sistemas medibles.",
         tags: ["Producto", "Operaciones", "SaaS"],
-      },
-      {
-        name: "Instrumentación de analytics",
-        description:
-          "Mantengo medición de producto y marketing con PostHog, Google Tag Manager, Meta, LinkedIn Ads y flujos relacionados de tracking.",
-        tags: ["Analytics", "Growth", "GTM"],
-      },
-      {
-        name: "Modernización",
-        description:
-          "Realizo actualizaciones full-stack cuidando regresiones, mantenibilidad y experiencia diaria de desarrollo.",
-        tags: ["TypeScript", "Cloud", "DX"],
       },
     ],
     education: [],

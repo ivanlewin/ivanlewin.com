@@ -6,19 +6,19 @@ Font.registerHyphenationCallback((word) => [word]);
 
 const styles = StyleSheet.create({
   page: {
-    padding: 34,
+    padding: 28,
     backgroundColor: "#11110f",
     color: "#f5f4ef",
     fontFamily: "Courier",
-    fontSize: 8.8,
-    lineHeight: 1.45,
+    fontSize: 8.4,
+    lineHeight: 1.35,
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    marginBottom: 26,
-    paddingBottom: 16,
+    marginBottom: 18,
+    paddingBottom: 12,
     borderBottomWidth: 1,
     borderBottomColor: "#302f2b",
   },
@@ -46,24 +46,24 @@ const styles = StyleSheet.create({
     fontSize: 9.5,
   },
   summary: {
-    marginTop: 12,
+    marginTop: 9,
     color: "#d8d3c7",
-    fontSize: 9,
+    fontSize: 8.5,
   },
   layout: {
     flexDirection: "row",
-    gap: 24,
+    gap: 20,
   },
   sidebar: {
     width: 145,
-    gap: 20,
+    gap: 14,
   },
   main: {
     flex: 1,
-    gap: 20,
+    gap: 14,
   },
   section: {
-    gap: 8,
+    gap: 6,
   },
   sectionTitle: {
     color: "#8c8982",
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   job: {
     flexDirection: "row",
     gap: 16,
-    marginBottom: 14,
+    marginBottom: 10,
   },
   period: {
     width: 78,
@@ -144,12 +144,12 @@ const styles = StyleSheet.create({
   itemCompany: {
     color: "#8c8982",
     fontSize: 7.6,
-    marginBottom: 7,
+    marginBottom: 5,
   },
   bullet: {
     flexDirection: "row",
     gap: 6,
-    marginBottom: 4,
+    marginBottom: 3,
   },
   dash: {
     color: "#d7ff64",
@@ -165,8 +165,8 @@ const styles = StyleSheet.create({
   },
   project: {
     width: "48%",
-    minHeight: 78,
-    padding: 9,
+    minHeight: 58,
+    padding: 7,
     borderWidth: 1,
     borderColor: "#302f2b",
     borderRadius: 5,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   projectDescription: {
     color: "#d8d3c7",
     fontSize: 7.6,
-    marginBottom: 7,
+    marginBottom: 5,
   },
   tags: {
     flexDirection: "row",
