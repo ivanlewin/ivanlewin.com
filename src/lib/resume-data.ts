@@ -97,7 +97,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Print",
     },
     summary:
-      "Full-stack product engineer building AI-powered SaaS tools on a modern product stack. Comfortable moving between product, engineering, operations, and go-to-market work.",
+      "I build AI-powered SaaS tools on a modern product stack, moving comfortably between product, engineering, operations, and go-to-market work.",
     sectionLabels: {
       contact: "Contact",
       stack: "Stack",
@@ -181,7 +181,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       print: "Imprimir",
     },
     summary:
-      "Ingeniero de producto full-stack enfocado en herramientas SaaS con IA sobre un stack moderno de producto. Me muevo cómodo entre producto, ingeniería, operaciones y go-to-market.",
+      "Construyo herramientas SaaS con IA sobre un stack moderno de producto, moviéndome cómodo entre producto, ingeniería, operaciones y go-to-market.",
     sectionLabels: {
       contact: "Contacto",
       stack: "Stack",

@@ -7,8 +7,8 @@ Font.registerHyphenationCallback((word) => [word]);
 const styles = StyleSheet.create({
   page: {
     padding: 28,
-    backgroundColor: "#11110f",
-    color: "#f5f4ef",
+    backgroundColor: "#ffffff",
+    color: "#000000",
     fontFamily: "Courier",
     fontSize: 8.4,
     lineHeight: 1.35,
@@ -20,13 +20,13 @@ const styles = StyleSheet.create({
     marginBottom: 18,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#302f2b",
+    borderBottomColor: "#b8b8b8",
   },
   mark: {
     width: 42,
     height: 42,
-    backgroundColor: "#f5f4ef",
-    color: "#11110f",
+    backgroundColor: "#000000",
+    color: "#ffffff",
     fontSize: 20,
     fontWeight: 700,
     textAlign: "center",
@@ -42,12 +42,12 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica",
   },
   role: {
-    color: "#d8d3c7",
+    color: "#1f1f1f",
     fontSize: 9.5,
   },
   summary: {
     marginTop: 9,
-    color: "#d8d3c7",
+    color: "#1f1f1f",
     fontSize: 8.5,
   },
   layout: {
@@ -66,24 +66,24 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   sectionTitle: {
-    color: "#8c8982",
+    color: "#4d4d4d",
     fontSize: 7.5,
     textTransform: "uppercase",
     marginBottom: 3,
     paddingBottom: 5,
     borderBottomWidth: 1,
-    borderBottomColor: "#302f2b",
+    borderBottomColor: "#b8b8b8",
   },
   metaItem: {
     marginBottom: 8,
   },
   metaLabel: {
-    color: "#8c8982",
+    color: "#4d4d4d",
     fontSize: 7,
     textTransform: "uppercase",
   },
   metaValue: {
-    color: "#f5f4ef",
+    color: "#000000",
     fontSize: 8.2,
   },
   skillWrap: {
@@ -96,9 +96,9 @@ const styles = StyleSheet.create({
     paddingBottom: 3,
     paddingHorizontal: 5,
     borderWidth: 1,
-    borderColor: "#302f2b",
+    borderColor: "#b8b8b8",
     borderRadius: 7,
-    color: "#d8d3c7",
+    color: "#1f1f1f",
     fontSize: 6.8,
   },
   languageRow: {
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 4,
-    color: "#d8d3c7",
+    color: "#1f1f1f",
   },
   dots: {
     flexDirection: "row",
@@ -118,10 +118,10 @@ const styles = StyleSheet.create({
     width: 4.5,
     height: 4.5,
     borderRadius: 2.25,
-    backgroundColor: "#302f2b",
+    backgroundColor: "#b8b8b8",
   },
   filledDot: {
-    backgroundColor: "#80d8ff",
+    backgroundColor: "#000000",
   },
   job: {
     flexDirection: "row",
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   },
   period: {
     width: 78,
-    color: "#8c8982",
+    color: "#4d4d4d",
     fontSize: 7.4,
   },
   itemBody: {
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   itemCompany: {
-    color: "#8c8982",
+    color: "#4d4d4d",
     fontSize: 7.6,
     marginBottom: 5,
   },
@@ -152,11 +152,11 @@ const styles = StyleSheet.create({
     marginBottom: 3,
   },
   dash: {
-    color: "#d7ff64",
+    color: "#000000",
   },
   bulletText: {
     flex: 1,
-    color: "#d8d3c7",
+    color: "#1f1f1f",
   },
   projects: {
     flexDirection: "row",
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     minHeight: 58,
     padding: 7,
     borderWidth: 1,
-    borderColor: "#302f2b",
+    borderColor: "#b8b8b8",
     borderRadius: 5,
   },
   projectTitle: {
@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   projectDescription: {
-    color: "#d8d3c7",
+    color: "#1f1f1f",
     fontSize: 7.6,
     marginBottom: 5,
   },
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   tag: {
-    color: "#8c8982",
+    color: "#4d4d4d",
     fontSize: 6.5,
   },
   compactItem: {
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   compactDetail: {
-    color: "#8c8982",
+    color: "#4d4d4d",
     fontSize: 7.5,
   },
 });

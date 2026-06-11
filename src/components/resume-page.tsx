@@ -1,7 +1,8 @@
 "use client";
 
-import { Download, Languages, Printer } from "lucide-react";
+import { Download, Languages, Monitor, Moon, Printer, Sun } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 import type { Resume } from "@/lib/resume-data";
 
@@ -9,11 +10,39 @@ type ResumePageProps = {
   resume: Resume;
 };
 
+type ThemeMode = "system" | "light" | "dark";
+type ResolvedTheme = "light" | "dark";
+
 export function ResumePage({ resume }: ResumePageProps) {
   const alternateLanguage = resume.language === "en" ? "es" : "en";
+  const [themeMode, setThemeMode] = useState<ThemeMode>("system");
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>("light");
+  const resolvedTheme = themeMode === "system" ? systemTheme : themeMode;
+  const nextThemeMode = getNextThemeMode(themeMode);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateSystemTheme = () => setSystemTheme(mediaQuery.matches ? "dark" : "light");
+    const storedTheme = window.localStorage.getItem("resume-theme");
+
+    updateSystemTheme();
+
+    if (isThemeMode(storedTheme)) {
+      setThemeMode(storedTheme);
+    }
+
+    mediaQuery.addEventListener("change", updateSystemTheme);
+
+    return () => mediaQuery.removeEventListener("change", updateSystemTheme);
+  }, []);
+
+  function toggleTheme() {
+    setThemeMode(nextThemeMode);
+    window.localStorage.setItem("resume-theme", nextThemeMode);
+  }
 
   return (
-    <main className="page-shell">
+    <main className="page-shell" data-theme={resolvedTheme} data-theme-mode={themeMode}>
       <header className="topbar">
         <Link className="brand-lockup" href={`/${resume.language}`}>
           <span className="mark">{resume.person.initials}</span>
@@ -24,6 +53,14 @@ export function ResumePage({ resume }: ResumePageProps) {
         </Link>
 
         <nav className="actions" aria-label="Resume actions">
+          <button
+            className="icon-button"
+            onClick={toggleTheme}
+            title={`Theme: ${themeMode}. Switch to ${nextThemeMode} mode`}
+            aria-label={`Theme: ${themeMode}. Switch to ${nextThemeMode} mode`}
+          >
+            <ThemeIcon themeMode={themeMode} />
+          </button>
           <Link className="icon-button" href={`/${alternateLanguage}`} title={resume.nav.switchLanguage}>
             <Languages size={16} aria-hidden="true" />
           </Link>
@@ -45,11 +82,7 @@ export function ResumePage({ resume }: ResumePageProps) {
               <h1>{resume.person.name}</h1>
               <p className="role">{resume.person.role}</p>
             </div>
-            <p className="summary">
-              {resume.summary.split("React")[0]}
-              <em>React</em>
-              {resume.summary.split("React").slice(1).join("React")}
-            </p>
+            <p className="summary">{resume.summary}</p>
           </section>
 
           <section className="meta-grid" aria-labelledby="contact-title">
@@ -148,6 +181,34 @@ export function ResumePage({ resume }: ResumePageProps) {
       </div>
     </main>
   );
+}
+
+function getNextThemeMode(themeMode: ThemeMode): ThemeMode {
+  if (themeMode === "system") {
+    return "light";
+  }
+
+  if (themeMode === "light") {
+    return "dark";
+  }
+
+  return "system";
+}
+
+function isThemeMode(value: string | null): value is ThemeMode {
+  return value === "system" || value === "light" || value === "dark";
+}
+
+function ThemeIcon({ themeMode }: { themeMode: ThemeMode }) {
+  if (themeMode === "system") {
+    return <Monitor size={16} aria-hidden="true" />;
+  }
+
+  if (themeMode === "light") {
+    return <Sun size={16} aria-hidden="true" />;
+  }
+
+  return <Moon size={16} aria-hidden="true" />;
 }
 
 function MetaItem({ label, value, href }: { label: string; value: string; href?: string }) {

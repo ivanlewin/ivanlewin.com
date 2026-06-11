@@ -1,12 +1,16 @@
 :root {
-  --ink: #f5f4ef;
-  --paper: #11110f;
-  --muted: #8c8982;
-  --soft: #d8d3c7;
-  --line: #302f2b;
-  --accent: #d7ff64;
-  --accent-2: #80d8ff;
-  --panel: #191916;
+  --ink: #171713;
+  --paper: #fbfaf6;
+  --muted: #747066;
+  --soft: #3f3c35;
+  --line: #d9d4c8;
+  --accent: #2f321b;
+  --accent-2: #171713;
+  --panel: #ffffff;
+  --grid-line: rgba(23, 23, 19, 0.055);
+  --topbar-bg: rgba(251, 250, 246, 0.88);
+  --chip-bg: rgba(23, 23, 19, 0.035);
+  --card-bg: rgba(255, 255, 255, 0.74);
   --danger: #ff7a7a;
 }
 
@@ -36,12 +40,40 @@ a {
 }
 
 .page-shell {
+  --ink: #171713;
+  --paper: #fbfaf6;
+  --muted: #747066;
+  --soft: #3f3c35;
+  --line: #d9d4c8;
+  --accent: #2f321b;
+  --accent-2: #171713;
+  --panel: #ffffff;
+  --grid-line: rgba(23, 23, 19, 0.055);
+  --topbar-bg: rgba(251, 250, 246, 0.88);
+  --chip-bg: rgba(23, 23, 19, 0.035);
+  --card-bg: rgba(255, 255, 255, 0.74);
   min-height: 100vh;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(180deg, var(--grid-line) 1px, transparent 1px),
     var(--paper);
   background-size: 56px 56px;
+  color: var(--ink);
+}
+
+.page-shell[data-theme="dark"] {
+  --ink: #f5f4ef;
+  --paper: #11110f;
+  --muted: #8c8982;
+  --soft: #d8d3c7;
+  --line: #302f2b;
+  --accent: #d7ff64;
+  --accent-2: #f5f4ef;
+  --panel: #191916;
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --topbar-bg: rgba(17, 17, 15, 0.86);
+  --chip-bg: rgba(255, 255, 255, 0.02);
+  --card-bg: rgba(255, 255, 255, 0.025);
 }
 
 .topbar {
@@ -54,7 +86,7 @@ a {
   gap: 16px;
   padding: 18px clamp(18px, 4vw, 48px);
   border-bottom: 1px solid var(--line);
-  background: rgba(17, 17, 15, 0.86);
+  background: var(--topbar-bg);
   backdrop-filter: blur(18px);
 }
 
@@ -136,8 +168,12 @@ a {
 .text-button.primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--paper);
+  color: var(--panel);
   font-weight: 650;
+}
+
+.page-shell[data-theme="dark"] .text-button.primary {
+  color: var(--paper);
 }
 
 .resume-wrap {
@@ -244,14 +280,17 @@ h1 {
 }
 
 .skill-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 5px 9px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--chip-bg);
   color: var(--soft);
   font-family: var(--font-geist-mono), monospace;
   font-size: 11px;
-  line-height: 1;
+  line-height: 1.2;
 }
 
 .language-list {
@@ -390,7 +429,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 16px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--card-bg);
 }
 
 .project-card h3 {
@@ -469,5 +508,109 @@ h1 {
 
   .text-button span {
     display: none;
+  }
+}
+
+@media print {
+  :root {
+    --ink: #000000;
+    --paper: #ffffff;
+    --muted: #4d4d4d;
+    --soft: #1f1f1f;
+    --line: #b8b8b8;
+    --accent: #000000;
+    --accent-2: #000000;
+    --panel: #ffffff;
+    --chip-bg: transparent;
+    --card-bg: transparent;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  .page-shell {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .page-shell {
+    min-height: auto;
+    background-image: none !important;
+  }
+
+  .topbar {
+    display: none;
+  }
+
+  .resume-wrap {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    gap: 28px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .sidebar {
+    gap: 20px;
+  }
+
+  .main-column {
+    gap: 24px;
+  }
+
+  .identity {
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  h1 {
+    max-width: 9ch;
+    color: #000000;
+    font-size: 42px;
+  }
+
+  .summary {
+    color: #1f1f1f;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .summary em,
+  .bullets li::before,
+  .dot.filled {
+    color: #000000;
+    background: #000000;
+  }
+
+  .role,
+  .language-top,
+  .skill-chip,
+  .bullets li,
+  .project-card p {
+    color: #1f1f1f;
+  }
+
+  .project-card,
+  .skill-chip {
+    background: transparent;
+  }
+
+  .experience-item,
+  .compact-item {
+    grid-template-columns: 95px 1fr;
+    break-inside: avoid;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card {
+    min-height: auto;
+    break-inside: avoid;
   }
 }
