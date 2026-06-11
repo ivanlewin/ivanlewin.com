@@ -135,9 +135,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         period: "May 2021 - Oct 2023",
         bullets: [
           "Developed and maintained a production web platform across React, Next.js, TypeScript, Django REST Framework, Python, and PostgreSQL.",
-          "Led major front-end dependency upgrades and modernization work, reducing framework drift while keeping customer-facing workflows stable.",
-          "Internationalized the application and helped ship offline-mode support for field-heavy usage where connectivity is unreliable.",
-          "Wrote technical documentation, supported Customer Success, and guided new teammates through onboarding.",
+          "Solved varied product and technical challenges across frontend, backend, internationalization, offline workflows, and customer-facing reliability.",
+          "Coordinated with engineering, Customer Success, and new teammates through agile delivery, technical documentation, and onboarding.",
         ],
       },
       {
@@ -220,9 +219,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         period: "May 2021 - Oct 2023",
         bullets: [
           "Desarrollé y mantuve una plataforma web en producción con React, Next.js, TypeScript, Django REST Framework, Python y PostgreSQL.",
-          "Llevé adelante actualizaciones importantes de dependencias front-end y modernización, reduciendo deuda sin desestabilizar flujos usados por clientes.",
-          "Internacionalicé partes de la aplicación y ayudé a lanzar soporte offline para uso en campo con conectividad poco confiable.",
-          "Escribí documentación técnica, colaboré con Customer Success y acompañé el onboarding de nuevas personas del equipo.",
+          "Resolví desafíos variados de producto y tecnología en frontend, backend, internacionalización, flujos offline y confiabilidad para clientes.",
+          "Coordiné con ingeniería, Customer Success y nuevas personas del equipo mediante entregas ágiles, documentación técnica y onboarding.",
         ],
       },
       {
