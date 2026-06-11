@@ -178,7 +178,9 @@ export function ResumePage({ resume }: ResumePageProps) {
                   <div className="item-body">
                     <div className="item-title">
                       <h3>{job.role}</h3>
-                      <span>{job.company}</span>
+                      <a href={job.companyUrl} target="_blank" rel="noreferrer">
+                        {job.company}
+                      </a>
                     </div>
                     <ul className="bullets">
                       {job.bullets.map((bullet) => (
@@ -264,7 +266,13 @@ function MetaItem({
   return (
     <div className="meta-item">
       <span>{label}</span>
-      {href ? <a href={href}>{value}</a> : <strong>{value}</strong>}
+      {href ? (
+        <a href={href} target="_blank" rel="noreferrer">
+          {value}
+        </a>
+      ) : (
+        <strong>{value}</strong>
+      )}
     </div>
   );
 }

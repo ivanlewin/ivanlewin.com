@@ -1,4 +1,13 @@
-import { Document, Font, Image, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import {
+  Document,
+  Font,
+  Image,
+  Link,
+  Page,
+  StyleSheet,
+  Text,
+  View,
+} from "@react-pdf/renderer";
 
 import type { Resume } from "@/lib/resume-data";
 
@@ -23,7 +32,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 111,
+    gap: 124,
     marginBottom: 20,
     paddingBottom: 14,
     borderBottomWidth: 1,
@@ -90,6 +99,7 @@ const styles = StyleSheet.create({
   metaValue: {
     color: "#000000",
     fontSize: 8.2,
+    textDecoration: "none",
   },
   skillWrap: {
     gap: 6,
@@ -137,6 +147,10 @@ const styles = StyleSheet.create({
     fontFamily: "Geist",
     fontSize: 11.2,
     marginBottom: 5,
+  },
+  companyLink: {
+    color: "#000000",
+    textDecoration: "none",
   },
   itemPeriod: {
     fontFamily: "Geist",
@@ -229,14 +243,29 @@ export function ResumePdf({ resume }: { resume: Resume }) {
         <View style={styles.layout}>
           <View style={styles.sidebar}>
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{resume.sectionLabels.contact}</Text>
-              <Meta label={resume.contactLabels.location} value={resume.person.location} />
-              <Meta label={resume.contactLabels.github} value={resume.person.github} href={`https://${resume.person.github}`} />
-              <Meta label={resume.contactLabels.linkedin} value={resume.person.linkedin} href={`https://${resume.person.linkedin}`} />
+              <Text style={styles.sectionTitle}>
+                {resume.sectionLabels.contact}
+              </Text>
+              <Meta
+                label={resume.contactLabels.location}
+                value={resume.person.location}
+              />
+              <Meta
+                label={resume.contactLabels.github}
+                value={resume.person.github}
+                href={`https://${resume.person.github}`}
+              />
+              <Meta
+                label={resume.contactLabels.linkedin}
+                value={resume.person.linkedin}
+                href={`https://${resume.person.linkedin}`}
+              />
             </View>
 
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{resume.sectionLabels.stack}</Text>
+              <Text style={styles.sectionTitle}>
+                {resume.sectionLabels.stack}
+              </Text>
               <View style={styles.skillWrap}>
                 {resume.skills.map((skill) => (
                   <Text style={styles.skill} key={skill}>
@@ -247,7 +276,9 @@ export function ResumePdf({ resume }: { resume: Resume }) {
             </View>
 
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{resume.sectionLabels.languages}</Text>
+              <Text style={styles.sectionTitle}>
+                {resume.sectionLabels.languages}
+              </Text>
               {resume.languages.map((language) => (
                 <View style={styles.languageRow} key={language.name}>
                   <View style={styles.languageTop}>
@@ -256,7 +287,14 @@ export function ResumePdf({ resume }: { resume: Resume }) {
                   </View>
                   <View style={styles.dots}>
                     {Array.from({ length: 5 }, (_, index) => (
-                      <Text style={index < language.score ? [styles.dot, styles.filledDot] : styles.dot} key={index} />
+                      <Text
+                        style={
+                          index < language.score
+                            ? [styles.dot, styles.filledDot]
+                            : styles.dot
+                        }
+                        key={index}
+                      />
                     ))}
                   </View>
                 </View>
@@ -266,11 +304,20 @@ export function ResumePdf({ resume }: { resume: Resume }) {
 
           <View style={styles.main}>
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{resume.sectionLabels.experience}</Text>
+              <Text style={styles.sectionTitle}>
+                {resume.sectionLabels.experience}
+              </Text>
               {resume.experience.map((job) => (
-                <View style={styles.job} key={`${job.company}-${job.role}`} wrap={false}>
+                <View
+                  style={styles.job}
+                  key={`${job.company}-${job.role}`}
+                  wrap={false}
+                >
                   <Text style={styles.itemTitle}>
-                    {job.role}, {job.company}
+                    {job.role},{" "}
+                    <Link src={job.companyUrl} style={styles.companyLink}>
+                      {job.company}
+                    </Link>
                   </Text>
                   <Text style={styles.itemPeriod}>{job.period}</Text>
                   {job.bullets.map((bullet) => (
@@ -284,12 +331,16 @@ export function ResumePdf({ resume }: { resume: Resume }) {
             </View>
 
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>{resume.sectionLabels.projects}</Text>
+              <Text style={styles.sectionTitle}>
+                {resume.sectionLabels.projects}
+              </Text>
               <View style={styles.projects}>
                 {resume.projects.map((project) => (
                   <View style={styles.project} key={project.name}>
                     <Text style={styles.projectTitle}>{project.name}</Text>
-                    <Text style={styles.projectDescription}>{project.description}</Text>
+                    <Text style={styles.projectDescription}>
+                      {project.description}
+                    </Text>
                     <View style={styles.tags}>
                       {project.tags.map((tag) => (
                         <Text style={styles.tag} key={tag}>
@@ -302,8 +353,14 @@ export function ResumePdf({ resume }: { resume: Resume }) {
               </View>
             </View>
 
-            <Compact title={resume.sectionLabels.education} items={resume.education} />
-            <Compact title={resume.sectionLabels.courses} items={resume.courses} />
+            <Compact
+              title={resume.sectionLabels.education}
+              items={resume.education}
+            />
+            <Compact
+              title={resume.sectionLabels.courses}
+              items={resume.courses}
+            />
           </View>
         </View>
       </Page>
@@ -311,7 +368,15 @@ export function ResumePdf({ resume }: { resume: Resume }) {
   );
 }
 
-function Meta({ label, value, href }: { label: string; value: string; href?: string }) {
+function Meta({
+  label,
+  value,
+  href,
+}: {
+  label: string;
+  value: string;
+  href?: string;
+}) {
   return (
     <View style={styles.metaItem}>
       <Text style={styles.metaLabel}>{label}</Text>
@@ -341,7 +406,11 @@ function Compact({
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
       {items.map((item) => (
-        <View style={styles.compactItem} key={`${item.period}-${item.title}`} wrap={false}>
+        <View
+          style={styles.compactItem}
+          key={`${item.period}-${item.title}`}
+          wrap={false}
+        >
           <Text style={styles.period}>{item.period}</Text>
           <View style={styles.itemBody}>
             <Text style={styles.compactTitle}>{item.title}</Text>
