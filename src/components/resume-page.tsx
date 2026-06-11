@@ -22,7 +22,8 @@ export function ResumePage({ resume }: ResumePageProps) {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const updateSystemTheme = () => setSystemTheme(mediaQuery.matches ? "dark" : "light");
+    const updateSystemTheme = () =>
+      setSystemTheme(mediaQuery.matches ? "dark" : "light");
     const storedTheme = window.localStorage.getItem("resume-theme");
 
     updateSystemTheme();
@@ -42,7 +43,11 @@ export function ResumePage({ resume }: ResumePageProps) {
   }
 
   return (
-    <main className="page-shell" data-theme={resolvedTheme} data-theme-mode={themeMode}>
+    <main
+      className="page-shell"
+      data-theme={resolvedTheme}
+      data-theme-mode={themeMode}
+    >
       <header className="topbar">
         <Link className="brand-lockup" href={`/${resume.language}`}>
           <span className="mark">{resume.person.initials}</span>
@@ -61,13 +66,24 @@ export function ResumePage({ resume }: ResumePageProps) {
           >
             <ThemeIcon themeMode={themeMode} />
           </button>
-          <Link className="icon-button" href={`/${alternateLanguage}`} title={resume.nav.switchLanguage}>
+          <Link
+            className="icon-button"
+            href={`/${alternateLanguage}`}
+            title={resume.nav.switchLanguage}
+          >
             <Languages size={16} aria-hidden="true" />
           </Link>
-          <button className="icon-button" onClick={() => window.print()} title={resume.nav.print}>
+          <button
+            className="icon-button"
+            onClick={() => window.print()}
+            title={resume.nav.print}
+          >
             <Printer size={16} aria-hidden="true" />
           </button>
-          <a className="text-button primary" href={`/api/resume/${resume.language}`}>
+          <a
+            className="text-button primary"
+            href={`/resume/${resume.language}/pdf`}
+          >
             <Download size={15} aria-hidden="true" />
             <span>{resume.nav.download}</span>
           </a>
@@ -90,9 +106,20 @@ export function ResumePage({ resume }: ResumePageProps) {
               {resume.sectionLabels.contact}
             </h2>
             <div className="meta-list">
-              <MetaItem label={resume.contactLabels.location} value={resume.person.location} />
-              <MetaItem label={resume.contactLabels.github} value={resume.person.github} href={`https://${resume.person.github}`} />
-              <MetaItem label={resume.contactLabels.linkedin} value={resume.person.linkedin} href={`https://${resume.person.linkedin}`} />
+              <MetaItem
+                label={resume.contactLabels.location}
+                value={resume.person.location}
+              />
+              <MetaItem
+                label={resume.contactLabels.github}
+                value={resume.person.github}
+                href={`https://${resume.person.github}`}
+              />
+              <MetaItem
+                label={resume.contactLabels.linkedin}
+                value={resume.person.linkedin}
+                href={`https://${resume.person.linkedin}`}
+              />
             </div>
           </section>
 
@@ -122,7 +149,12 @@ export function ResumePage({ resume }: ResumePageProps) {
                   </div>
                   <div className="dots" aria-hidden="true">
                     {Array.from({ length: 5 }, (_, index) => (
-                      <span className={index < language.score ? "dot filled" : "dot"} key={index} />
+                      <span
+                        className={
+                          index < language.score ? "dot filled" : "dot"
+                        }
+                        key={index}
+                      />
                     ))}
                   </div>
                 </div>
@@ -138,7 +170,10 @@ export function ResumePage({ resume }: ResumePageProps) {
             </h2>
             <div className="experience-list">
               {resume.experience.map((job) => (
-                <article className="experience-item" key={`${job.company}-${job.role}`}>
+                <article
+                  className="experience-item"
+                  key={`${job.company}-${job.role}`}
+                >
                   <p className="date-range">{job.period}</p>
                   <div className="item-body">
                     <div className="item-title">
@@ -175,8 +210,14 @@ export function ResumePage({ resume }: ResumePageProps) {
             </div>
           </section>
 
-          <CompactSection title={resume.sectionLabels.education} items={resume.education} />
-          <CompactSection title={resume.sectionLabels.courses} items={resume.courses} />
+          <CompactSection
+            title={resume.sectionLabels.education}
+            items={resume.education}
+          />
+          <CompactSection
+            title={resume.sectionLabels.courses}
+            items={resume.courses}
+          />
         </div>
       </div>
     </main>
@@ -211,7 +252,15 @@ function ThemeIcon({ themeMode }: { themeMode: ThemeMode }) {
   return <Moon size={16} aria-hidden="true" />;
 }
 
-function MetaItem({ label, value, href }: { label: string; value: string; href?: string }) {
+function MetaItem({
+  label,
+  value,
+  href,
+}: {
+  label: string;
+  value: string;
+  href?: string;
+}) {
   return (
     <div className="meta-item">
       <span>{label}</span>
@@ -238,7 +287,10 @@ function CompactSection({
       </h2>
       <div className="compact-list">
         {items.map((item) => (
-          <article className="compact-item" key={`${item.period}-${item.title}`}>
+          <article
+            className="compact-item"
+            key={`${item.period}-${item.title}`}
+          >
             <p className="date-range">{item.period}</p>
             <div className="item-body">
               <strong>{item.title}</strong>
