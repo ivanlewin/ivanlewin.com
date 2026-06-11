@@ -228,7 +228,6 @@ export function ResumePdf({ resume }: { resume: Resume }) {
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>{resume.sectionLabels.contact}</Text>
               <Meta label={resume.contactLabels.location} value={resume.person.location} />
-              <Meta label={resume.contactLabels.email} value={resume.person.email} href={`mailto:${resume.person.email}`} />
               <Meta label={resume.contactLabels.github} value={resume.person.github} href={`https://${resume.person.github}`} />
               <Meta label={resume.contactLabels.linkedin} value={resume.person.linkedin} href={`https://${resume.person.linkedin}`} />
             </View>
@@ -332,6 +331,10 @@ function Compact({
   title: string;
   items: Array<{ period: string; title: string; detail: string }>;
 }) {
+  if (items.length === 0) {
+    return null;
+  }
+
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>

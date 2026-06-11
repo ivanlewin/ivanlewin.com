@@ -9,7 +9,6 @@ export type Resume = {
     initials: string;
     role: string;
     location: string;
-    email: string;
     github: string;
     linkedin: string;
   };
@@ -30,7 +29,6 @@ export type Resume = {
   };
   contactLabels: {
     location: string;
-    email: string;
     github: string;
     linkedin: string;
   };
@@ -68,7 +66,6 @@ const shared = {
     name: "Ivan Lewin",
     initials: "IL",
     location: "Buenos Aires, Argentina",
-    email: "ivanlewin.trabajo@gmail.com",
     github: "github.com/ivanlewin",
     linkedin: "linkedin.com/in/ivanlewin",
   },
@@ -115,7 +112,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     },
     contactLabels: {
       location: "Location",
-      email: "Email",
       github: "GitHub",
       linkedin: "LinkedIn",
     },
@@ -174,24 +170,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         tags: ["Docs", "Support", "Onboarding"],
       },
     ],
-    education: [
-      {
-        period: "2023 - Present",
-        title: "Universidad de Buenos Aires, Bachelor's in Systems Analysis",
-        detail: "Licenciatura en Analisis de Sistemas, FIUBA.",
-      },
-      {
-        period: "2013 - 2017",
-        title: "Colegio Nacional de Buenos Aires, High School",
-        detail: "Bachiller.",
-      },
-    ],
-    courses: [
-      { period: "2023", title: "Epic React, Kent C. Dodds", detail: "Advanced React architecture and patterns." },
-      { period: "2021", title: "Just JavaScript, Dan Abramov", detail: "JavaScript mental models and fundamentals." },
-      { period: "2021", title: "The Frontend Developer Career Path, Scrimba", detail: "Frontend foundations and applied UI work." },
-      { period: "2020", title: "CS50's Introduction to Computer Science, HarvardX", detail: "Computer science fundamentals." },
-    ],
+    education: [],
+    courses: [],
   },
   es: {
     language: "es",
@@ -219,7 +199,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     },
     contactLabels: {
       location: "Ubicacion",
-      email: "Email",
       github: "GitHub",
       linkedin: "LinkedIn",
     },
@@ -278,24 +257,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         tags: ["Docs", "Soporte", "Onboarding"],
       },
     ],
-    education: [
-      {
-        period: "2023 - Presente",
-        title: "Universidad de Buenos Aires, Licenciatura en Analisis de Sistemas",
-        detail: "FIUBA.",
-      },
-      {
-        period: "2013 - 2017",
-        title: "Colegio Nacional de Buenos Aires, Bachiller",
-        detail: "Educacion secundaria.",
-      },
-    ],
-    courses: [
-      { period: "2023", title: "Epic React, Kent C. Dodds", detail: "Arquitectura y patrones avanzados de React." },
-      { period: "2021", title: "Just JavaScript, Dan Abramov", detail: "Modelos mentales y fundamentos de JavaScript." },
-      { period: "2021", title: "The Frontend Developer Career Path, Scrimba", detail: "Fundamentos frontend y trabajo aplicado de UI." },
-      { period: "2020", title: "CS50's Introduction to Computer Science, HarvardX", detail: "Fundamentos de ciencias de la computacion." },
-    ],
+    education: [],
+    courses: [],
   },
 };
 

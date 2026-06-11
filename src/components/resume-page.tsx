@@ -58,7 +58,6 @@ export function ResumePage({ resume }: ResumePageProps) {
             </h2>
             <div className="meta-list">
               <MetaItem label={resume.contactLabels.location} value={resume.person.location} />
-              <MetaItem label={resume.contactLabels.email} value={resume.person.email} href={`mailto:${resume.person.email}`} />
               <MetaItem label={resume.contactLabels.github} value={resume.person.github} href={`https://${resume.person.github}`} />
               <MetaItem label={resume.contactLabels.linkedin} value={resume.person.linkedin} href={`https://${resume.person.linkedin}`} />
             </div>
@@ -167,6 +166,10 @@ function CompactSection({
   title: string;
   items: Array<{ period: string; title: string; detail: string }>;
 }) {
+  if (items.length === 0) {
+    return null;
+  }
+
   return (
     <section className="section" aria-labelledby={`${title}-title`}>
       <h2 className="section-title" id={`${title}-title`}>
