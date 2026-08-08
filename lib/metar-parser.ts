@@ -88,10 +88,7 @@ export function decodeWeather(code: string): string {
 }
 
 export function parseMetar(raw: string): ParsedMetar {
-  const tokens = raw
-    .replace(/=\s*$/, "")
-    .trim()
-    .split(/\s+/);
+  const tokens = raw.replace(/=\s*$/, "").trim().split(/\s+/);
   let idx = 0;
 
   const result: ParsedMetar = {
@@ -136,12 +133,9 @@ export function parseMetar(raw: string): ParsedMetar {
   if (tokens[idx] === "AUTO" || tokens[idx] === "COR") idx++;
 
   // Wind: dddssKT or dddssGggKT or VRBssKT
-  const windMatch = tokens[idx]?.match(
-    /^(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?KT$/
-  );
+  const windMatch = tokens[idx]?.match(/^(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?KT$/);
   if (windMatch) {
-    result.windDir =
-      windMatch[1] === "VRB" ? "VRB" : parseInt(windMatch[1]);
+    result.windDir = windMatch[1] === "VRB" ? "VRB" : parseInt(windMatch[1]);
     result.windSpeedKt = parseInt(windMatch[2]);
     if (windMatch[3]) result.windGustKt = parseInt(windMatch[3]);
     idx++;
@@ -182,8 +176,7 @@ export function parseMetar(raw: string): ParsedMetar {
     }
 
     // Cloud layers
-    const cloudRegex =
-      /^(FEW|SCT|BKN|OVC|NSC|NCD|SKC|CLR)(\d{3})?(CB|TCU)?$/;
+    const cloudRegex = /^(FEW|SCT|BKN|OVC|NSC|NCD|SKC|CLR)(\d{3})?(CB|TCU)?$/;
     while (tokens[idx] && cloudRegex.test(tokens[idx])) {
       const cm = tokens[idx].match(cloudRegex)!;
       result.clouds.push({
@@ -238,10 +231,7 @@ function deriveFlightCategory(m: ParsedMetar): ParsedMetar["flightCategory"] {
   let ceiling: number | null = null;
 
   for (const layer of m.clouds) {
-    if (
-      (layer.cover === "BKN" || layer.cover === "OVC") &&
-      layer.baseHundredFt !== null
-    ) {
+    if ((layer.cover === "BKN" || layer.cover === "OVC") && layer.baseHundredFt !== null) {
       if (ceiling === null || layer.baseHundredFt < ceiling) {
         ceiling = layer.baseHundredFt;
       }

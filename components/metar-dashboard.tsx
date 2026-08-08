@@ -38,11 +38,10 @@ export function MetarDashboard() {
 
   const apiUrl = `/api/metar?codes=${activeCodes.join(",")}&_k=${refreshKey}`;
 
-  const { data, error, isLoading, isValidating } = useSWR<MetarResponse>(
-    apiUrl,
-    fetcher,
-    { refreshInterval: 0, revalidateOnFocus: false }
-  );
+  const { data, error, isLoading, isValidating } = useSWR<MetarResponse>(apiUrl, fetcher, {
+    refreshInterval: 0,
+    revalidateOnFocus: false,
+  });
 
   const handleApply = useCallback(() => {
     const codes = inputValue
@@ -79,18 +78,75 @@ export function MetarDashboard() {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" className="text-primary shrink-0">
-              <circle cx="14" cy="14" r="12" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.3" />
-              <circle cx="14" cy="14" r="7" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.6" />
-              <line x1="14" y1="2" x2="14" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <line x1="14" y1="22" x2="14" y2="26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <line x1="2" y1="14" x2="6" y2="14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <line x1="22" y1="14" x2="26" y2="14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              aria-hidden="true"
+              className="text-primary shrink-0"
+            >
+              <circle
+                cx="14"
+                cy="14"
+                r="12"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeOpacity="0.3"
+              />
+              <circle
+                cx="14"
+                cy="14"
+                r="7"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeOpacity="0.6"
+              />
+              <line
+                x1="14"
+                y1="2"
+                x2="14"
+                y2="6"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="14"
+                y1="22"
+                x2="14"
+                y2="26"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="2"
+                y1="14"
+                x2="6"
+                y2="14"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <line
+                x1="22"
+                y1="14"
+                x2="26"
+                y2="14"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
               <circle cx="14" cy="14" r="2" fill="currentColor" />
             </svg>
             <div>
-              <h1 className="text-base font-bold text-foreground leading-tight tracking-tight">METAR</h1>
-              <p className="text-[11px] text-muted-foreground leading-none">Servicio Meteorológico Nacional</p>
+              <h1 className="text-base font-bold text-foreground leading-tight tracking-tight">
+                METAR
+              </h1>
+              <p className="text-[11px] text-muted-foreground leading-none">
+                Servicio Meteorológico Nacional
+              </p>
             </div>
           </div>
 
@@ -107,12 +163,23 @@ export function MetarDashboard() {
               disabled={isLoading || isValidating}
               className="gap-1.5"
             >
-              {(isLoading || isValidating) ? (
+              {isLoading || isValidating ? (
                 <Spinner className="size-3.5" />
               ) : (
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M1 7a6 6 0 1 0 1.1-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  <polyline points="1,2 1,7 6,7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M1 7a6 6 0 1 0 1.1-3.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <polyline
+                    points="1,2 1,7 6,7"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               )}
               Refresh
@@ -150,7 +217,7 @@ export function MetarDashboard() {
                     "rounded-md border px-3 py-1 text-xs font-medium transition-colors",
                     isActive
                       ? "border-primary bg-primary/15 text-primary"
-                      : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                      : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30",
                   )}
                 >
                   {p.label}

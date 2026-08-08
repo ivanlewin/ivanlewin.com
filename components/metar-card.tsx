@@ -21,13 +21,16 @@ function WindDial({ dir }: { dir: number | "VRB" | null }) {
   // SVG compass needle
   const angle = dir;
   return (
-    <svg
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      aria-label={`Wind from ${dir}°`}
-    >
-      <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1" />
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-label={`Wind from ${dir}°`}>
+      <circle
+        cx="16"
+        cy="16"
+        r="14"
+        fill="none"
+        stroke="currentColor"
+        strokeOpacity="0.2"
+        strokeWidth="1"
+      />
       {/* Compass marks */}
       {[0, 90, 180, 270].map((a) => (
         <line
@@ -44,7 +47,15 @@ function WindDial({ dir }: { dir: number | "VRB" | null }) {
       ))}
       {/* Wind arrow pointing FROM direction (tail) */}
       <g transform={`rotate(${angle} 16 16)`}>
-        <line x1="16" y1="6" x2="16" y2="26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <line
+          x1="16"
+          y1="6"
+          x2="16"
+          y2="26"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
         <polygon points="16,4 13,11 19,11" fill="currentColor" />
       </g>
     </svg>
@@ -54,7 +65,9 @@ function WindDial({ dir }: { dir: number | "VRB" | null }) {
 function StatItem({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">{label}</span>
+      <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">
+        {label}
+      </span>
       <span className="text-sm font-semibold text-foreground leading-tight">{value}</span>
       {sub && <span className="text-[11px] text-muted-foreground">{sub}</span>}
     </div>
@@ -76,7 +89,12 @@ function CloudBadge({ cover, base, type }: { cover: string; base: number | null;
   const ftLabel = base !== null ? `${(base * 100).toLocaleString()} ft` : "";
 
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-mono font-medium", colorMap[cover] ?? "text-muted-foreground bg-muted/30")}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-mono font-medium",
+        colorMap[cover] ?? "text-muted-foreground bg-muted/30",
+      )}
+    >
       {cover}
       {base !== null && <span className="opacity-70">{ftLabel}</span>}
       {type && <span className="font-bold">{type}</span>}
@@ -92,8 +110,8 @@ export function MetarCard({ entry }: MetarCardProps) {
     parsed.windDir === null
       ? "—"
       : parsed.windDir === "VRB"
-      ? "Variable"
-      : `${String(parsed.windDir).padStart(3, "0")}°`;
+        ? "Variable"
+        : `${String(parsed.windDir).padStart(3, "0")}°`;
 
   const windSpeedLabel =
     parsed.windSpeedKt !== null
@@ -103,17 +121,14 @@ export function MetarCard({ entry }: MetarCardProps) {
   const visLabel = parsed.cavok
     ? "CAVOK"
     : parsed.visibilityM === null
-    ? "—"
-    : parsed.visibilityM >= 9999
-    ? "10 km+"
-    : `${parsed.visibilityM} m`;
+      ? "—"
+      : parsed.visibilityM >= 9999
+        ? "10 km+"
+        : `${parsed.visibilityM} m`;
 
-  const tempLabel =
-    parsed.tempC !== null ? `${parsed.tempC}°C` : "—";
-  const dewpLabel =
-    parsed.dewpointC !== null ? `${parsed.dewpointC}°C` : "—";
-  const qnhLabel =
-    parsed.qnhHpa !== null ? `${parsed.qnhHpa} hPa` : "—";
+  const tempLabel = parsed.tempC !== null ? `${parsed.tempC}°C` : "—";
+  const dewpLabel = parsed.dewpointC !== null ? `${parsed.dewpointC}°C` : "—";
+  const qnhLabel = parsed.qnhHpa !== null ? `${parsed.qnhHpa} hPa` : "—";
 
   const timeLabel =
     parsed.day && parsed.hour !== null
@@ -125,13 +140,22 @@ export function MetarCard({ entry }: MetarCardProps) {
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-2xl font-bold text-foreground tracking-tight">{parsed.icao || entry.icao}</span>
+          <span className="font-mono text-2xl font-bold text-foreground tracking-tight">
+            {parsed.icao || entry.icao}
+          </span>
           <div className="flex flex-col">
-            <span className="text-sm font-medium text-foreground leading-tight text-pretty">{entry.airportName}</span>
+            <span className="text-sm font-medium text-foreground leading-tight text-pretty">
+              {entry.airportName}
+            </span>
             <span className="text-[11px] text-muted-foreground font-mono">{timeLabel}</span>
           </div>
         </div>
-        <span className={cn("rounded border px-2.5 py-1 text-xs font-mono font-bold tracking-widest", catStyle)}>
+        <span
+          className={cn(
+            "rounded border px-2.5 py-1 text-xs font-mono font-bold tracking-widest",
+            catStyle,
+          )}
+        >
           {parsed.flightCategory}
         </span>
       </div>
@@ -144,11 +168,17 @@ export function MetarCard({ entry }: MetarCardProps) {
             <WindDial dir={parsed.windDir} />
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">Wind</span>
-            <span className="text-sm font-semibold text-foreground leading-tight">{windDirLabel}</span>
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">
+              Wind
+            </span>
+            <span className="text-sm font-semibold text-foreground leading-tight">
+              {windDirLabel}
+            </span>
             <span className="text-[11px] text-muted-foreground">{windSpeedLabel}</span>
             {parsed.windVariableFrom !== undefined && (
-              <span className="text-[11px] text-muted-foreground">{parsed.windVariableFrom}°–{parsed.windVariableTo}°</span>
+              <span className="text-[11px] text-muted-foreground">
+                {parsed.windVariableFrom}°–{parsed.windVariableTo}°
+              </span>
             )}
           </div>
         </div>
@@ -170,7 +200,11 @@ export function MetarCard({ entry }: MetarCardProps) {
             <CloudBadge key={i} cover={layer.cover} base={layer.baseHundredFt} type={layer.type} />
           ))}
           {parsed.weather.map((wx, i) => (
-            <span key={i} className="inline-flex items-center gap-1 rounded border border-[oklch(0.78_0.18_85)]/40 bg-[oklch(0.78_0.18_85)]/10 text-[oklch(0.78_0.18_85)] px-2 py-0.5 text-xs font-mono font-medium" title={decodeWeather(wx)}>
+            <span
+              key={i}
+              className="inline-flex items-center gap-1 rounded border border-[oklch(0.78_0.18_85)]/40 bg-[oklch(0.78_0.18_85)]/10 text-[oklch(0.78_0.18_85)] px-2 py-0.5 text-xs font-mono font-medium"
+              title={decodeWeather(wx)}
+            >
               {wx}
             </span>
           ))}
@@ -182,7 +216,9 @@ export function MetarCard({ entry }: MetarCardProps) {
 
       {/* Raw METAR */}
       <div className="px-4 py-3">
-        <p className="font-mono text-xs text-muted-foreground leading-relaxed break-all select-all">{entry.raw}</p>
+        <p className="font-mono text-xs text-muted-foreground leading-relaxed break-all select-all">
+          {entry.raw}
+        </p>
       </div>
     </article>
   );

@@ -27,9 +27,7 @@ function parseMetarHtml(html: string): MetarEntry[] {
 
   let match: RegExpExecArray | null;
   while ((match = blockRegex.exec(html)) !== null) {
-    const airportName = match[1]
-      .replace(/aeropuerto\s*/i, "")
-      .trim();
+    const airportName = match[1].replace(/aeropuerto\s*/i, "").trim();
     const datetime = match[2].trim();
     // Raw METAR text — strip any remaining HTML tags
     const rawRaw = match[3].replace(/<[^>]+>/g, "").trim();
@@ -48,10 +46,7 @@ export async function GET(request: NextRequest) {
   const codesParam = searchParams.get("codes");
 
   if (!codesParam) {
-    return NextResponse.json(
-      { error: "Missing required query parameter: codes" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Missing required query parameter: codes" }, { status: 400 });
   }
 
   const codes = codesParam
@@ -60,10 +55,7 @@ export async function GET(request: NextRequest) {
     .filter(Boolean);
 
   if (codes.length === 0) {
-    return NextResponse.json(
-      { error: "No valid airport codes provided" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "No valid airport codes provided" }, { status: 400 });
   }
 
   const url = getMetarUrl(codes);
@@ -78,10 +70,7 @@ export async function GET(request: NextRequest) {
     });
 
     if (!response.ok) {
-      return NextResponse.json(
-        { error: `SMN returned HTTP ${response.status}` },
-        { status: 502 }
-      );
+      return NextResponse.json({ error: `SMN returned HTTP ${response.status}` }, { status: 502 });
     }
 
     const html = await response.text();
@@ -90,9 +79,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ entries, fetchedAt: new Date().toISOString() });
   } catch (err) {
     console.error("[metar-api]", err);
-    return NextResponse.json(
-      { error: "Failed to fetch data from SMN" },
-      { status: 502 }
-    );
+    return NextResponse.json({ error: "Failed to fetch data from SMN" }, { status: 502 });
   }
 }
