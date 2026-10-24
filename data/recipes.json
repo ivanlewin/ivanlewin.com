@@ -3,10 +3,7 @@
     "title": "Pumpkin Bread",
     "servings": 16,
     "summary": "A soft, warmly spiced pumpkin loaf. One bowl, a whisk, and a little patience while it cools.",
-    "prep": [
-      "Preheat oven to 350°F / 175°C",
-      "Line a loaf pan with parchment paper on all sides"
-    ],
+    "prep": ["Preheat oven to 350°F / 175°C", "Line a loaf pan with parchment paper on all sides"],
     "ingredients": [
       {
         "name": "all-purpose flour",
@@ -133,10 +130,7 @@
     ],
     "id": "bff374742e",
     "category": "Sweet",
-    "tags": [
-      "Baking",
-      "Pumpkin"
-    ],
+    "tags": ["Baking", "Pumpkin"],
     "yieldUnit": "servings",
     "yieldNote": "1 loaf",
     "author": "Sarah Fennel",
@@ -146,9 +140,7 @@
     "title": "Cheese and Onion Scones",
     "servings": 5,
     "summary": "Buttery scones with sharp cheddar and spring onions, finished with an egg wash and baked until golden.",
-    "prep": [
-      "Preheat oven to 200°C / 400°F (Gas Mark 6)"
-    ],
+    "prep": ["Preheat oven to 200°C / 400°F (Gas Mark 6)"],
     "ingredients": [
       {
         "name": "self-raising flour",
@@ -224,10 +216,7 @@
     ],
     "id": "1624ad4ff1",
     "category": "Savory",
-    "tags": [
-      "Baking",
-      "Cheese"
-    ],
+    "tags": ["Baking", "Cheese"],
     "yieldUnit": "scones",
     "yieldNote": null,
     "author": "Apply To Face Blog",

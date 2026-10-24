@@ -1070,6 +1070,12 @@ input:focus-visible,
   }
 }
 @media (max-width: 760px) {
+  .recipe-table {
+    min-width: 760px;
+  }
+  .recipe-table .ingredient-column {
+    width: 180px;
+  }
   .site-header {
     height: 74px;
   }

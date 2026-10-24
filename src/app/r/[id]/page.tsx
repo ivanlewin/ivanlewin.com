@@ -24,13 +24,11 @@ export default async function RecipePage({ params }: Props) {
     description: recipe.summary,
     author: { "@type": "Person", name: recipe.author },
     recipeYield: `${recipe.servings} ${recipe.yieldUnit}`,
-    recipeIngredient: recipe.ingredients.map(
-      (i) => `${i.quantity} ${i.unit} ${i.name}`,
-    ),
-    recipeInstructions: [
-      ...recipe.prep,
-      ...recipe.steps.map((s) => s.label),
-    ].map((text) => ({ "@type": "HowToStep", text })),
+    recipeIngredient: recipe.ingredients.map((i) => `${i.quantity} ${i.unit} ${i.name}`),
+    recipeInstructions: [...recipe.prep, ...recipe.steps.map((s) => s.label)].map((text) => ({
+      "@type": "HowToStep",
+      text,
+    })),
     isBasedOn: recipe.source,
   };
   return (

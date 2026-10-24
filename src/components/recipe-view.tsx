@@ -14,13 +14,10 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
   const [cooking, setCooking] = useState(false);
   const [message, setMessage] = useState("");
   const storageKey = `recetas-progress-v1:${recipe.id}`;
-  const total =
-    recipe.prep.length + recipe.ingredients.length + recipe.steps.length;
+  const total = recipe.prep.length + recipe.ingredients.length + recipe.steps.length;
   useEffect(() => {
     try {
-      const saved: unknown = JSON.parse(
-        localStorage.getItem(storageKey) || "[]",
-      );
+      const saved: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
       const allowed = new Set([
         ...recipe.prep.map((_, i) => `p${i}`),
         ...recipe.ingredients.map((_, i) => `i${i}`),
@@ -29,10 +26,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
       if (Array.isArray(saved))
         setChecked([
           ...new Set(
-            saved.filter(
-              (key): key is string =>
-                typeof key === "string" && allowed.has(key),
-            ),
+            saved.filter((key): key is string => typeof key === "string" && allowed.has(key)),
           ),
         ]);
     } catch {
@@ -62,9 +56,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
   }
   function toggle(key: string) {
     updateChecked(
-      checked.includes(key)
-        ? checked.filter((item) => item !== key)
-        : [...checked, key],
+      checked.includes(key) ? checked.filter((item) => item !== key) : [...checked, key],
     );
   }
   async function copy() {
@@ -102,8 +94,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
         <p className="recipe-summary">{recipe.summary}</p>
         <div className="recipe-meta">
           <span>
-            <strong>{formatQuantity(recipe.servings * scale)}</strong>{" "}
-            {recipe.yieldUnit}
+            <strong>{formatQuantity(recipe.servings * scale)}</strong> {recipe.yieldUnit}
             {recipe.yieldNote
               ? ` · ${formatQuantity(scale)} ${scale === 1 ? "loaf" : "loaves"}`
               : ""}
@@ -138,8 +129,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
                 value={scale}
                 onChange={(event) => {
                   const value = event.target.valueAsNumber;
-                  if (Number.isFinite(value) && value >= 0.25 && value <= 20)
-                    setScale(value);
+                  if (Number.isFinite(value) && value >= 0.25 && value <= 20) setScale(value);
                 }}
               />
               <span>×</span>
@@ -149,11 +139,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
             <span className="control-label">UNITS</span>
             <div className="segmented">
               {(["metric", "cups"] as const).map((unit) => (
-                <button
-                  key={unit}
-                  aria-pressed={units === unit}
-                  onClick={() => setUnits(unit)}
-                >
+                <button key={unit} aria-pressed={units === unit} onClick={() => setUnits(unit)}>
                   {unit === "metric" ? "Grams" : "Cups"}
                 </button>
               ))}
@@ -259,10 +245,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
           </a>
         </p>
       </div>
-      <div
-        role="status"
-        className={`toast no-print ${message ? "visible" : ""}`}
-      >
+      <div role="status" className={`toast no-print ${message ? "visible" : ""}`}>
         {message}
       </div>
     </article>

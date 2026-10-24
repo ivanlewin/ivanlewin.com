@@ -41,8 +41,8 @@ export function RecipeTable({
     <table className={`recipe-table ${miniature ? "miniature" : ""}`}>
       {!miniature ? (
         <caption className="sr-only">
-          {recipe.title}: ingredients in rows, preparation steps from left to
-          right. Tap an ingredient or step to mark it complete.
+          {recipe.title}: ingredients in rows, preparation steps from left to right. Tap an
+          ingredient or step to mark it complete.
         </caption>
       ) : null}
       <colgroup>
@@ -78,8 +78,7 @@ export function RecipeTable({
               {cellContent(
                 `i${row}`,
                 <>
-                  <strong>{ingredientAmount(ingredient, scale, units)}</strong>{" "}
-                  {ingredient.name}
+                  <strong>{ingredientAmount(ingredient, scale, units)}</strong> {ingredient.name}
                 </>,
                 ingredient.name,
               )}
@@ -97,37 +96,23 @@ export function RecipeTable({
                     className={`step-cell ${checked.includes(`s${stepIndex}`) ? "completed" : ""}`}
                     style={{ "--tint": `${9 + column * 4}%` } as CSSProperties}
                   >
-                    {cellContent(
-                      `s${stepIndex}`,
-                      <span>{step.label}</span>,
-                      step.label,
-                    )}
+                    {cellContent(`s${stepIndex}`, <span>{step.label}</span>, step.label)}
                   </td>
                 );
               }
               if (
                 recipe.steps.some(
-                  (step) =>
-                    step.column === column &&
-                    row > step.start &&
-                    row <= step.end,
+                  (step) => step.column === column && row > step.start && row <= step.end,
                 )
               )
                 return null;
               const hasStep = (index: number) =>
                 recipe.steps.some(
-                  (step) =>
-                    step.column === column &&
-                    index >= step.start &&
-                    index <= step.end,
+                  (step) => step.column === column && index >= step.start && index <= step.end,
                 );
               if (row > 0 && !hasStep(row - 1)) return null;
               let blankEnd = row;
-              while (
-                blankEnd + 1 < recipe.ingredients.length &&
-                !hasStep(blankEnd + 1)
-              )
-                blankEnd++;
+              while (blankEnd + 1 < recipe.ingredients.length && !hasStep(blankEnd + 1)) blankEnd++;
               return (
                 <td
                   className="blank-cell"

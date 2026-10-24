@@ -19,15 +19,9 @@ export const metadata: Metadata = {
 
 const themeScript = `try{let t=localStorage.getItem('recetas-theme');document.documentElement.dataset.theme=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch{}`;
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a className="skip-link" href="#main">
@@ -39,11 +33,7 @@ export default function RootLayout({
           <span>A little library. A lot of good cooking.</span>
           <span>
             Table format inspired by{" "}
-            <a
-              href="https://www.cookingforengineers.com"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://www.cookingforengineers.com" target="_blank" rel="noreferrer">
               Cooking for Engineers ↗
             </a>
           </span>

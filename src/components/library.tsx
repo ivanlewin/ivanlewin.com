@@ -44,11 +44,7 @@ export function Library({ recipes }: { recipes: Recipe[] }) {
         <div className="library-toolbar">
           <div className="filter-tabs" aria-label="Filter recipes">
             {["All recipes", "Sweet", "Savory"].map((tab) => (
-              <button
-                key={tab}
-                aria-pressed={category === tab}
-                onClick={() => setCategory(tab)}
-              >
+              <button key={tab} aria-pressed={category === tab} onClick={() => setCategory(tab)}>
                 {tab}
                 {tab === "All recipes" ? <span>{recipes.length}</span> : null}
               </button>
@@ -101,21 +97,18 @@ export function Library({ recipes }: { recipes: Recipe[] }) {
                 </div>
                 <div className="card-body">
                   <div className="card-category">
-                    <span
-                      className={`category-dot ${recipe.category.toLowerCase()}`}
-                    />
+                    <span className={`category-dot ${recipe.category.toLowerCase()}`} />
                     {recipe.category}
                     <span className="card-yield">
-                      {recipe.yieldNote ||
-                        `${recipe.servings} ${recipe.yieldUnit}`}
+                      {recipe.yieldNote || `${recipe.servings} ${recipe.yieldUnit}`}
                     </span>
                   </div>
                   <h2>{recipe.title}</h2>
                   <p>{recipe.summary}</p>
                   <div className="card-bottom">
                     <span>
-                      {recipe.ingredients.length} ingredients <span>·</span>{" "}
-                      {recipe.steps.length} steps
+                      {recipe.ingredients.length} ingredients <span>·</span> {recipe.steps.length}{" "}
+                      steps
                     </span>
                     <span className="card-arrow">
                       <Icon name="arrow" />

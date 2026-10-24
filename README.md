@@ -18,6 +18,6 @@ Each step has a zero-based `column` and inclusive ingredient row range (`start`,
 
 ## Verification and deployment
 
-Run `pnpm test` and `pnpm build`. For browser checks, start the app, run `pnpm exec playwright install chromium` once, then `pnpm test:e2e`. Set `TEST_BASE_URL` to test a deployed site. The suite covers search, filters, serving scaling, cup conversions, saved progress, cooking mode, theme persistence, mobile overflow, print visibility, and missing recipes.
+Run `pnpm lint`, `pnpm typecheck`, and `pnpm build` for validation. Run `pnpm lint:fix` to apply lint fixes and `pnpm fmt` to format with oxfmt. This project uses pnpm, oxlint, and oxfmt, with no test framework.
 
 Deploy with `vercel --prod --scope ivanlewin`. The Postgres connection is supplied by the linked Neon integration. Database failures show a retry page rather than serving seed data silently. Vercel deployment history provides application rollback; the seed file provides a reproducible copy of the initial library. This repository does not provide an administrative editor, cross-device progress sync, recipe conversion AI, or user accounts.
