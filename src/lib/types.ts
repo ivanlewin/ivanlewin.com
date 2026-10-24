@@ -5,7 +5,12 @@ export type Ingredient = {
   alternative?: { quantity: number; unit: string };
 };
 
-export type RecipeStep = { label: string; start: number; end: number; column: number };
+export type RecipeStep = {
+  label: string;
+  start: number;
+  end: number;
+  column: number;
+};
 
 export type Recipe = {
   id: string;

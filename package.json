@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.15.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "db:seed": "node --env-file=.env.local scripts/seed.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:seed": "node --experimental-strip-types --env-file=.env.local scripts/seed.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:e2e": "playwright test"
   },
@@ -26,6 +30,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "prettier": "^3.9.10",
     "typescript": "^5"
   }
 }
