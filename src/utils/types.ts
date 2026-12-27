@@ -1,5 +1,3 @@
-import { email, uuidv4 } from "zod";
-
 export const isNonEmptyString = (value: unknown): value is string =>
   typeof value === "string" && value !== "";
 
@@ -22,14 +20,6 @@ export const isArray = (value: unknown): value is Array<unknown> => Array.isArra
 
 export const isNonNullOrUndefined = (value: unknown): value is NonNullable<unknown> =>
   value !== null && value !== undefined;
-
-export function isUUIDv4(value: unknown): value is string {
-  return typeof value === "string" && uuidv4().safeParse(value).success;
-}
-
-export function isValidEmail(value: unknown): value is string {
-  return typeof value === "string" && email().safeParse(value).success;
-}
 
 export function isValidNumber(number: unknown): number is number {
   return typeof number === "number" && !isNaN(number);

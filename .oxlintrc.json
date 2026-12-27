@@ -7,15 +7,15 @@
     "pedantic": "error",
     "perf": "error"
   },
+  "ignorePatterns": ["next-env.d.ts", ".next/**"],
   "settings": {
-    "next": {
-      "rootDir": "."
-    },
-    "react": {
-      "version": "19.2.4"
-    }
+    "next": { "rootDir": "." },
+    "react": { "version": "19.3.1" }
   },
   "rules": {
-    "react/react-in-jsx-scope": "off"
+    "react/react-in-jsx-scope": "off",
+    "eslint/max-lines-per-function": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css", "server-only"] }],
+    "react/jsx-no-constructed-context-values": "off"
   }
 }

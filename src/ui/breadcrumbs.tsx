@@ -1,0 +1,43 @@
+import type { ReactNode } from "react";
+
+import { cn } from "./utils";
+
+/**
+ * Where a page sits: each ancestor as a link, then the page itself. Pages navigate up with
+ * breadcrumbs, never a back arrow (DESIGN.md). `renderLink` draws a link, so that an app can pass
+ * its router's link.
+ */
+export function Breadcrumbs({
+  items,
+  current,
+  renderLink,
+  className,
+}: {
+  items: { href: string; label: string }[];
+  current: string;
+  renderLink: (item: { href: string; label: string; className: string }) => ReactNode;
+  className?: string;
+}) {
+  return (
+    <nav aria-label="Breadcrumb" className={className}>
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+        {items.map((item) => (
+          <li key={item.href} className="flex items-center gap-1.5">
+            {renderLink({
+              ...item,
+              className: cn(
+                "rounded-xs transition-colors duration-hover hover:text-foreground focus-ring",
+              ),
+            })}
+            <span aria-hidden className="text-border">
+              /
+            </span>
+          </li>
+        ))}
+        <li aria-current="page" className="text-foreground">
+          {current}
+        </li>
+      </ol>
+    </nav>
+  );
+}

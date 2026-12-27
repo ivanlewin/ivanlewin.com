@@ -1,11 +1,11 @@
-import { CRON_SECRET, ENVIRONMENT, SUPABASE_PROJECT_IDS } from "config/server";
-import { RouteHandler } from "types/next";
-import { constantTimeCompare } from "utils/crypto";
-import { APIError } from "utils/errors/api-error";
-import { buildErrorResponse } from "utils/response";
-import { isNonEmptyString } from "utils/types";
+import { CRON_SECRET, ENVIRONMENT, SUPABASE_PROJECT_IDS } from "@/config/server";
+import type { NextRequest } from "next/server";
+import { constantTimeCompare } from "@/utils/crypto";
+import { APIError } from "@/utils/errors/api-error";
+import { buildErrorResponse } from "@/utils/response";
+import { isNonEmptyString } from "@/utils/types";
 
-export const GET: RouteHandler = async (request) => {
+export async function GET(request: NextRequest): Promise<Response> {
   try {
     if (ENVIRONMENT !== "production") {
       throw new APIError({
@@ -49,21 +49,23 @@ export const GET: RouteHandler = async (request) => {
       });
     }
 
+    // Pings each Supabase project so that the free plan does not pause it for inactivity.
     const projectIds = SUPABASE_PROJECT_IDS.split(",");
-    for (const projectId of projectIds) {
-      try {
-        await fetch(`https://${projectId}.supabase.co/rest/v1`);
-      } catch (error) {
+    const results = await Promise.allSettled(
+      projectIds.map((projectId) => fetch(`https://${projectId}.supabase.co/rest/v1`)),
+    );
+    results.forEach((result, index) => {
+      if (result.status === "rejected") {
         console.error(
-          `An error occurred while fetching the Supabase project \`${projectId}\`.`,
-          error,
+          `An error occurred while fetching the Supabase project \`${projectIds[index]}\`.`,
+          result.reason,
         );
       }
-    }
+    });
 
     return new Response();
   } catch (error) {
     console.error(error);
     return buildErrorResponse(error);
   }
-};
+}

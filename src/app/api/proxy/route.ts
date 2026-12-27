@@ -1,10 +1,10 @@
-import { PROXY_ALLOWED_ORIGINS } from "config/server";
-import { RouteHandler } from "types/next";
-import { APIError } from "utils/errors/api-error";
-import { buildErrorResponse, jsonResponse } from "utils/response";
-import { isValidURL } from "utils/types";
+import { PROXY_ALLOWED_ORIGINS } from "@/config/server";
+import type { NextRequest } from "next/server";
+import { APIError } from "@/utils/errors/api-error";
+import { buildErrorResponse, jsonResponse } from "@/utils/response";
+import { isValidURL } from "@/utils/types";
 
-export const GET: RouteHandler = async (request) => {
+export async function GET(request: NextRequest): Promise<Response> {
   try {
     if (!PROXY_ALLOWED_ORIGINS) {
       console.error("The environment variable `PROXY_ALLOWED_ORIGINS` is not set.");
@@ -64,4 +64,4 @@ export const GET: RouteHandler = async (request) => {
     console.error(error);
     return buildErrorResponse(error);
   }
-};
+}
