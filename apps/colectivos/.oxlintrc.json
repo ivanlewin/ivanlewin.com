@@ -1,6 +1,0 @@
-// Plain browser scripts: the HTML calls their functions, so names that look unused are used.
-{
-  "$schema": "../../node_modules/oxlint/configuration_schema.json",
-  "categories": { "correctness": "error" },
-  "rules": { "no-unused-vars": "off" }
-}

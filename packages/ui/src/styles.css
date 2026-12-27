@@ -80,31 +80,34 @@
   --button-primary-foreground: oklch(1 0 0);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.191 0 0);
-  --foreground: oklch(0.975 0.002 286);
-  --card: oklch(0.225 0.004 286);
-  --popover: oklch(0.235 0.004 286);
-  --popover-foreground: var(--foreground);
-  --field: oklch(0.225 0.004 286);
-  --primary: oklch(0.95 0.002 286);
-  --primary-foreground: oklch(0.2 0.005 286);
-  --secondary: oklch(0.27 0.005 286);
-  --secondary-hover: oklch(0.32 0.006 286);
-  --muted: oklch(0.27 0.005 286);
-  --muted-hover: color-mix(in oklab, var(--muted) 60%, transparent);
-  --muted-foreground: oklch(0.71 0.008 286);
-  /* Lifted for dark: at the light value red text fails contrast on the page. */
-  --destructive: oklch(0.68 0.19 27);
-  --destructive-ring: color-mix(in oklab, var(--destructive) 40%, transparent);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0 0);
-  --hairline: color-mix(in oklab, var(--foreground) 10%, transparent);
-  --button-primary: oklch(0.86 0 0);
-  --button-primary-hover: oklch(0.93 0 0);
-  --button-primary-foreground: oklch(0 0 0);
+/* Paper is white: a printed page always takes the light tokens. */
+@media not print {
+  .dark {
+    color-scheme: dark;
+    --background: oklch(0.191 0 0);
+    --foreground: oklch(0.975 0.002 286);
+    --card: oklch(0.225 0.004 286);
+    --popover: oklch(0.235 0.004 286);
+    --popover-foreground: var(--foreground);
+    --field: oklch(0.225 0.004 286);
+    --primary: oklch(0.95 0.002 286);
+    --primary-foreground: oklch(0.2 0.005 286);
+    --secondary: oklch(0.27 0.005 286);
+    --secondary-hover: oklch(0.32 0.006 286);
+    --muted: oklch(0.27 0.005 286);
+    --muted-hover: color-mix(in oklab, var(--muted) 60%, transparent);
+    --muted-foreground: oklch(0.71 0.008 286);
+    /* Lifted for dark: at the light value red text fails contrast on the page. */
+    --destructive: oklch(0.68 0.19 27);
+    --destructive-ring: color-mix(in oklab, var(--destructive) 40%, transparent);
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.6 0 0);
+    --hairline: color-mix(in oklab, var(--foreground) 10%, transparent);
+    --button-primary: oklch(0.86 0 0);
+    --button-primary-hover: oklch(0.93 0 0);
+    --button-primary-foreground: oklch(0 0 0);
+  }
 }
 
 @layer base {

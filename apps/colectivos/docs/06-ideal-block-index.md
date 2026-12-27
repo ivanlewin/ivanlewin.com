@@ -8,7 +8,7 @@ general— con el acceso del [Paso B](04-walking-access.md).
 
 Implementado en dos lugares a propósito:
 [`scripts/10_ideal_blocks.py`](../scripts/10_ideal_blocks.py) para el registro y
-las constantes, y [`web/index.html`](../web/index.html) para el mapa.
+las constantes, y `views.ts` en `apps/web/src/app/[locale]/(app)/colectivos/` para el mapa.
 
 ## La fórmula
 
@@ -212,7 +212,8 @@ mapa no molesta; en la lista se desempata por acceso crudo.
 las paradas del conurbano, el instante de referencia de las 08:00 y los
 umbrales del Paso A.
 
-**Las constantes están duplicadas.** `NORM` en `web/index.html` tiene que
-coincidir con lo que imprime `10_ideal_blocks.py`. El ruido de tránsito, en
+**Las constantes viajan en los datos.** El mapa lee `norm.json`, que escribe
+`10_ideal_blocks.py`; `DEFAULT_NORM` en `views.ts` es sólo el respaldo y tiene
+que coincidir con lo que imprime el script. El ruido de tránsito, en
 cambio, se precalcula en Python y viaja en los datos, así que ahí no hay dos
 verdades.

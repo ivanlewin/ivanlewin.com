@@ -1,0 +1,73 @@
+/* The map's data colors. They stay the same as the original colectivos site: one hue, light to
+ * dark, for the four magnitudes; a neutral off the ramp for "none"; and a separate orange for the
+ * chosen lines (ΔE CVD 24.7 from the ramp). The page reads them with getComputedStyle, because
+ * MapLibre paints on a canvas. */
+.colectivos {
+  --n0: #c3c2b7;
+  --n1: #86b6ef;
+  --n2: #3987e5;
+  --n3: #1c5cab;
+  --n4: #0d366b;
+  --pick: #eb6834;
+  /* The edge between barrios. MapLibre reads only hex or rgb, not the site's oklch tokens. */
+  --edge: #fcfcfb;
+}
+.dark .colectivos {
+  --n0: #52514e;
+  --n1: #184f95;
+  --n2: #2a78d6;
+  --n3: #6da7ec;
+  --n4: #cde2fb;
+  --pick: #d95926;
+  --edge: #1a1a19;
+}
+
+/* MapLibre's own controls and popups, on the design system's surfaces. */
+.colectivos .maplibregl-ctrl-group {
+  background: var(--popover);
+  box-shadow: 0 0 0 1px var(--hairline);
+  border-radius: var(--radius-md);
+}
+.colectivos .maplibregl-ctrl-group button + button {
+  border-top-color: var(--border);
+}
+.dark .colectivos .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.colectivos .maplibregl-ctrl-scale {
+  background: color-mix(in oklab, var(--popover) 80%, transparent);
+  border-color: var(--muted-foreground);
+  color: var(--foreground);
+}
+.colectivos .maplibregl-ctrl-attrib {
+  background: color-mix(in oklab, var(--popover) 80%, transparent);
+  color: var(--muted-foreground);
+}
+.colectivos .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
+.dark .colectivos .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+.colectivos .maplibregl-popup-content {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border-radius: var(--radius-lg);
+  padding: 0.625rem 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 4px 6px -1px oklch(0 0 0 / 0.1);
+  font: inherit;
+}
+.colectivos .maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--popover);
+}
+.colectivos .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--popover);
+}
+.colectivos .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--popover);
+}
+.colectivos .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--popover);
+}

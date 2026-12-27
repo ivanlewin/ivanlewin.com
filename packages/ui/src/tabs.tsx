@@ -3,6 +3,7 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import type { ComponentProps } from "react";
 
+import { segmentItemClass, segmentTrackClass } from "./segmented-control";
 import { cn } from "./utils";
 
 // Tabs on Base UI's Tabs, drawn as a segmented control: a track with the active tab raised. For
@@ -30,10 +31,7 @@ export function TabsList({
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn(
-        "inline-flex h-10 w-fit max-w-full shrink-0 items-center gap-1 overflow-x-auto rounded-lg bg-muted p-1 text-muted-foreground",
-        className,
-      )}
+      className={cn(segmentTrackClass, className)}
       {...props}
     />
   );
@@ -47,12 +45,7 @@ export function TabsTab({
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-tab"
-      className={cn(
-        "relative inline-flex h-8 cursor-default items-center justify-center gap-1.5 rounded-md px-3.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors duration-hover ease-out outline-none hover:text-foreground focus-ring-inset disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
-        "data-active:bg-background data-active:text-foreground data-active:shadow-xs",
-        "pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1.5",
-        className,
-      )}
+      className={cn(segmentItemClass, className)}
       {...props}
     />
   );

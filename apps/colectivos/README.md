@@ -64,8 +64,11 @@ data/       Datasets descargados (fuente de verdad, no se editan)
 docs/       Lo que fuimos aprendiendo de los datos
 scripts/    Un script por pregunta que nos hicimos
 output/     La salida de cada script, versionada
-web/        La visualización: un HTML y sus datos
 ```
+
+La visualización es una página del sitio: [ivanlewin.com/colectivos](https://ivanlewin.com/colectivos).
+Su código está en `apps/web/src/app/[locale]/(app)/colectivos/` y sus datos en
+`apps/web/public/colectivos/data/`, que escribe el paso 08.
 
 ## Cómo reproducir
 
@@ -84,7 +87,7 @@ bash scripts/run_all.sh
 
 ```bash
 # 4. abrir la visualización
-bash scripts/serve.sh          # http://localhost:8000
+bash scripts/serve.sh          # http://localhost:3000/colectivos
 ```
 
 `run_all.sh` usa `.venv/bin/python` si existe, y si no el `python3` del sistema;
@@ -112,7 +115,7 @@ también corre solo:
 | [11_validate_stops.py](scripts/11_validate_stops.py) | ¿Cuánto le erramos? Mide la atribución contra las paradas vigentes. |
 | [12_reconstruct_routes.py](scripts/12_reconstruct_routes.py) | Reconstruye el recorrido de las líneas que faltan en el GTFS, uniendo sus paradas. Va **antes** del 07. |
 | [08_build_web_data.py](scripts/08_build_web_data.py) | Prepara los GeoJSON que consume la página. Va último. |
-| [serve.sh](scripts/serve.sh) | Levanta la visualización en localhost. |
+| [serve.sh](scripts/serve.sh) | Levanta el sitio en localhost para ver el mapa. |
 | [common.py](scripts/common.py) | Rutas, carga del dataset, CRS y frecuencias del GTFS. |
 
 ---
@@ -167,7 +170,7 @@ promedio, vías locales 0,56, pasajes 1 %), y el recorrido reconstruido de la
 línea 65 coincide con el mapa oficial del GCBA.
 → [docs/03-attribution.md](docs/03-attribution.md)
 
-Se armó además la visualización en [web/](web/): mapa MapLibre con las cuadras
+Se armó además la visualización ([ivanlewin.com/colectivos](https://ivanlewin.com/colectivos)): mapa MapLibre con las cuadras
 coloreadas por cantidad de líneas y un desplegable para ver el recorrido de
 cualquiera de las 129 líneas. Al elegir una, dibuja las cuadras atribuidas como
 banda ancha y encima la traza del GTFS, así el control de calidad se puede hacer

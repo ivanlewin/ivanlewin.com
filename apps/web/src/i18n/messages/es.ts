@@ -11,6 +11,8 @@ const es: Messages = {
   nav: {
     home: "Inicio",
     tools: "Herramientas",
+    recetas: "Recetas",
+    colectivos: "Colectivos",
   },
   footer: {
     connect: "Conectá conmigo",
@@ -33,6 +35,61 @@ const es: Messages = {
     title: "Herramientas",
     description:
       "Herramientas chicas que hice para resolver una tarea cada una. Hacer la tarea a mano habría sido más rápido, claro.",
+  },
+  recetas: {
+    title: "Recetas",
+    description:
+      "Recetas en forma de tabla: los ingredientes en filas y los pasos de izquierda a derecha. Menos scroll, más cocina.",
+    categories: { all: "Todas", Sweet: "Dulces", Savory: "Saladas" },
+    filter: "Filtrar recetas",
+    search: "Buscá una receta o un ingrediente",
+    clearSearch: "Borrar la búsqueda",
+    count: { one: "{count} receta", other: "{count} recetas" },
+    size: "{ingredients} ingredientes · {steps} pasos",
+    empty: {
+      title: "No hay recetas",
+      body: "Probá con otro ingrediente, o mostrá todas las recetas.",
+      reset: "Mostrar todas",
+    },
+    by: "De {author}",
+    batch: "Cantidad",
+    customBatch: "Multiplicador de la receta",
+    units: "Unidades",
+    metric: "Gramos",
+    cups: "Tazas",
+    copy: "Copiar la receta",
+    copied: "Receta copiada",
+    copyFailed: "El portapapeles no está disponible. Imprimí la receta.",
+    print: "Imprimir la receta",
+    cook: "Cocinar",
+    stopCooking: "Dejar de cocinar",
+    cooking:
+      "Modo cocina: el texto es más grande y la pantalla muestra solo la tabla. Tocá Esc para salir.",
+    prep: "Antes",
+    tableLabel: "Tabla de la receta. Deslizá hacia el costado para ver todos los pasos.",
+    tableCaption:
+      "{title}: los ingredientes en filas, los pasos de izquierda a derecha. Tocá un ingrediente o un paso para marcarlo.",
+    readHint:
+      "Se lee de izquierda a derecha: cada columna junta lo anterior. Tocá una celda para marcarla.",
+    done: "listo",
+    checkOff: "marcar",
+    progress: {
+      label: "Avance de la receta",
+      count: "{done} de {total} marcados",
+      saved: "Tu avance queda guardado en este dispositivo.",
+      reset: "Reiniciar",
+      finished: "Listo. ¡A disfrutar!",
+    },
+    source: "Receta de {author}",
+    error: {
+      title: "No se pudieron cargar las recetas",
+      body: "Probá de nuevo en un momento.",
+      retry: "Probar de nuevo",
+    },
+  },
+  colectivos: {
+    title: "Colectivos",
+    summary: "Un mapa de la cobertura de colectivos en Buenos Aires, cuadra por cuadra.",
   },
   otp: {
     title: "Generador de códigos QR para OTP",

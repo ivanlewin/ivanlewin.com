@@ -7,12 +7,15 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "texture": "python3 scripts/texture.py"
+    "texture": "python3 scripts/texture.py",
+    "db:seed": "node --env-file=.env.local scripts/seed-recipes.mjs"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
     "@ivanlewin/ui": "workspace:*",
+    "@neondatabase/serverless": "1.2.2",
     "@vercel/analytics": "catalog:",
+    "maplibre-gl": "6.22.0",
     "next": "catalog:",
     "qrcode": "1.5.4",
     "react": "catalog:",
@@ -21,6 +24,7 @@
   },
   "devDependencies": {
     "@ivanlewin/config": "workspace:*",
+    "@maplibre/maplibre-gl-style-spec": "27.6.0",
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",
     "@types/qrcode": "1.5.6",

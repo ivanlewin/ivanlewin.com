@@ -1,9 +1,0 @@
-// recetas keeps oxlint's default rules (correctness), as before it joined the monorepo.
-// Move it to the root rules when its code is updated.
-{
-  "$schema": "../../node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs"],
-  "categories": { "correctness": "error" },
-  "ignorePatterns": ["next-env.d.ts", ".next/**"],
-  "settings": { "next": { "rootDir": "." } }
-}

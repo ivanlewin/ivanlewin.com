@@ -15,6 +15,7 @@
     "./input": "./src/input.tsx",
     "./menu": "./src/menu.tsx",
     "./radio-group": "./src/radio-group.tsx",
+    "./segmented-control": "./src/segmented-control.tsx",
     "./tabs": "./src/tabs.tsx",
     "./text-link": "./src/text-link.ts",
     "./theme": "./src/theme.tsx",

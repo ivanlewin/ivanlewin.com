@@ -1,41 +1,24 @@
 #!/usr/bin/env bash
-# Levanta la página de visualización en http://localhost:8000
+# Levanta el sitio (apps/web) para ver el mapa en http://localhost:3000/colectivos
 #
-# Uso: bash scripts/serve.sh [puerto]
+# Uso: bash scripts/serve.sh
 #
-# Hace falta un servidor: abrir web/index.html con file:// no funciona, porque
-# el navegador bloquea el fetch de los GeoJSON.
+# El mapa es una página del sitio: lee los datos de apps/web/public/colectivos/data/,
+# que escribe 08_build_web_data.py. El servidor de desarrollo no cachea esos
+# archivos, así que al regenerarlos alcanza con recargar.
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PORT="${1:-8000}"
+WEB="$ROOT/../web"
 
-if [[ ! -f "$ROOT/web/data/blocks.geojson" ]]; then
+if [[ ! -f "$WEB/public/colectivos/data/blocks.geojson" ]]; then
   echo "Faltan los datos de la página. Corré primero:"
   echo "  python3 scripts/07_attribute_lines.py"
   echo "  python3 scripts/08_build_web_data.py"
   exit 1
 fi
 
-echo "Abriendo http://localhost:$PORT"
-cd "$ROOT/web"
-
-# El http.server pelado no manda Cache-Control, así que el navegador se queda
-# con una copia vieja de los GeoJSON: regenerás los datos, recargás, y seguís
-# viendo lo anterior. Con no-cache revalida siempre.
-exec python3 -c '
-import sys
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-
-
-class Handler(SimpleHTTPRequestHandler):
-    def end_headers(self):
-        self.send_header("Cache-Control", "no-cache, must-revalidate")
-        super().end_headers()
-
-
-port = int(sys.argv[1])
-ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
-' "$PORT"
+echo "Abriendo http://localhost:3000/colectivos"
+cd "$WEB"
+exec pnpm dev

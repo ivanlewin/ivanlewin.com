@@ -68,8 +68,8 @@ import common
 ACCESS_CSV = common.ROOT / "output" / "blocks_access.csv"
 OUTPUT_CSV = common.ROOT / "output" / "ideal_blocks.csv"
 # Las constantes de normalización que consume la página. Se escriben acá y
-# 08_build_web_data.py las copia a web/data/, para que no haya que
-# mantenerlas a mano en el HTML.
+# 08_build_web_data.py las copia a apps/web/public/colectivos/data/, para
+# que no haya que mantenerlas a mano en el código del mapa.
 NORM_JSON = common.ROOT / "output" / "index_norm.json"
 
 # Peso por defecto del ruido.

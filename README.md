@@ -3,14 +3,13 @@
 The monorepo of my personal projects. pnpm workspaces and turbo; Next.js 16, React 19 with the React
 Compiler, Tailwind CSS 4 and Base UI.
 
-| Folder             | What it is                                         | Vercel project | URL                                                            |
-| ------------------ | -------------------------------------------------- | -------------- | -------------------------------------------------------------- |
-| `apps/web`         | My site                                            | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                         |
-| `apps/recetas`     | Recipe library (Neon Postgres)                     | recetas        | [recetas.ivanlewin.com](https://recetas.ivanlewin.com)         |
-| `apps/experiments` | Small experiments                                  | experiments    | [ivanlewin.com/experiments](https://ivanlewin.com/experiments) |
-| `apps/colectivos`  | Bus coverage map of Buenos Aires (static + Python) | colectivos     | [colectivos.ivanlewin.com](https://colectivos.ivanlewin.com)   |
-| `packages/ui`      | The design system (`@ivanlewin/ui`)                |                |                                                                |
-| `packages/config`  | Shared tsconfig files (`@ivanlewin/config`)        |                |                                                                |
+| Folder             | What it is                                  | Vercel project | URL                                                            |
+| ------------------ | ------------------------------------------- | -------------- | -------------------------------------------------------------- |
+| `apps/web`         | My site, with the recipes and the bus map   | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                         |
+| `apps/experiments` | Small experiments                           | experiments    | [ivanlewin.com/experiments](https://ivanlewin.com/experiments) |
+| `apps/colectivos`  | The bus map's data pipeline (Python)        |                | [ivanlewin.com/colectivos](https://ivanlewin.com/colectivos)   |
+| `packages/ui`      | The design system (`@ivanlewin/ui`)         |                |                                                                |
+| `packages/config`  | Shared tsconfig files (`@ivanlewin/config`) |                |                                                                |
 
 Each app has its own README. The design system's rules are in `packages/ui/DESIGN.md`.
 
@@ -31,5 +30,6 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 
 - Shared dependency versions live in the `catalog:` of `pnpm-workspace.yaml`. Upgrade them there.
 - Every push to `main` deploys each Vercel project whose folder (or a package it uses) changed.
-- `apps/recetas` and `apps/colectivos` keep their own lint rules (their `.oxlintrc.json`) from before
-  they joined; the rest use the root rules.
+- The recipes (`/recetas`) and the bus map (`/colectivos`) are pages of `apps/web`. The map's data
+  comes from the Python pipeline in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
+- The old subdomains `recetas.ivanlewin.com` and `colectivos.ivanlewin.com` redirect to those pages.

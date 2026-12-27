@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { TikTok_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { I18nProvider } from "@/i18n/client";
 import { LOCALES, isLocale, localizedPath } from "@/i18n/config";
@@ -61,8 +60,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className="flex min-h-dvh flex-col">
         <I18nProvider locale={locale} messages={messages}>
           <SiteHeader />
-          <main className="flex flex-1 flex-col">{children}</main>
-          <SiteFooter />
+          {children}
         </I18nProvider>
         <Analytics />
       </body>

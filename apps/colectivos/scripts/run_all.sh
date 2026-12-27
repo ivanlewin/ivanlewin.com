@@ -49,7 +49,7 @@ if "$PY" -c "import pyproj" 2>/dev/null; then
   #   09  acceso caminando                             -> blocks_access.csv
   #   10  índice de cuadra ideal                       -> ideal_blocks.csv
   #   11  mide el error contra las paradas vigentes
-  #   08  arma los archivos de la página               -> web/data/
+  #   08  arma los archivos de la página               -> apps/web/public/colectivos/data/
   run_step 12_reconstruct_routes.py
   # El paso 07 tarda un par de minutos: cruza 31.961 cuadras con las trazas.
   run_step 07_attribute_lines.py

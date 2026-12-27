@@ -65,3 +65,21 @@ export function useTheme(): { theme: ThemeChoice; setTheme: (choice: ThemeChoice
   const theme = useSyncExternalStore(subscribe, readChoice, () => "system" as const);
   return { theme, setTheme };
 }
+
+function subscribeDark(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
+/**
+ * Whether the page shows the dark theme now: the choice resolved against the system. For code
+ * that paints outside CSS, such as a map canvas. On the server it is false.
+ */
+export function useIsDark(): boolean {
+  return useSyncExternalStore(
+    subscribeDark,
+    () => document.documentElement.classList.contains("dark"),
+    () => false,
+  );
+}

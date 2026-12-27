@@ -12,7 +12,7 @@ const LINKS = [
 export function SiteFooter() {
   const messages = useMessages();
   return (
-    <footer className="mx-auto flex w-full max-w-3xl flex-col items-center gap-2 border-t border-border px-6 pt-5 pb-6">
+    <footer className="mx-auto flex w-full max-w-3xl flex-col items-center gap-2 border-t border-border px-6 pt-5 pb-6 print:hidden">
       <p className="text-sm text-muted-foreground">{messages.footer.connect}</p>
       <div className="flex gap-1">
         {LINKS.map(({ href, label, Icon }) => (

@@ -9,6 +9,8 @@ const en = {
   nav: {
     home: "Home",
     tools: "Tools",
+    recetas: "Recipes",
+    colectivos: "Colectivos",
   },
   footer: {
     connect: "Connect with me",
@@ -31,6 +33,60 @@ const en = {
     title: "Tools",
     description:
       "Small tools I made to solve one task each. Doing the task by hand would have been faster, of course.",
+  },
+  recetas: {
+    title: "Recipes",
+    description:
+      "Recipes laid out as tables: ingredients in rows, steps from left to right. Less scrolling, more cooking.",
+    categories: { all: "All", Sweet: "Sweet", Savory: "Savory" },
+    filter: "Filter recipes",
+    search: "Find a recipe or ingredient",
+    clearSearch: "Clear the search",
+    count: { one: "{count} recipe", other: "{count} recipes" },
+    size: "{ingredients} ingredients · {steps} steps",
+    empty: {
+      title: "No recipes found",
+      body: "Try another ingredient, or show all the recipes.",
+      reset: "Show all recipes",
+    },
+    by: "By {author}",
+    batch: "Batch",
+    customBatch: "Custom batch multiplier",
+    units: "Units",
+    metric: "Grams",
+    cups: "Cups",
+    copy: "Copy the recipe",
+    copied: "Recipe copied",
+    copyFailed: "The clipboard isn't available. Print the recipe instead.",
+    print: "Print the recipe",
+    cook: "Cook this",
+    stopCooking: "Stop cooking",
+    cooking: "Cooking mode: bigger text, and the screen shows only the table. Press Esc to stop.",
+    prep: "Prep",
+    tableLabel: "Recipe table. Scroll sideways to see all the steps.",
+    tableCaption:
+      "{title}: ingredients in rows, steps from left to right. Select an ingredient or a step to check it off.",
+    readHint:
+      "Read from left to right: each column combines what comes before it. Select a cell to check it off.",
+    done: "done",
+    checkOff: "check off",
+    progress: {
+      label: "Recipe progress",
+      count: "{done} of {total} checked off",
+      saved: "Your progress stays on this device.",
+      reset: "Reset",
+      finished: "All done. Enjoy!",
+    },
+    source: "Recipe by {author}",
+    error: {
+      title: "The recipes couldn't load",
+      body: "Try again in a moment.",
+      retry: "Try again",
+    },
+  },
+  colectivos: {
+    title: "Colectivos",
+    summary: "A map of bus coverage in Buenos Aires, block by block. In Spanish.",
   },
   otp: {
     title: "OTP QR code generator",

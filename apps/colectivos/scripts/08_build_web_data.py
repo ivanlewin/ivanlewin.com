@@ -1,6 +1,7 @@
 """Paso D (datos) — Preparar los archivos que consume la página web.
 
-Genera tres archivos en web/data/:
+Genera los archivos en apps/web/public/colectivos/data/, la carpeta que
+sirve el sitio (ivanlewin.com/colectivos):
 
   blocks.geojson  las 31.961 cuadras con cuántas y cuáles líneas pasan
   routes.geojson  una MultiLineString por línea, con su recorrido
@@ -28,7 +29,8 @@ STREETS = common.ROOT / "data" / "streets.geojson"
 BARRIOS = common.ROOT / "data" / "barrios.geojson"
 BLOCKS_CSV = common.ROOT / "output" / "blocks_lines.csv"
 ACCESS_CSV = common.ROOT / "output" / "blocks_access.csv"
-WEB_DATA = common.ROOT / "web" / "data"
+# El mapa vive en el sitio del monorepo: apps/web sirve esta carpeta.
+WEB_DATA = common.ROOT.parent / "web" / "public" / "colectivos" / "data"
 
 # Decimales de latitud/longitud que se conservan. 5 decimales son ~1 m, de
 # sobra para un mapa, y recortan el archivo a la mitad.
