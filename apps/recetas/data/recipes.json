@@ -1,0 +1,225 @@
+[
+  {
+    "title": "Pumpkin Bread",
+    "servings": 16,
+    "summary": "A soft, warmly spiced pumpkin loaf. One bowl, a whisk, and a little patience while it cools.",
+    "prep": ["Preheat oven to 350°F / 175°C", "Line a loaf pan with parchment paper on all sides"],
+    "ingredients": [
+      {
+        "name": "all-purpose flour",
+        "quantity": 192,
+        "unit": "g",
+        "alternative": {
+          "quantity": 1.5,
+          "unit": "cups"
+        }
+      },
+      {
+        "name": "granulated sugar",
+        "quantity": 260,
+        "unit": "g",
+        "alternative": {
+          "quantity": 1.25,
+          "unit": "cups"
+        }
+      },
+      {
+        "name": "baking soda",
+        "quantity": 0.75,
+        "unit": "tsp"
+      },
+      {
+        "name": "baking powder",
+        "quantity": 0.75,
+        "unit": "tsp"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "ground cinnamon",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "ground ginger",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "ground nutmeg",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "name": "ground cloves",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "name": "pumpkin puree",
+        "quantity": 240,
+        "unit": "g",
+        "alternative": {
+          "quantity": 1,
+          "unit": "cup"
+        }
+      },
+      {
+        "name": "large eggs, at room temperature",
+        "quantity": 2,
+        "unit": ""
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 105,
+        "unit": "g",
+        "alternative": {
+          "quantity": 0.5,
+          "unit": "cup"
+        }
+      },
+      {
+        "name": "milk",
+        "quantity": 80,
+        "unit": "ml",
+        "alternative": {
+          "quantity": 0.3333333333333333,
+          "unit": "cup"
+        }
+      },
+      {
+        "name": "vanilla extract",
+        "quantity": 2,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "label": "Whisk dry ingredients & spices",
+        "start": 0,
+        "end": 8,
+        "column": 0
+      },
+      {
+        "label": "Add wet, whisk until no flour streaks",
+        "start": 0,
+        "end": 13,
+        "column": 1
+      },
+      {
+        "label": "Pour in pan, bake 350°F / 175°C, 30 min",
+        "start": 0,
+        "end": 13,
+        "column": 2
+      },
+      {
+        "label": "Cover with foil, bake 20 min more",
+        "start": 0,
+        "end": 13,
+        "column": 3
+      },
+      {
+        "label": "Cool completely before serving",
+        "start": 0,
+        "end": 13,
+        "column": 4
+      }
+    ],
+    "id": "bff374742e",
+    "category": "Sweet",
+    "tags": ["Baking", "Pumpkin"],
+    "yieldUnit": "servings",
+    "yieldNote": "1 loaf",
+    "author": "Sarah Fennel",
+    "source": "https://bromabakery.com/pumpkin-bread/"
+  },
+  {
+    "title": "Cheese and Onion Scones",
+    "servings": 5,
+    "summary": "Buttery scones with sharp cheddar and spring onions, finished with an egg wash and baked until golden.",
+    "prep": ["Preheat oven to 200°C / 400°F (Gas Mark 6)"],
+    "ingredients": [
+      {
+        "name": "self-raising flour",
+        "quantity": 225,
+        "unit": "g"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "cold unsalted butter",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "mature cheddar",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "medium spring onions, sliced or snipped",
+        "quantity": 6,
+        "unit": ""
+      },
+      {
+        "name": "milk",
+        "quantity": 150,
+        "unit": "ml",
+        "alternative": {
+          "quantity": 0.6666666666666666,
+          "unit": "cup"
+        }
+      },
+      {
+        "name": "egg, beaten (egg wash)",
+        "quantity": 1,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      {
+        "label": "Rub butter in to fine crumbs",
+        "start": 0,
+        "end": 2,
+        "column": 0
+      },
+      {
+        "label": "Stir in cheese, onions & milk",
+        "start": 0,
+        "end": 5,
+        "column": 1
+      },
+      {
+        "label": "Shape, 3.5 cm thick, cut 6 cm rounds",
+        "start": 0,
+        "end": 5,
+        "column": 2
+      },
+      {
+        "label": "Beat the egg",
+        "start": 6,
+        "end": 6,
+        "column": 2
+      },
+      {
+        "label": "Egg wash, bake 200°C / 400°F, 15 min",
+        "start": 0,
+        "end": 6,
+        "column": 3
+      }
+    ],
+    "id": "1624ad4ff1",
+    "category": "Savory",
+    "tags": ["Baking", "Cheese"],
+    "yieldUnit": "scones",
+    "yieldNote": null,
+    "author": "Apply To Face Blog",
+    "source": "https://applytofaceblog.com/cheese-and-onion-scones/"
+  }
+]
