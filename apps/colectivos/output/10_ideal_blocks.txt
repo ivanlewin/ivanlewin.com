@@ -1,0 +1,118 @@
+
+======================================================================
+Ruido de tránsito por tipo de vía
+======================================================================
+Proxy: velocidad máxima legal (Ley 2148, art. 6.2.2).
+
+   PASAJE                20 km/h -> ruido 0.00     1387 cuadras
+   SENDERO               20 km/h -> ruido 0.00      485 cuadras   (sin domicilios)
+   CALLE PEATONAL        20 km/h -> ruido 0.00       42 cuadras
+   PASAJE PARTICULAR     20 km/h -> ruido 0.00       35 cuadras
+   PASAJE PEATONAL       20 km/h -> ruido 0.00       22 cuadras
+   CALLE PASAJE PARTICULAR  20 km/h -> ruido 0.00        1 cuadras
+   PASAJE PÚBLICO        20 km/h -> ruido 0.00        1 cuadras
+   CALLE                 40 km/h -> ruido 0.25    22554 cuadras
+   BOULEVARD             40 km/h -> ruido 0.25       67 cuadras
+                         40 km/h -> ruido 0.25        1 cuadras
+   AVENIDA               60 km/h -> ruido 0.50     6994 cuadras
+   PUENTE                60 km/h -> ruido 0.50       65 cuadras   (sin domicilios)
+   TÚNEL                 60 km/h -> ruido 0.50        1 cuadras   (sin domicilios)
+   AUTOPISTA            100 km/h -> ruido 1.00      117 cuadras   (sin domicilios)
+   BAJADA AUTOPISTA     100 km/h -> ruido 1.00       69 cuadras   (sin domicilios)
+   ENLACE AUTOPISTA     100 km/h -> ruido 1.00       62 cuadras   (sin domicilios)
+   SUBIDA AUTOPISTA     100 km/h -> ruido 1.00       58 cuadras   (sin domicilios)
+
+======================================================================
+Vías con límite propio (art. 6.2.2)
+======================================================================
+Ganan sobre la regla general por tipo de vía.
+
+   CANTILO, INT.                          100 km/h   ruido 0.25 -> 1.00     15 cuadras
+   LUGONES, LEOPOLDO AV.                  100 km/h   ruido 0.50 -> 1.00     17 cuadras
+   AUTOPISTA DELLEPIANE LUIS TTE. GRAL.   100 km/h   ruido 1.00 -> 1.00     56 cuadras
+   PAZ, GRAL. AV.                          80 km/h   ruido 0.50 -> 0.75    666 cuadras
+   FIGUEROA ALCORTA, PRES. AV.             70 km/h   ruido 0.50 -> 0.62     61 cuadras
+   DARSENA FIGUEROA ALCORTA, PRES. AV.     70 km/h   ruido 0.50 -> 0.62      1 cuadras
+   DEL LIBERTADOR AV.                      70 km/h   ruido 0.50 -> 0.62    128 cuadras
+   27 DE FEBRERO AV.                       70 km/h   ruido 0.50 -> 0.62     50 cuadras
+   QUIROGA JUAN FACUNDO BRIG. GRAL.        70 km/h   ruido 0.25 -> 0.62      4 cuadras
+   OBLIGADO RAFAEL, AV.COSTANERA           70 km/h   ruido 0.50 -> 0.62     57 cuadras
+
+======================================================================
+Constantes de normalización
+======================================================================
+Se escriben en output/index_norm.json y la página las lee de ahí,
+así no hay dos verdades que se puedan desincronizar.
+
+                         acceso (p99)   colectivos (p95)
+líneas                           28.0                6.0
+colectivos por hora             837.6              113.7
+
+Cuadras candidatas: 31104 de 31961 (857 sin domicilios)
+
+======================================================================
+Las 15 mejores cuadras, medido en líneas
+======================================================================
+(peso del ruido = 1.0)
+
+   100.0  PASAJE   0 encima · 35 a pie   CIUDADELA                    Constitucion
+    96.4  PASAJE   0 encima · 27 a pie   LEBENSOHN, MOISES            Nueva Pompeya
+    96.4  PASAJE   0 encima · 27 a pie   KAVANAGH, CORINA             Retiro
+    89.3  PASAJE   0 encima · 25 a pie   CARABELAS                    San Nicolas
+    89.3  PASAJE   0 encima · 25 a pie   LEBENSOHN, MOISES            Nueva Pompeya
+    85.7  PASAJE   0 encima · 24 a pie   CASCO                        Liniers
+    85.7  PASAJE   0 encima · 24 a pie   BUERAS                       Liniers
+    82.1  PASAJE   0 encima · 23 a pie   MOMPOX                       Constitucion
+    82.1  PASAJE   0 encima · 23 a pie   CASCO                        Liniers
+    78.6  PASAJE   0 encima · 22 a pie   TIMBO                        Flores
+    78.6  PASAJE   0 encima · 22 a pie   RICCIO, GUSTAVO              Flores
+    78.6  CALLE P  0 encima · 22 a pie   SALALA                       Flores
+    78.6  CALLE P  0 encima · 22 a pie   ESPEJO, GERONIMO, GRAL.      Flores
+    78.6  CALLE P  0 encima · 22 a pie   PESCADORES                   Flores
+    78.6  CALLE P  0 encima · 22 a pie   SALALA                       Flores
+
+======================================================================
+Las 15 mejores cuadras, medido en colectivos por hora
+======================================================================
+(peso del ruido = 1.0)
+
+   100.0  PASAJE   0 encima · 35 a pie   CIUDADELA                    Constitucion
+   100.0  PASAJE   3 encima · 36 a pie   GIORELLO, PABLO              Constitucion
+    95.9  PASAJE   0 encima · 27 a pie   LEBENSOHN, MOISES            Nueva Pompeya
+    93.6  PASAJE   0 encima · 15 a pie   MALHARRO, MARTIN A.          Saavedra
+    89.6  PASAJE   0 encima · 25 a pie   LEBENSOHN, MOISES            Nueva Pompeya
+    89.2  PASAJE   0 encima · 17 a pie   MOM, POLICARPO               Belgrano
+    88.4  PASAJE   0 encima · 25 a pie   CARABELAS                    San Nicolas
+    86.1  PASAJE   0 encima · 21 a pie   VIEYRA                       Constitucion
+    81.0  PASAJE   0 encima · 24 a pie   CASCO                        Liniers
+    80.8  PASAJE   0 encima · 19 a pie   PASAJE SASTRE                Constitucion
+    79.8  PASAJE   0 encima · 15 a pie   MALHARRO, MARTIN A.          Saavedra
+    79.5  PASAJE   0 encima · 15 a pie   SAMPERIO, MANUEL J.          Barracas
+    79.2  PASAJE   0 encima · 19 a pie   QUINQUELA MARTIN, BENITO     Barracas
+    78.1  PASAJE   0 encima · 24 a pie   BUERAS                       Liniers
+    75.0  CALLE    0 encima · 23 a pie   BERUTI                       Palermo
+
+======================================================================
+Control: Av. 9 de Julio
+======================================================================
+70 cuadras, 12 de ellas sin colectivos atribuidos.
+Ésas eran las que puntuaban como calle tranquila. Ahora:
+
+   25 líneas a pie   sólo colectivos:  89.3   con tránsito:  39.3
+   25 líneas a pie   sólo colectivos:  89.3   con tránsito:  39.3
+   23 líneas a pie   sólo colectivos:  82.1   con tránsito:  32.1
+   21 líneas a pie   sólo colectivos:  75.0   con tránsito:  25.0
+   17 líneas a pie   sólo colectivos:  60.7   con tránsito:  10.7
+
+======================================================================
+Sensibilidad al peso del ruido
+======================================================================
+Cuántas cuadras superan 60 puntos, y qué barrios encabezan:
+
+   peso 0.0 ->  2814 cuadras sobre 60   | top 40: Retiro
+   peso 0.5 ->   765 cuadras sobre 60   | top 40: Retiro, San Nicolas, Nueva Pompeya
+   peso 1.0 ->   328 cuadras sobre 60   | top 40: Retiro, Flores, San Nicolas
+   peso 1.5 ->   146 cuadras sobre 60   | top 40: Caballito, Flores, Nueva Pompeya
+   peso 2.0 ->    52 cuadras sobre 60   | top 40: Caballito, Flores, Nueva Pompeya
+
+Escrito output/ideal_blocks.csv
