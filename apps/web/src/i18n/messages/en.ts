@@ -11,6 +11,7 @@ const en = {
     tools: "Tools",
     recetas: "Recipes",
     colectivos: "Colectivos",
+    resume: "Resume",
   },
   footer: {
     connect: "Connect with me",

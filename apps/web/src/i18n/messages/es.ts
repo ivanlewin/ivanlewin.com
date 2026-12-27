@@ -13,6 +13,7 @@ const es: Messages = {
     tools: "Herramientas",
     recetas: "Recetas",
     colectivos: "Colectivos",
+    resume: "Currículum",
   },
   footer: {
     connect: "Conectá conmigo",

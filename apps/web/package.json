@@ -14,6 +14,7 @@
     "@base-ui/react": "catalog:",
     "@ivanlewin/ui": "workspace:*",
     "@neondatabase/serverless": "1.2.2",
+    "@react-pdf/renderer": "4.9.2",
     "@vercel/analytics": "catalog:",
     "maplibre-gl": "6.22.0",
     "next": "catalog:",

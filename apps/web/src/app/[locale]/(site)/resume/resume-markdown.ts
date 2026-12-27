@@ -1,4 +1,4 @@
-import type { Resume } from "@/lib/resume-data";
+import type { Resume } from "./resume-data";
 
 export function renderResumeMarkdown(resume: Resume): string {
   const sections = [
@@ -16,13 +16,9 @@ export function renderResumeMarkdown(resume: Resume): string {
 }
 
 function renderHeader(resume: Resume) {
-  return [
-    `# ${resume.person.name}`,
-    "",
-    `**${resume.person.role}**`,
-    "",
-    resume.summary,
-  ].join("\n");
+  return [`# ${resume.person.name}`, "", `**${resume.person.role}**`, "", resume.summary].join(
+    "\n",
+  );
 }
 
 function renderContact(resume: Resume) {
@@ -36,9 +32,7 @@ function renderContact(resume: Resume) {
 }
 
 function renderSkills(resume: Resume) {
-  return [`## ${resume.sectionLabels.stack}`, "", resume.skills.join(", ")].join(
-    "\n",
-  );
+  return [`## ${resume.sectionLabels.stack}`, "", resume.skills.join(", ")].join("\n");
 }
 
 function renderLanguages(resume: Resume) {
@@ -46,8 +40,7 @@ function renderLanguages(resume: Resume) {
     `## ${resume.sectionLabels.languages}`,
     "",
     ...resume.languages.map(
-      (language) =>
-        `- ${language.name}: ${language.level} (${language.score}/5)`,
+      (language) => `- ${language.name}: ${language.level} (${language.score}/5)`,
     ),
   ].join("\n");
 }
@@ -73,13 +66,9 @@ function renderProjects(resume: Resume) {
     `## ${resume.sectionLabels.projects}`,
     "",
     ...resume.projects.map((project) =>
-      [
-        `### ${project.name}`,
-        "",
-        project.description,
-        "",
-        `Tags: ${project.tags.join(", ")}`,
-      ].join("\n"),
+      [`### ${project.name}`, "", project.description, "", `Tags: ${project.tags.join(", ")}`].join(
+        "\n",
+      ),
     ),
   ].join("\n\n");
 }
@@ -96,12 +85,7 @@ function renderCompactSection(
     `## ${title}`,
     "",
     ...items.map((item) =>
-      [
-        `### ${item.title}`,
-        "",
-        `- Period: ${item.period}`,
-        `- Detail: ${item.detail}`,
-      ].join("\n"),
+      [`### ${item.title}`, "", `- Period: ${item.period}`, `- Detail: ${item.detail}`].join("\n"),
     ),
   ].join("\n\n");
 }

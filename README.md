@@ -5,7 +5,7 @@ Compiler, Tailwind CSS 4 and Base UI.
 
 | Folder             | What it is                                  | Vercel project | URL                                                            |
 | ------------------ | ------------------------------------------- | -------------- | -------------------------------------------------------------- |
-| `apps/web`         | My site, with the recipes and the bus map   | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                         |
+| `apps/web`         | My site, resume, recipes and bus map        | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                         |
 | `apps/experiments` | Small experiments                           | experiments    | [ivanlewin.com/experiments](https://ivanlewin.com/experiments) |
 | `apps/colectivos`  | The bus map's data pipeline (Python)        |                | [ivanlewin.com/colectivos](https://ivanlewin.com/colectivos)   |
 | `packages/ui`      | The design system (`@ivanlewin/ui`)         |                |                                                                |
@@ -32,4 +32,5 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 - Every push to `main` deploys each Vercel project whose folder (or a package it uses) changed.
 - The recipes (`/recetas`) and the bus map (`/colectivos`) are pages of `apps/web`. The map's data
   comes from the Python pipeline in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
-- The old subdomains `recetas.ivanlewin.com` and `colectivos.ivanlewin.com` redirect to those pages.
+- The resume (`/resume`) is a page of `apps/web` too, with a PDF and a Markdown version.
+- The old subdomains `recetas.`, `colectivos.` and `resume.ivanlewin.com` redirect to those pages.

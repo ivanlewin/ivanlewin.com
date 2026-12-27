@@ -1,13 +1,15 @@
-export type ResumeLanguage = "en" | "es";
+import type { Locale } from "@/i18n/config";
+
+// The resume, in each language of the site. The web page, the PDF and the Markdown all read it.
+
+export type ResumeLanguage = Locale;
 
 export type Resume = {
   language: ResumeLanguage;
-  localeLabel: string;
   title: string;
   fileName: string;
   person: {
     name: string;
-    initials: string;
     role: string;
     location: string;
     github: string;
@@ -15,7 +17,6 @@ export type Resume = {
   };
   nav: {
     download: string;
-    switchLanguage: string;
     print: string;
   };
   summary: string;
@@ -66,7 +67,6 @@ export type Resume = {
 const shared = {
   person: {
     name: "Iván Lewin",
-    initials: "IL",
     location: "Buenos Aires, Argentina",
     github: "github.com/ivanlewin",
     linkedin: "linkedin.com/in/ivanlewin",
@@ -87,7 +87,6 @@ const shared = {
 export const resumes: Record<ResumeLanguage, Resume> = {
   en: {
     language: "en",
-    localeLabel: "English",
     title: "Resume",
     fileName: "ivan-lewin-resume-en.pdf",
     person: {
@@ -96,7 +95,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     },
     nav: {
       download: "Download PDF",
-      switchLanguage: "Spanish",
       print: "Print",
     },
     summary:
@@ -175,7 +173,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
   },
   es: {
     language: "es",
-    localeLabel: "Español",
     title: "Currículum",
     fileName: "ivan-lewin-cv-es.pdf",
     person: {
@@ -184,7 +181,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     },
     nav: {
       download: "Descargar PDF",
-      switchLanguage: "English",
       print: "Imprimir",
     },
     summary:
@@ -263,6 +259,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
   },
 };
 
-export function getResume(language: string | undefined): Resume {
-  return language === "es" ? resumes.es : resumes.en;
+export function getResume(locale: Locale): Resume {
+  return resumes[locale];
 }

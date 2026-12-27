@@ -1,6 +1,0 @@
-{
-  "ignorePatterns": [
-    ".next/**",
-    "next-env.d.ts"
-  ]
-}

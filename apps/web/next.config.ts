@@ -15,6 +15,8 @@ const config: NextConfig = {
   // The design system ships TypeScript source, so Next compiles it with the app.
   transpilePackages: ["@ivanlewin/ui"],
   poweredByHeader: false,
+  // The resume PDF reads its font from disk, so the font ships with that route's function.
+  outputFileTracingIncludes: { "/[locale]/resume/pdf": ["./assets/resume/**"] },
   redirects: () => [
     // The recipes and the bus map had their own subdomains before they joined this site.
     ...moved("recetas.ivanlewin.com", [
@@ -26,26 +28,27 @@ const config: NextConfig = {
       ["/data/:file", "/colectivos/data/:file"],
       ["/:path*", "/colectivos"],
     ]),
-    {
-      source: "/curriculum",
-      destination: "https://ivanlewin.com/resume/es",
-      statusCode: 307,
-    },
-    {
-      source: "/curriculum/:path+",
-      destination: "https://ivanlewin.com/resume/es/:path+",
-      statusCode: 307,
-    },
+    // The resume was its own project, served at /resume/en and /resume/es.
+    ...moved("resume.ivanlewin.com", [
+      ["/", "/resume"],
+      ["/resume/:path*", "/resume/:path*"],
+      ["/:path*", "/resume"],
+    ]),
+    { source: "/resume/en", destination: "/resume", permanent: true },
+    { source: "/resume/en/:path+", destination: "/resume/:path+", permanent: true },
+    { source: "/resume/es", destination: "/es/resume", permanent: true },
+    { source: "/resume/es/:path+", destination: "/es/resume/:path+", permanent: true },
+    // The Spanish word, an address I hand out.
+    { source: "/curriculum", destination: "/es/resume", permanent: false },
+    { source: "/curriculum/:path+", destination: "/es/resume/:path+", permanent: false },
   ],
-  // Other projects served under this domain. The proxy (src/proxy.ts) skips these paths.
+  // apps/experiments, served under this domain. The proxy (src/proxy.ts) skips these paths.
   rewrites: () => [
     { source: "/experiments", destination: "https://experiments.ivanlewin.com/experiments" },
     {
       source: "/experiments/:path+",
       destination: "https://experiments.ivanlewin.com/experiments/:path+",
     },
-    { source: "/resume", destination: "https://resume.ivanlewin.com/resume" },
-    { source: "/resume/:path+", destination: "https://resume.ivanlewin.com/resume/:path+" },
   ],
 };
 
