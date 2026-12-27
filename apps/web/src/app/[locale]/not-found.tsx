@@ -2,8 +2,8 @@
 
 import { useMessages } from "@/i18n/client";
 import { LocaleLink } from "@/i18n/link";
-import { buttonVariants } from "@/ui/button";
-import { ArrowRight } from "@/ui/icons";
+import { buttonVariants } from "@ivanlewin/ui/button";
+import { ArrowRight } from "@ivanlewin/ui/icons";
 
 export default function NotFound() {
   const messages = useMessages();

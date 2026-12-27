@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { I18nProvider } from "@/i18n/client";
 import { LOCALES, isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
-import { ThemeScript } from "@/ui/theme-script";
+import { ThemeScript } from "@ivanlewin/ui/theme-script";
 
 import "../globals.css";
 

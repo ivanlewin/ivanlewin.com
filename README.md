@@ -19,6 +19,6 @@ without a prefix and Spanish under `/es` (`src/proxy.ts`).
 ## Layout
 
 - `src/app/[locale]/`: the pages. `src/app/api/`: the cron and proxy route handlers.
-- `src/ui/`: the design system (tokens, primitives, icons). Rules: `src/ui/DESIGN.md`.
+- `packages/ui/`: the design system (tokens, primitives, icons). Rules: `packages/ui/DESIGN.md`.
 - `src/i18n/`: locales, typed messages (`messages/en.ts` is the source; `es.ts` must match its shape).
 - `src/components/`: the site's own components (header, footer, page frame).

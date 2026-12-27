@@ -5,7 +5,7 @@ import { ToolPage } from "@/components/tool-page";
 import { isLocale } from "@/i18n/config";
 import { LocaleLink } from "@/i18n/link";
 import { getMessages } from "@/i18n/messages";
-import { ArrowRight } from "@/ui/icons";
+import { ArrowRight } from "@ivanlewin/ui/icons";
 
 export async function generateMetadata({
   params,

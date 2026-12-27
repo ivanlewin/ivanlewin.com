@@ -1,8 +1,8 @@
 import { LocaleLink } from "@/i18n/link";
 import { isLocale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
-import { buttonVariants } from "@/ui/button";
-import { ArrowRight } from "@/ui/icons";
+import { buttonVariants } from "@ivanlewin/ui/button";
+import { ArrowRight } from "@ivanlewin/ui/icons";
 import { notFound } from "next/navigation";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {

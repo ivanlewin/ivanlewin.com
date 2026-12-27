@@ -4,11 +4,11 @@ import { useDeferredValue, useId, useState, type FormEvent } from "react";
 
 import { useMessages } from "@/i18n/client";
 import { format } from "@/i18n/format";
-import { Button } from "@/ui/button";
-import { Field, FieldError, fieldControlProps } from "@/ui/field";
-import { Input, Textarea } from "@/ui/input";
-import { RadioGroup, RadioOption } from "@/ui/radio-group";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/ui/tabs";
+import { Button } from "@ivanlewin/ui/button";
+import { Field, FieldError, fieldControlProps } from "@ivanlewin/ui/field";
+import { Input, Textarea } from "@ivanlewin/ui/input";
+import { RadioGroup, RadioOption } from "@ivanlewin/ui/radio-group";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ivanlewin/ui/tabs";
 
 import {
   ALGORITHMS,

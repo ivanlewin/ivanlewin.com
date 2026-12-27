@@ -4,8 +4,8 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { useLocale, useMessages } from "@/i18n/client";
 import { LOCALES, LOCALE_COOKIE, isLocale, localizedPath, stripLocale } from "@/i18n/config";
-import { Button } from "@/ui/button";
-import { Globe } from "@/ui/icons";
+import { Button } from "@ivanlewin/ui/button";
+import { Globe } from "@ivanlewin/ui/icons";
 import {
   Menu,
   MenuContent,
@@ -13,7 +13,7 @@ import {
   MenuRadioGroup,
   MenuRadioItem,
   MenuTrigger,
-} from "@/ui/menu";
+} from "@ivanlewin/ui/menu";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 

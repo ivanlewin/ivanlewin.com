@@ -1,8 +1,8 @@
 "use client";
 
 import { useMessages } from "@/i18n/client";
-import { Button } from "@/ui/button";
-import { GitHub, LinkedIn } from "@/ui/icons";
+import { Button } from "@ivanlewin/ui/button";
+import { GitHub, LinkedIn } from "@ivanlewin/ui/icons";
 
 const LINKS = [
   { href: "https://github.com/ivanlewin", label: "GitHub", Icon: GitHub },

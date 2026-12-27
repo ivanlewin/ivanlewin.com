@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@ivanlewin/ui/styles.css";
+
+/* This site's paper texture. `pnpm texture` rebuilds the images and prints their mean tones; those
+   must equal `--background` in the design system's styles.css. */
+:root {
+  --texture: url("/texture-light.png");
+}
+.dark {
+  --texture: url("/texture-dark.png");
+}
+body {
+  background-size: 600px;
+}

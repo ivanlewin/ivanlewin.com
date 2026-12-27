@@ -5,7 +5,7 @@ import { ToolPage } from "@/components/tool-page";
 import { isLocale } from "@/i18n/config";
 import { formatRich } from "@/i18n/format";
 import { getMessages } from "@/i18n/messages";
-import { textLinkClass } from "@/ui/text-link";
+import { textLinkClass } from "@ivanlewin/ui/text-link";
 
 import { OtpGenerator } from "./otp-generator";
 

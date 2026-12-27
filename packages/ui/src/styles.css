@@ -1,6 +1,6 @@
 /* The design system's tokens. An app imports this file after `@import "tailwindcss"`.
  * Modeled on Endless (packages/ui/src/styles.css): semantic tokens only, OKLCH values, a `.dark`
- * class on <html> set before paint by `ThemeScript` (theme.tsx). Rules: DESIGN.md. */
+ * class on <html> set before paint by `ThemeScript` (theme-script.tsx). Rules: DESIGN.md. */
 
 @custom-variant dark (&:is(.dark *));
 
@@ -53,9 +53,10 @@
 
 :root {
   color-scheme: light;
-  /* The texture's mean tone (pnpm texture prints it), so a solid surface matches the page. */
+  /* An app can put a texture behind the page (`--texture`); this is its mean tone, so a solid
+     surface matches the page. */
   --background: oklch(0.986 0 0);
-  --texture: url("/texture-light.png");
+  --texture: none;
   --foreground: oklch(0.21 0.006 286);
   --card: oklch(1 0 0);
   --popover: oklch(1 0 0);
@@ -82,7 +83,6 @@
 .dark {
   color-scheme: dark;
   --background: oklch(0.191 0 0);
-  --texture: url("/texture-dark.png");
   --foreground: oklch(0.975 0.002 286);
   --card: oklch(0.225 0.004 286);
   --popover: oklch(0.235 0.004 286);
@@ -118,7 +118,6 @@
   body {
     @apply bg-background text-foreground;
     background-image: var(--texture);
-    background-size: 600px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

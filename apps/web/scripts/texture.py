@@ -3,7 +3,7 @@
 Each source is a paper grain on a flat tone. The script keeps the grain (each
 pixel minus the source mean), scales it by --gain, and puts it on a new tone.
 It then prints the tone as an OKLCH value: put that value in --background in
-src/ui/styles.css, so that the solid surfaces match the page.
+packages/ui/src/styles.css, so that the solid surfaces match the page.
 
 Usage: pnpm texture [--dark 20] [--light 250] [--dark-gain 1.25] [--light-gain 1]
 Tones are sRGB grey levels (0-255). Needs only numpy.

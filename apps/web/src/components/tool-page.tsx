@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Breadcrumbs } from "@/ui/breadcrumbs";
+import { Breadcrumbs } from "@ivanlewin/ui/breadcrumbs";
 
 import { LocaleLink } from "@/i18n/link";
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMessages } from "@/i18n/client";
-import { Button } from "@/ui/button";
-import { Monitor, Moon, Sun } from "@/ui/icons";
+import { Button } from "@ivanlewin/ui/button";
+import { Monitor, Moon, Sun } from "@ivanlewin/ui/icons";
 import {
   Menu,
   MenuContent,
@@ -10,8 +10,8 @@ import {
   MenuRadioGroup,
   MenuRadioItem,
   MenuTrigger,
-} from "@/ui/menu";
-import { useTheme, type ThemeChoice } from "@/ui/theme";
+} from "@ivanlewin/ui/menu";
+import { useTheme, type ThemeChoice } from "@ivanlewin/ui/theme";
 
 const ICONS = { light: Sun, dark: Moon, system: Monitor } satisfies Record<ThemeChoice, unknown>;
 const CHOICES: ThemeChoice[] = ["light", "dark", "system"];

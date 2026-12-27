@@ -1,0 +1,40 @@
+{
+  "name": "@ivanlewin/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./styles.css": "./src/styles.css",
+    "./breadcrumbs": "./src/breadcrumbs.tsx",
+    "./button": "./src/button.tsx",
+    "./field": "./src/field.tsx",
+    "./icons": "./src/icons.tsx",
+    "./input": "./src/input.tsx",
+    "./menu": "./src/menu.tsx",
+    "./radio-group": "./src/radio-group.tsx",
+    "./tabs": "./src/tabs.tsx",
+    "./text-link": "./src/text-link.ts",
+    "./theme": "./src/theme.tsx",
+    "./theme-script": "./src/theme-script.tsx",
+    "./utils": "./src/utils.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "catalog:",
+    "tailwind-merge": "catalog:"
+  },
+  "devDependencies": {
+    "@ivanlewin/config": "workspace:*",
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  }
+}

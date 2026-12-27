@@ -7,9 +7,9 @@
     "pedantic": "error",
     "perf": "error"
   },
-  "ignorePatterns": ["next-env.d.ts", ".next/**"],
+  "ignorePatterns": ["**/next-env.d.ts", "**/.next/**", "**/node_modules/**"],
   "settings": {
-    "next": { "rootDir": "." },
+    "next": { "rootDir": ["apps/*/"] },
     "react": { "version": "19.3.1" }
   },
   "rules": {

@@ -1,6 +1,6 @@
 # Design system
 
-Tokens, primitives and taste rules for this site, modeled on Endless (`~/endless/endless/packages/ui`,
+Tokens, primitives and taste rules for the apps in this repository, modeled on Endless (`~/endless/endless/packages/ui`,
 `docs/frontend/DESIGN.md`). Read this before you build or change UI. The why matters more than the rule.
 
 ## Stack
@@ -9,12 +9,15 @@ Tokens, primitives and taste rules for this site, modeled on Endless (`~/endless
 - Base UI (`@base-ui/react`) for behavior that is hard to get right: menus, tabs, radios.
 - Local helpers replace small packages: `cx`/`cn`/`variants` in `utils.ts` (for `clsx` and
   `class-variance-authority`), `theme.tsx` (for `next-themes`), inline SVG in `icons.tsx` (for an icon package).
-- One file per primitive. Import it directly (`@/ui/button`); there is no barrel file.
+- One file per primitive. Import it directly (`@ivanlewin/ui/button`); there is no barrel file.
+- An app imports `@ivanlewin/ui/styles.css` after `@import "tailwindcss"`, and lists `@ivanlewin/ui` in
+  `transpilePackages` (the package ships TypeScript source).
 
 ## Tokens
 
 - Use semantic tokens only (`bg-background`, `text-muted-foreground`, `border-border`), never raw colors.
-- `--background` is the texture's mean tone. After `pnpm texture`, copy the printed values into `styles.css`.
+- An app can set `--texture` (a background image). ivanlewin.com does; `--background` is that texture's
+  mean tone (`pnpm --filter web texture` prints it).
 - Dark mode is the `.dark` class on `<html>`, set before paint by `ThemeScript`.
 - Check every visual change in light and in dark.
 
