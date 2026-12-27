@@ -6,6 +6,8 @@ import { Icon } from "./icons";
 
 export function Header() {
   const [dark, setDark] = useState(false);
+  // The theme is on <html> only in the browser, so it is read after hydration.
+  // oxlint-disable-next-line react/set-state-in-effect
   useEffect(() => setDark(document.documentElement.dataset.theme === "dark"), []);
   function toggleTheme() {
     const next = !dark;

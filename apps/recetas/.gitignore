@@ -1,8 +1,2 @@
-node_modules/
-.next/
-.vercel/
-.env*
-!.env.example
-*.tsbuildinfo
 .agents/
 skills-lock.json

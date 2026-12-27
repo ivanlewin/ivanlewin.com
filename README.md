@@ -1,24 +1,35 @@
-# ivanlewin.com
+# ivanlewin
 
-My personal site: [ivanlewin.com](https://ivanlewin.com).
+The monorepo of my personal projects. pnpm workspaces and turbo; Next.js 16, React 19 with the React
+Compiler, Tailwind CSS 4 and Base UI.
 
-Next.js 16 (App Router), React 19 with the React Compiler, Tailwind CSS 4 and Base UI. English is served
-without a prefix and Spanish under `/es` (`src/proxy.ts`).
+| Folder             | What it is                                         | Vercel project | URL                                                            |
+| ------------------ | -------------------------------------------------- | -------------- | -------------------------------------------------------------- |
+| `apps/web`         | My site                                            | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                         |
+| `apps/recetas`     | Recipe library (Neon Postgres)                     | recetas        | [recetas.ivanlewin.com](https://recetas.ivanlewin.com)         |
+| `apps/experiments` | Small experiments                                  | experiments    | [ivanlewin.com/experiments](https://ivanlewin.com/experiments) |
+| `apps/colectivos`  | Bus coverage map of Buenos Aires (static + Python) | colectivos     | [colectivos.ivanlewin.com](https://colectivos.ivanlewin.com)   |
+| `packages/ui`      | The design system (`@ivanlewin/ui`)                |                |                                                                |
+| `packages/config`  | Shared tsconfig files (`@ivanlewin/config`)        |                |                                                                |
+
+Each app has its own README. The design system's rules are in `packages/ui/DESIGN.md`.
 
 ## Commands
 
-| Command          | What it does                                             |
-| ---------------- | -------------------------------------------------------- |
-| `pnpm dev`       | Starts the dev server.                                   |
-| `pnpm build`     | Makes the production build.                              |
-| `pnpm typecheck` | Generates route types and runs TypeScript.               |
-| `pnpm lint`      | Runs oxlint (`pnpm lint:fix` applies the fixes).         |
-| `pnpm fmt`       | Formats with oxfmt.                                      |
-| `pnpm texture`   | Rebuilds the background textures (`scripts/texture.py`). |
+Run these at the root. Add `--filter <app>` to run one app's script, such as `pnpm --filter web dev`.
 
-## Layout
+| Command          | What it does                                     |
+| ---------------- | ------------------------------------------------ |
+| `pnpm dev`       | Starts every app's dev server.                   |
+| `pnpm build`     | Builds every app.                                |
+| `pnpm typecheck` | Type-checks every package.                       |
+| `pnpm lint`      | Runs oxlint (`pnpm lint:fix` applies the fixes). |
+| `pnpm fmt`       | Formats with oxfmt.                              |
+| `pnpm check`     | Lint, type check and build.                      |
 
-- `src/app/[locale]/`: the pages. `src/app/api/`: the cron and proxy route handlers.
-- `packages/ui/`: the design system (tokens, primitives, icons). Rules: `packages/ui/DESIGN.md`.
-- `src/i18n/`: locales, typed messages (`messages/en.ts` is the source; `es.ts` must match its shape).
-- `src/components/`: the site's own components (header, footer, page frame).
+## Conventions
+
+- Shared dependency versions live in the `catalog:` of `pnpm-workspace.yaml`. Upgrade them there.
+- Every push to `main` deploys each Vercel project whose folder (or a package it uses) changed.
+- `apps/recetas` and `apps/colectivos` keep their own lint rules (their `.oxlintrc.json`) from before
+  they joined; the rest use the root rules.

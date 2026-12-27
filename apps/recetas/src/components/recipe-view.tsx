@@ -23,7 +23,9 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
         ...recipe.ingredients.map((_, i) => `i${i}`),
         ...recipe.steps.map((_, i) => `s${i}`),
       ]);
+      // Saved progress is in local storage, which exists only after hydration.
       if (Array.isArray(saved))
+        // oxlint-disable-next-line react/set-state-in-effect
         setChecked([
           ...new Set(
             saved.filter((key): key is string => typeof key === "string" && allowed.has(key)),

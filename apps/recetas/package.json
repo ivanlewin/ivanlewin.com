@@ -4,29 +4,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3001",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "fmt": "oxfmt",
+    "typecheck": "next typegen && tsc --noEmit",
     "db:seed": "node --experimental-strip-types --env-file=.env.local scripts/seed.mjs"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.0.2",
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "server-only": "^0.0.1"
+    "@neondatabase/serverless": "1.2.2",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "server-only": "catalog:"
   },
   "devDependencies": {
-    "@types/node": "^24",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "oxfmt": "^0.74.0",
-    "oxlint": "^1.89.0",
-    "typescript": "^5"
-  },
-  "packageManager": "pnpm@12.15.0"
+    "@ivanlewin/config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
 }
