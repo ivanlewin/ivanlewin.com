@@ -1,13 +1,12 @@
 import { localizedPath, type Locale } from "@/i18n/config";
 import { LocaleLink } from "@/i18n/link";
 import { Breadcrumbs } from "@ivanlewin/ui/breadcrumbs";
-import { buttonVariants } from "@ivanlewin/ui/button";
-import { Download } from "@ivanlewin/ui/icons";
 
+import { DownloadMenu } from "./download-menu";
 import { PrintButton } from "./print-button";
-import type { Resume } from "./resume-data";
+import { resumeFileName, type Resume } from "./resume-data";
 
-// The row above the resume: the way back home, print, and the PDF. Printed, it is hidden.
+// The row above the resume: the way back home, print, and the files. Printed, it is hidden.
 export function ResumeToolbar({
   locale,
   home,
@@ -30,13 +29,26 @@ export function ResumeToolbar({
       />
       <div className="flex items-center gap-1">
         <PrintButton label={resume.nav.print} />
-        <a
-          href={localizedPath("/resume/pdf", locale)}
-          className={buttonVariants({ className: "ms-1" })}
-        >
-          <Download />
-          {resume.nav.download}
-        </a>
+        <DownloadMenu
+          label={resume.nav.download}
+          formats={[
+            {
+              href: localizedPath("/resume/pdf", locale),
+              label: resume.nav.formats.pdf,
+              fileName: resumeFileName(resume, "pdf"),
+            },
+            {
+              href: localizedPath("/resume/markdown", locale),
+              label: resume.nav.formats.markdown,
+              fileName: resumeFileName(resume, "md"),
+            },
+            {
+              href: localizedPath("/resume/text", locale),
+              label: resume.nav.formats.text,
+              fileName: resumeFileName(resume, "txt"),
+            },
+          ]}
+        />
       </div>
     </div>
   );

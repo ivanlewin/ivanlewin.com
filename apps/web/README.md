@@ -13,7 +13,8 @@ subdomains and the old `/resume/en` and `/resume/es` paths to their pages (`next
 - `/colectivos`: the bus map (MapLibre), in Spanish in both locales. Its data in
   `public/colectivos/data/` comes from the pipeline in `apps/colectivos`.
 - `/resume`: my resume. One data file (`resume-data.ts`) makes the page, the PDF (`/resume/pdf`,
-  react-pdf, with the font in `assets/resume/`) and the Markdown (`/resume/markdown`).
+  react-pdf, with the font in `assets/resume/`), the Markdown (`/resume/markdown`) and the plain text
+  (`/resume/text`).
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
 - `src/components/`: the site's own components (header, footer, page frame).
 - `pnpm --filter web texture`: rebuilds the paper textures (`scripts/texture.py`) and prints their tones.

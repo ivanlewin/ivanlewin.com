@@ -18,6 +18,7 @@ export type Resume = {
   nav: {
     download: string;
     print: string;
+    formats: { pdf: string; markdown: string; text: string };
   };
   summary: string;
   sectionLabels: {
@@ -94,8 +95,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       role: "Full-stack product engineer",
     },
     nav: {
-      download: "Download PDF",
+      download: "Download",
       print: "Print",
+      formats: { pdf: "PDF", markdown: "Markdown", text: "Plain text" },
     },
     summary:
       "I build AI-powered tools on a modern product stack, moving comfortably between product, engineering, operations, and go-to-market work.",
@@ -180,8 +182,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       role: "Ingeniero de producto full-stack",
     },
     nav: {
-      download: "Descargar PDF",
+      download: "Descargar",
       print: "Imprimir",
+      formats: { pdf: "PDF", markdown: "Markdown", text: "Texto plano" },
     },
     summary:
       "Construyo herramientas con IA sobre un stack moderno de producto, moviéndome cómodo entre producto, ingeniería, operaciones y go-to-market.",
@@ -261,4 +264,9 @@ export const resumes: Record<ResumeLanguage, Resume> = {
 
 export function getResume(locale: Locale): Resume {
   return resumes[locale];
+}
+
+/** The file name of the resume in one format: the PDF's name with that format's extension. */
+export function resumeFileName(resume: Resume, extension: "pdf" | "md" | "txt") {
+  return resume.fileName.replace(/\.pdf$/u, `.${extension}`);
 }

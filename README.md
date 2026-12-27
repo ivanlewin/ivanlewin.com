@@ -32,5 +32,5 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 - Every push to `main` deploys each Vercel project whose folder (or a package it uses) changed.
 - The recipes (`/recetas`) and the bus map (`/colectivos`) are pages of `apps/web`. The map's data
   comes from the Python pipeline in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
-- The resume (`/resume`) is a page of `apps/web` too, with a PDF and a Markdown version.
+- The resume (`/resume`) is a page of `apps/web` too, with PDF, Markdown and plain text versions.
 - The old subdomains `recetas.`, `colectivos.` and `resume.ivanlewin.com` redirect to those pages.

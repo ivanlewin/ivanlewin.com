@@ -61,6 +61,16 @@ export function MenuItem({
   return <MenuPrimitive.Item data-slot="menu-item" className={cn(ITEM, className)} {...props} />;
 }
 
+/** A link in the menu; it renders an `<a>`. Pass `closeOnClick` when the link stays on the page. */
+export function MenuLinkItem({
+  className,
+  ...props
+}: Omit<ComponentProps<typeof MenuPrimitive.LinkItem>, "className"> & { className?: string }) {
+  return (
+    <MenuPrimitive.LinkItem data-slot="menu-link-item" className={cn(ITEM, className)} {...props} />
+  );
+}
+
 /** A group label: sentence case, small and muted, never uppercase. */
 export function MenuLabel({
   className,

@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { isLocale } from "@/i18n/config";
+import { isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { textLinkClass } from "@ivanlewin/ui/text-link";
 
 import { getResume, type Resume } from "./resume-data";
 import { ResumeToolbar } from "./resume-toolbar";
 
-// The resume as a page of the site. The same data makes the PDF (pdf/route.tsx) and the Markdown
-// (markdown/route.ts). Printed, the page drops the site's chrome and fits the paper.
+// The resume as a page of the site. The same data makes the PDF (pdf/route.tsx), the Markdown
+// (markdown/route.ts) and the plain text (text/route.ts). Printed, the page drops the site's chrome and fits the paper.
 
 export async function generateMetadata({
   params,
@@ -18,7 +18,18 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const resume = getResume(locale);
-  return { title: resume.title, description: `${resume.person.role}. ${resume.summary}` };
+  return {
+    title: resume.title,
+    description: `${resume.person.role}. ${resume.summary}`,
+    // The same resume as files, for readers that are not people.
+    alternates: {
+      types: {
+        "application/pdf": localizedPath("/resume/pdf", locale),
+        "text/markdown": localizedPath("/resume/markdown", locale),
+        "text/plain": localizedPath("/resume/text", locale),
+      },
+    },
+  };
 }
 
 export default async function ResumePage({ params }: PageProps<"/[locale]/resume">) {

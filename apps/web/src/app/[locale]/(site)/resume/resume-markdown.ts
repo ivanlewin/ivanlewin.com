@@ -48,13 +48,12 @@ function renderLanguages(resume: Resume) {
 function renderExperience(resume: Resume) {
   return [
     `## ${resume.sectionLabels.experience}`,
-    "",
     ...resume.experience.map((job) =>
       [
-        `### ${job.role}`,
+        `### ${job.role}, [${job.company}](${job.companyUrl})`,
         "",
-        `- Company: ${job.company}`,
-        `- Period: ${job.period}`,
+        `*${job.period}*`,
+        "",
         ...job.bullets.map((bullet) => `- ${bullet}`),
       ].join("\n"),
     ),
@@ -64,9 +63,8 @@ function renderExperience(resume: Resume) {
 function renderProjects(resume: Resume) {
   return [
     `## ${resume.sectionLabels.projects}`,
-    "",
     ...resume.projects.map((project) =>
-      [`### ${project.name}`, "", project.description, "", `Tags: ${project.tags.join(", ")}`].join(
+      [`### ${project.name}`, "", project.description, "", `*${project.tags.join(" · ")}*`].join(
         "\n",
       ),
     ),
@@ -83,9 +81,8 @@ function renderCompactSection(
 
   return [
     `## ${title}`,
-    "",
     ...items.map((item) =>
-      [`### ${item.title}`, "", `- Period: ${item.period}`, `- Detail: ${item.detail}`].join("\n"),
+      [`### ${item.title}`, "", `*${item.period}*`, "", item.detail].join("\n"),
     ),
   ].join("\n\n");
 }
