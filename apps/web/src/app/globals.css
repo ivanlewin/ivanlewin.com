@@ -12,3 +12,42 @@
 body {
   background-size: 600px;
 }
+
+/* Textured ink: text filled with a strong paper grain (`pnpm texture` builds ink-*.png), dark on
+   light pages and light on dark ones, near `--foreground`. Muted ink lays the page's own color
+   over it, to about the tone of `--muted-foreground`. */
+:root {
+  --ink: url("/ink-dark.png");
+  --ink-muted-veil: 42%;
+}
+.dark {
+  --ink: url("/ink-light.png");
+  --ink-muted-veil: 30%;
+}
+@utility text-ink {
+  color: transparent;
+  background-image: var(--ink);
+  background-size: 600px;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  /* Print drops backgrounds and forced colors drop images: solid text there. */
+  @media print, (forced-colors: active) {
+    color: var(--foreground);
+    background: none;
+  }
+}
+@utility text-ink-muted {
+  color: transparent;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--background) var(--ink-muted-veil), transparent) 0 0),
+    var(--ink);
+  background-size: 600px;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  @media print, (forced-colors: active) {
+    color: var(--muted-foreground);
+    background: none;
+  }
+}

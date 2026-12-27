@@ -5,7 +5,11 @@ pixel minus the source mean), scales it by --gain, and puts it on a new tone.
 It then prints the tone as an OKLCH value: put that value in --background in
 packages/ui/src/styles.css, so that the solid surfaces match the page.
 
-Usage: pnpm texture [--dark 20] [--light 250] [--dark-gain 1.25] [--light-gain 1]
+It also builds the ink textures (public/ink-*.png): the same grain, much
+stronger, on a text tone. Text filled with them (`text-ink` in globals.css)
+shows its grain at a glance; the page's own grain is too fine for that.
+
+Usage: pnpm texture [--dark 20] [--light 250] [--dark-gain 1.25] [--light-gain 1] [--ink-gain 6]
 Tones are sRGB grey levels (0-255). Needs only numpy.
 """
 
@@ -88,13 +92,13 @@ def oklch_of_grey(level: float) -> str:
     return f"oklch({linear ** (1 / 3):.3f} 0 0)"
 
 
-def build(name: str, tone: float, gain: float) -> None:
+def build(name: str, tone: float, gain: float, kind: str = "texture") -> None:
     source = read_png(ROOT / "assets/texture" / f"source-{name}.png").astype(np.float64)
     grey = source[..., :3].mean(axis=-1)
     grain = grey - grey.mean()
     out = np.clip(np.round(tone + grain * gain), 0, 255).astype(np.uint8)
-    write_png(ROOT / "public" / f"texture-{name}.png", out)
-    print(f"{name}: --background: {oklch_of_grey(out.mean())};  /* grey {out.mean():.1f} */")
+    write_png(ROOT / "public" / f"{kind}-{name}.png", out)
+    print(f"{kind}-{name}: {oklch_of_grey(out.mean())};  /* grey {out.mean():.1f} */")
 
 
 if __name__ == "__main__":
@@ -103,6 +107,11 @@ if __name__ == "__main__":
     parser.add_argument("--light", type=float, default=250)
     parser.add_argument("--dark-gain", type=float, default=1.25)
     parser.add_argument("--light-gain", type=float, default=1.0)
+    parser.add_argument("--ink-gain", type=float, default=6.0)
     args = parser.parse_args()
     build("dark", args.dark, args.dark_gain)
     build("light", args.light, args.light_gain)
+    # Ink for light pages (dark) and for dark pages (light), near --foreground. The light ink sits
+    # a little under white, so its grain has room above it.
+    build("dark", 28, args.ink_gain, "ink")
+    build("light", 234, args.ink_gain, "ink")
