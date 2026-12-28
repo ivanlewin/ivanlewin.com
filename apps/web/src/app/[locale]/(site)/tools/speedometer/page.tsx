@@ -26,10 +26,7 @@ export default async function SpeedometerPage({
 
   return (
     <ToolPage
-      breadcrumbs={[
-        { href: "/", label: messages.nav.home },
-        { href: "/tools", label: messages.tools.title },
-      ]}
+      breadcrumbs={[{ href: "/tools", label: messages.tools.title }]}
       title={speedometer.title}
       description={<p>{speedometer.summary}</p>}
     >

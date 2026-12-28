@@ -27,11 +27,7 @@ export default async function RecetasPage({ params }: PageProps<"/[locale]/recet
   const messages = await getMessages(locale);
 
   return (
-    <ToolPage
-      breadcrumbs={[{ href: "/", label: messages.nav.home }]}
-      title={messages.recetas.title}
-      description={<p>{messages.recetas.description}</p>}
-    >
+    <ToolPage title={messages.recetas.title} description={<p>{messages.recetas.description}</p>}>
       <Library recipes={await getRecipes(locale)} />
     </ToolPage>
   );

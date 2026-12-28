@@ -9,7 +9,6 @@ const en = {
   },
   nav: {
     menu: "Pages",
-    home: "Home",
     tools: "Tools",
     recetas: "Recipes",
     colectivos: "Colectivos",

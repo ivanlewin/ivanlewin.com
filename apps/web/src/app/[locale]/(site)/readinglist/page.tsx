@@ -23,7 +23,6 @@ export default async function ReadingListPage({ params }: PageProps<"/[locale]/r
 
   return (
     <ToolPage
-      breadcrumbs={[{ href: "/", label: messages.nav.home }]}
       title={messages.readinglist.title}
       description={<p>{messages.readinglist.description}</p>}
     >

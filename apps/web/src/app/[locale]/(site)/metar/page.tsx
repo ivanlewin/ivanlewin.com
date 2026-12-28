@@ -35,7 +35,6 @@ export default async function MetarPage({ params }: PageProps<"/[locale]/metar">
 
   return (
     <ToolPage
-      breadcrumbs={[{ href: "/", label: messages.nav.home }]}
       title={messages.metar.title}
       description={
         <p>

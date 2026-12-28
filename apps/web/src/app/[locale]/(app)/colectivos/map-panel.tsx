@@ -2,9 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 
-import { useMessages } from "@/i18n/client";
 import { LocaleLink } from "@/i18n/link";
-import { Breadcrumbs } from "@ivanlewin/ui/breadcrumbs";
 import { Button } from "@ivanlewin/ui/button";
 import { ArrowRight, ChevronDown, TriangleWarning } from "@ivanlewin/ui/icons";
 import { textLinkClass } from "@ivanlewin/ui/text-link";
@@ -33,7 +31,6 @@ export function MapPanel({
   failed: boolean;
   onFly: (block: Block) => void;
 }) {
-  const messages = useMessages();
   const [chosen, setChosen] = useState<boolean | null>(null);
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
@@ -52,15 +49,6 @@ export function MapPanel({
     >
       <div className="flex items-start gap-2 p-4 pb-3">
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <Breadcrumbs
-            items={[{ href: "/", label: messages.nav.home }]}
-            current={messages.colectivos.title}
-            renderLink={({ href, label, className }) => (
-              <LocaleLink href={href} className={className}>
-                {label}
-              </LocaleLink>
-            )}
-          />
           <h1 className="text-lg font-semibold text-balance">Colectivos, cuadra por cuadra</h1>
         </div>
         <Button

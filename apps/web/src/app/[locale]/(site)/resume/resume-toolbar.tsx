@@ -1,31 +1,12 @@
 import { localizedPath, type Locale } from "@/i18n/config";
-import { LocaleLink } from "@/i18n/link";
-import { Breadcrumbs } from "@ivanlewin/ui/breadcrumbs";
 
 import { DownloadMenu } from "./download-menu";
 import { resumeFileName, type Resume } from "./resume-data";
 
-// The row above the resume: the way back home and the files. Printed, it is hidden.
-export function ResumeToolbar({
-  locale,
-  home,
-  resume,
-}: {
-  locale: Locale;
-  home: string;
-  resume: Resume;
-}) {
+// The row above the resume: the files. Printed, it is hidden.
+export function ResumeToolbar({ locale, resume }: { locale: Locale; resume: Resume }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
-      <Breadcrumbs
-        items={[{ href: "/", label: home }]}
-        current={resume.title}
-        renderLink={({ href, label, className }) => (
-          <LocaleLink href={href} className={className}>
-            {label}
-          </LocaleLink>
-        )}
-      />
+    <div className="flex flex-wrap items-center justify-end gap-4 print:hidden">
       <div className="flex items-center gap-1">
         <DownloadMenu
           nav={resume.nav}

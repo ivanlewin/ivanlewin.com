@@ -11,7 +11,6 @@ const es: Messages = {
   },
   nav: {
     menu: "Páginas",
-    home: "Inicio",
     tools: "Herramientas",
     recetas: "Recetas",
     colectivos: "Colectivos",

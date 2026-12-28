@@ -24,10 +24,7 @@ export default async function ComparePage({ params }: PageProps<"/[locale]/oscar
 
   return (
     <ToolPage
-      breadcrumbs={[
-        { href: "/", label: messages.nav.home },
-        { href: "/oscars", label: messages.oscars.title },
-      ]}
+      breadcrumbs={[{ href: "/oscars", label: messages.oscars.title }]}
       title={messages.oscars.compare.title}
     >
       {/* The friend's picks are in the link's query, which only the browser reads. */}

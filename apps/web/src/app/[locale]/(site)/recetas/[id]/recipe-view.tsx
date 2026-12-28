@@ -126,10 +126,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
   return (
     <ToolPage
       wide
-      breadcrumbs={[
-        { href: "/", label: messages.nav.home },
-        { href: "/recetas", label: t.title },
-      ]}
+      breadcrumbs={[{ href: "/recetas", label: t.title }]}
       title={recipe.title}
       description={
         <>

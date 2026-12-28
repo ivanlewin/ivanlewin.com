@@ -33,11 +33,7 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
   ];
 
   return (
-    <ToolPage
-      breadcrumbs={[{ href: "/", label: messages.nav.home }]}
-      title={messages.tools.title}
-      description={<p>{messages.tools.description}</p>}
-    >
+    <ToolPage title={messages.tools.title} description={<p>{messages.tools.description}</p>}>
       <LinkCards items={tools} />
     </ToolPage>
   );

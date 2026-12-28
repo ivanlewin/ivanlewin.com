@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { isLocale, localizedPath } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
 import { CompanyLogo } from "@/components/company-logo";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
@@ -36,12 +35,11 @@ export async function generateMetadata({
 export default async function ResumePage({ params }: PageProps<"/[locale]/resume">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const messages = await getMessages(locale);
   const resume = getResume(locale);
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 pt-6 pb-16 print:max-w-none print:gap-6 print:p-0">
-      <ResumeToolbar locale={locale} home={messages.nav.home} resume={resume} />
+      <ResumeToolbar locale={locale} resume={resume} />
 
       <header className="flex flex-col gap-2">
         <p className="text-sm text-muted-foreground">{resume.person.location}</p>

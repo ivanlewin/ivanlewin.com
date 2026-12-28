@@ -27,10 +27,7 @@ export default async function AcercaPage({ params }: PageProps<"/[locale]/colect
   return (
     <div lang="es" className="colectivos flex flex-1 flex-col">
       <ToolPage
-        breadcrumbs={[
-          { href: "/", label: messages.nav.home },
-          { href: "/colectivos", label: messages.colectivos.title },
-        ]}
+        breadcrumbs={[{ href: "/colectivos", label: messages.colectivos.title }]}
         title="Qué es esto y cómo leerlo"
         description={
           <p>

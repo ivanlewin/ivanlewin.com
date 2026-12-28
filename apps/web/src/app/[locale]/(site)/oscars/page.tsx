@@ -26,7 +26,6 @@ export default async function OscarsPage({ params }: PageProps<"/[locale]/oscars
 
   return (
     <ToolPage
-      breadcrumbs={[{ href: "/", label: messages.nav.home }]}
       title={oscars.title}
       description={
         <>
