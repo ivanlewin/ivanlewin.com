@@ -5,8 +5,10 @@ const en = {
   },
   home: {
     role: "Developer at {company}",
+    resume: "My work, my stack and my languages. Also as a PDF, Markdown or plain text.",
   },
   nav: {
+    menu: "Pages",
     home: "Home",
     tools: "Tools",
     recetas: "Recipes",
@@ -42,6 +44,7 @@ const en = {
     title: "Tools",
     description:
       "Small tools I made to solve one task each. Doing the task by hand would have been faster, of course.",
+    summary: "Small tools that each do one task.",
   },
   speedometer: {
     title: "Speedometer",
@@ -174,6 +177,7 @@ const en = {
     title: "Recipes",
     description:
       "Recipes laid out as tables: ingredients in rows, steps from left to right. Less scrolling, more cooking.",
+    summary: "Recipes laid out as tables: ingredients in rows, steps in columns.",
     categories: { all: "All", Sweet: "Sweet", Savory: "Savory" },
     filter: "Filter recipes",
     search: "Find a recipe or ingredient",

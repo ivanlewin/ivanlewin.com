@@ -5,7 +5,7 @@ import { cx } from "@ivanlewin/ui/utils";
 
 import { LocaleLink } from "@/i18n/link";
 
-/** The frame of an inner page: breadcrumbs, the page title, its description, then the content. */
+/** The frame of a page: breadcrumbs (not on the home page), the title, its description, then the content. */
 export function ToolPage({
   breadcrumbs,
   title,
@@ -13,7 +13,7 @@ export function ToolPage({
   wide = false,
   children,
 }: {
-  breadcrumbs: { href: string; label: string }[];
+  breadcrumbs?: { href: string; label: string }[];
   title: string;
   description?: ReactNode;
   /** For content that needs the room, such as a recipe table. */
@@ -28,16 +28,18 @@ export function ToolPage({
       )}
     >
       <div className="flex flex-col gap-4">
-        <Breadcrumbs
-          className="print:hidden"
-          items={breadcrumbs}
-          current={title}
-          renderLink={({ href, label, className }) => (
-            <LocaleLink href={href} className={className}>
-              {label}
-            </LocaleLink>
-          )}
-        />
+        {breadcrumbs ? (
+          <Breadcrumbs
+            className="print:hidden"
+            items={breadcrumbs}
+            current={title}
+            renderLink={({ href, label, className }) => (
+              <LocaleLink href={href} className={className}>
+                {label}
+              </LocaleLink>
+            )}
+          />
+        ) : null}
         <h1 className="text-2xl font-semibold text-balance">{title}</h1>
         {description ? (
           <div className="flex max-w-prose flex-col gap-3 text-pretty text-muted-foreground">

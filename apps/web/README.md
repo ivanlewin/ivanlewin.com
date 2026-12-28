@@ -33,6 +33,9 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
 - `src/components/`: the site's own components (header, page frame, link cards). The header
-  has my GitHub, LinkedIn and X links, a bar, and a gear: the preferences menu (language, theme,
-  texture on or off).
+  has my name (the way home), the pages (`site-pages.ts`; a row of links on wide screens, a menu
+  on narrow ones), my GitHub, LinkedIn and X links, a bar, and a gear: the preferences menu
+  (language, theme, texture on or off). Every page uses the page frame (`tool-page.tsx`), the
+  home page too, with a card per page; the resume and the bus map have their own layouts. A new
+  page goes in `site-pages.ts`, with a `summary` for its card.
 - `pnpm --filter web texture`: rebuilds the paper textures (`scripts/texture.py`) and prints their tones.

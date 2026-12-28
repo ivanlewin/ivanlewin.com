@@ -7,8 +7,10 @@ const es: Messages = {
   },
   home: {
     role: "Desarrollador en {company}",
+    resume: "Mi trabajo, mis herramientas y mis idiomas. También en PDF, Markdown o texto plano.",
   },
   nav: {
+    menu: "Páginas",
     home: "Inicio",
     tools: "Herramientas",
     recetas: "Recetas",
@@ -44,6 +46,7 @@ const es: Messages = {
     title: "Herramientas",
     description:
       "Herramientas chicas que hice para resolver una tarea cada una. Hacer la tarea a mano habría sido más rápido, claro.",
+    summary: "Herramientas chicas que hacen una tarea cada una.",
   },
   speedometer: {
     title: "Velocímetro",
@@ -177,6 +180,7 @@ const es: Messages = {
     title: "Recetas",
     description:
       "Recetas en forma de tabla: los ingredientes en filas y los pasos de izquierda a derecha. Menos scroll, más cocina.",
+    summary: "Recetas en forma de tabla: ingredientes en filas y pasos en columnas.",
     categories: { all: "Todas", Sweet: "Dulces", Savory: "Saladas" },
     filter: "Filtrar recetas",
     search: "Buscá una receta o un ingrediente",
