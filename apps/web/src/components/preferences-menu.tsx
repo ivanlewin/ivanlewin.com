@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
 import { useLocale, useMessages } from "@/i18n/client";
 import { LOCALES, LOCALE_COOKIE, localizedPath, stripLocale } from "@/i18n/config";
@@ -25,10 +25,18 @@ const NEXT_THEME = { system: "light", light: "dark", dark: "system" } as const s
 >;
 
 /**
+ * A language change rebuilds the whole page, as the locale is the root layout's segment, and so
+ * this menu too. This flag survives the rebuild (the navigation is client-side), so the new menu
+ * opens where the old one was.
+ */
+let reopen = false;
+
+/**
  * A gear that opens the visitor's preferences: language, theme and texture. Each row shows the
  * current value, and a click moves to the next one. Theme and texture keep the menu open, so the
- * visitor sees the change at once; the language row is a link to the same page in the next
- * language, and it saves the choice for the proxy.
+ * visitor sees the change at once. The language row is a link to the same page in the next
+ * language: it saves the choice for the proxy, keeps the query, the hash and the scroll position,
+ * and the menu stays open across the change.
  */
 export function PreferencesMenu() {
   const messages = useMessages();
@@ -38,14 +46,28 @@ export function PreferencesMenu() {
   const texture = useTexture();
   const nextLocale = LOCALES[(LOCALES.indexOf(locale) + 1) % LOCALES.length] ?? LOCALES[0];
   const ThemeIcon = THEME_ICONS[theme];
+  const router = useRouter();
+  const href = localizedPath(stripLocale(pathname), nextLocale);
+  // Read only here: Strict Mode calls an initializer twice, so the effect below clears the flag.
+  const [open, setOpen] = useState(() => reopen);
+  useEffect(() => {
+    reopen = false;
+  }, []);
 
-  function rememberLocale() {
+  function changeLanguage(event: MouseEvent<HTMLAnchorElement>) {
     // oxlint-disable-next-line unicorn/no-document-cookie -- one first-party cookie, read by the proxy
     document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
+    // A plain click navigates here, with the query and hash the link's href does not know.
+    // Other clicks (a new tab, for example) keep the link's own behavior.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+      return;
+    event.preventDefault();
+    reopen = true;
+    router.push(`${href}${location.search}${location.hash}` as never, { scroll: false });
   }
 
   return (
-    <Menu>
+    <Menu open={open} onOpenChange={setOpen}>
       <MenuTrigger
         render={
           <Button variant="muted" size="icon-sm" title={messages.preferences.label}>
@@ -56,14 +78,7 @@ export function PreferencesMenu() {
       />
       <MenuContent className="min-w-56">
         <MenuLinkItem
-          closeOnClick
-          render={
-            <Link
-              href={localizedPath(stripLocale(pathname), nextLocale) as never}
-              hrefLang={nextLocale}
-              onClick={rememberLocale}
-            />
-          }
+          render={<Link href={href as never} hrefLang={nextLocale} onClick={changeLanguage} />}
         >
           <Row icon={<Globe />} label={messages.language.label}>
             {messages.language.names[locale]}
