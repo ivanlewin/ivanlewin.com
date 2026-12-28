@@ -1,8 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore, type ReactNode } from "react";
 
-import { DARK_QUERY, STORAGE_KEY } from "./theme-script";
+import { DARK_QUERY, STORAGE_KEY } from "./theme-constants";
 
 // Light, dark or the system's choice: a local replacement for `next-themes`. `ThemeScript` runs in
 // <head> before the first paint and puts `.dark` on <html>, so a page never flashes the other
@@ -69,6 +69,23 @@ function setTheme(choice: ThemeChoice) {
 export function ThemeSync() {
   useLayoutEffect(() => apply(readChoice()), []);
   return null;
+}
+
+const noSubscribe = () => () => {};
+
+/**
+ * Keeps its children only in the server HTML and while React hydrates it. On any later render in
+ * the browser it renders nothing. `ThemeScript` wraps its <script> in it: React warns about a
+ * <script> it creates in the browser (one never runs there), which happens when a layout that
+ * renders <html> renders again, such as on a language change.
+ */
+export function FirstLoadOnly({ children }: { children: ReactNode }) {
+  const hydrating = useSyncExternalStore(
+    noSubscribe,
+    () => false,
+    () => true,
+  );
+  return hydrating ? children : null;
 }
 
 /** The server knows no choice, so it renders "system"; the client corrects it after hydration. */
