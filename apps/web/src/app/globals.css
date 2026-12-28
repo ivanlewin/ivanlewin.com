@@ -10,8 +10,8 @@
 .dark {
   --texture: url("/texture-dark.png");
 }
-:root {
-  --texture-size: 600px;
+body {
+  background-size: 600px;
 }
 
 /* Text grain: one layer of strong paper grain over the whole page (`pnpm texture` builds ink-*.png).

@@ -133,20 +133,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: var(--texture);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-  /* The base's texture, on a fixed layer behind everything. It reaches far past the window on
-     every side, so the browser paints it where the page bounces past its edge (iOS Safari fills
-     that area with the background color only, never a background image). A fixed layer adds no
-     scroll length. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: -100lvh -100lvw;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--texture) 0 0 / var(--texture-size, auto);
   }
   /* An app on Next.js must also put `data-scroll-behavior="smooth"` on <html>. */
   @media (prefers-reduced-motion: no-preference) {
