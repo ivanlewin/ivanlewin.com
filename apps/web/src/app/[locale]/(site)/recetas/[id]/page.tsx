@@ -3,10 +3,16 @@ import { notFound } from "next/navigation";
 
 import { isLocale } from "@/i18n/config";
 
-import { getRecipe } from "../recipes";
+import { getRecipe, getRecipes } from "../recipes";
 import { RecipeView } from "./recipe-view";
 
-export const dynamic = "force-dynamic";
+// Built ahead, one page per recipe, and rebuilt at most once an hour (as the library is). A recipe
+// added after the build is rendered on its first visit.
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return (await getRecipes()).map((recipe) => ({ id: recipe.id }));
+}
 
 export async function generateMetadata({
   params,

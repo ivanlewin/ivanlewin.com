@@ -8,8 +8,9 @@ import { getMessages } from "@/i18n/messages";
 import { Library } from "./library";
 import { getRecipes } from "./recipes";
 
-// The recipes live in a database that can change at any time, so each request reads them.
-export const dynamic = "force-dynamic";
+// The recipes change only when `pnpm db:seed` runs. The page is built ahead and rebuilt in the
+// background at most once an hour, so it loads at once and the home page can prefetch it.
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
