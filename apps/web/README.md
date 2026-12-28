@@ -39,6 +39,8 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   (the page is rebuilt at most once a minute), then the browser asks `/api/spotify` for a newer one.
   `pnpm --filter web spotify:auth` signs in once and keeps the refresh token in Postgres (table
   `spotify_auth`); run it again when the token expires (180 days).
+- Next to the song, the home page shows the last film in my Letterboxd diary, from the profile's
+  public RSS feed (`utils/letterboxd.ts`; Letterboxd has no public API). The feed is kept for an hour.
 - `/tools`: small tools, such as the OTP key generator (`/tools/otp`) and the GPS speedometer. To add one, create
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.

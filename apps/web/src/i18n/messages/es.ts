@@ -18,6 +18,14 @@ const es: Messages = {
       paused: "En pausa en Spotify",
       open: "Abrir en Spotify",
     },
+    film: {
+      label: "Mi Letterboxd",
+      watched: "Lo último que vi en Letterboxd, {date}",
+      rewatched: "Lo último que volví a ver en Letterboxd, {date}",
+      rated: "Puntaje: {rating} de 5",
+      liked: "Me gustó",
+      open: "Abrir en Letterboxd",
+    },
   },
   nav: {
     menu: "Páginas",

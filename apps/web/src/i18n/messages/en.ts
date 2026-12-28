@@ -16,6 +16,14 @@ const en = {
       paused: "Paused on Spotify",
       open: "Open in Spotify",
     },
+    film: {
+      label: "My Letterboxd",
+      watched: "Last watched on Letterboxd, {date}",
+      rewatched: "Last rewatched on Letterboxd, {date}",
+      rated: "Rated {rating} out of 5",
+      liked: "Liked",
+      open: "Open on Letterboxd",
+    },
   },
   nav: {
     menu: "Pages",

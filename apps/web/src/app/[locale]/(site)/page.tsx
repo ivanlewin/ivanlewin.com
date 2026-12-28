@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 
 import { CompanyLogo } from "@/components/company-logo";
+import { Lately } from "@/components/lately";
 import { LinkCards } from "@/components/link-cards";
 import { SITE_PAGES, type SitePage } from "@/components/site-pages";
-import { SpotifySong } from "@/components/spotify-song";
 import { ToolPage } from "@/components/tool-page";
 import { formatRich } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
@@ -51,7 +51,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           summary: summary[page],
         }))}
       />
-      <SpotifySong />
+      <Lately locale={locale} messages={messages} />
     </ToolPage>
   );
 }
