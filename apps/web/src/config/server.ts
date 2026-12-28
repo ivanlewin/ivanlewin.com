@@ -24,3 +24,17 @@ export function databaseUrl(): string {
   return value;
 }
 //#endregion
+
+//#region Spotify
+/** My Spotify app, for the song on the home page. Read on first use, as the database URL is. */
+export function spotifyClient(): { id: string; secret: string } {
+  const id = process.env.SPOTIFY_CLIENT_ID;
+  const secret = process.env.SPOTIFY_CLIENT_SECRET;
+  if (!id || !secret) {
+    throw new Error(
+      'The environment variables "SPOTIFY_CLIENT_ID" and "SPOTIFY_CLIENT_SECRET" are missing.',
+    );
+  }
+  return { id, secret };
+}
+//#endregion
