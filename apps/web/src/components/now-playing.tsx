@@ -49,6 +49,12 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
   const locale = useLocale();
   const hydrated = useHydrated();
   const [song, setSong] = useState(initial);
+  /**
+   * True after an answer from /api/spotify, which is at most 30 s old. The page's own song can be
+   * hours old (the first visit after a quiet time gets the old page while a new one is made), so
+   * it never says "now".
+   */
+  const [live, setLive] = useState(false);
 
   const load = useEffectEvent(async () => {
     if (document.visibilityState !== "visible") return;
@@ -56,6 +62,7 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
       const response = await fetch("/api/spotify");
       if (!response.ok) return;
       setSong(((await response.json()) as { song: Song | null }).song);
+      setLive(true);
     } catch {
       // Keep the song that shows. The next refresh tries again.
     }
@@ -70,16 +77,17 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
   if (!song) return null;
 
   // The time is relative to now, which the HTML cannot know: it shows after hydration.
-  let status = text.paused;
-  if (song.playing) status = text.now;
-  else if (song.playedAt && hydrated) {
-    status = format(text.last, { time: ago(song.playedAt, locale) });
-  } else if (song.playedAt) status = text.lastNoTime;
+  // Until the answer is known to be recent, a playing or paused song is only "last played".
+  let status = text.lastNoTime;
+  if (song.playedAt && hydrated) status = format(text.last, { time: ago(song.playedAt, locale) });
+  else if (!song.playedAt && live) status = song.playing ? text.now : text.paused;
 
   return (
     <section aria-label={text.label} className="flex flex-col gap-3">
       <h2 className="flex items-center gap-2 text-sm text-muted-foreground">
-        {song.playing ? <span aria-hidden className="size-2 rounded-full bg-success" /> : null}
+        {song.playing && live ? (
+          <span aria-hidden className="size-2 rounded-full bg-success" />
+        ) : null}
         {status}
       </h2>
       <a
