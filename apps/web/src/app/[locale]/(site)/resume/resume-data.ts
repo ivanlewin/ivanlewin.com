@@ -119,7 +119,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     languages: [
       { name: "Spanish", level: "Native", score: 5 },
       { name: "English", level: "Professional", score: 4 },
-      { name: "Portuguese", level: "Basic", score: 2 },
+      { name: "Portuguese", level: "Conversational", score: 3 },
     ],
     experience: [
       {
@@ -208,7 +208,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     languages: [
       { name: "Español", level: "Nativo", score: 5 },
       { name: "Inglés", level: "Profesional", score: 4 },
-      { name: "Portugués", level: "Básico", score: 2 },
+      { name: "Portugués", level: "Conversacional", score: 3 },
     ],
     experience: [
       {
