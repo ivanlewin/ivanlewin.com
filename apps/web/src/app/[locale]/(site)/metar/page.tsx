@@ -5,10 +5,10 @@ import { ToolPage } from "@/components/tool-page";
 import { isLocale } from "@/i18n/config";
 import { formatRich } from "@/i18n/format";
 import { getMessages } from "@/i18n/messages";
-import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 import "./metar.css";
 import { MetarBoard } from "./metar-board";
+import { SourceLink } from "./source-link";
 import { DEFAULT_IDS } from "./stations";
 import { getWeather } from "./weather";
 
@@ -40,11 +40,7 @@ export default async function MetarPage({ params }: PageProps<"/[locale]/metar">
       description={
         <p>
           {formatRich(messages.metar.description, {
-            source: (
-              <ExternalLink key="source" href="https://aviationweather.gov/data/metar/">
-                aviationweather.gov
-              </ExternalLink>
-            ),
+            source: <SourceLink key="source" />,
           })}
         </p>
       }

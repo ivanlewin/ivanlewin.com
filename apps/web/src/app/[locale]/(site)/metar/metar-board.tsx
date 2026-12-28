@@ -9,6 +9,7 @@ import { RefreshCw } from "@ivanlewin/ui/icons";
 import { Input } from "@ivanlewin/ui/input";
 
 import { formatUtc } from "./format";
+import { setShownIds, useShownIds } from "./shown-ids";
 import { StationCard } from "./station-card";
 import { DEFAULT_IDS, PRESETS, parseIds, sameIds, type Weather } from "./stations";
 
@@ -23,7 +24,7 @@ const REFRESH_EVERY_MS = 5 * 60 * 1000;
 export function MetarBoard({ initial }: { initial: Weather | null }) {
   const text = useMessages().metar;
   const locale = useLocale();
-  const [ids, setIds] = useState(DEFAULT_IDS);
+  const ids = useShownIds();
   const [draft, setDraft] = useState(DEFAULT_IDS.join(", "));
   const [weather, setWeather] = useState(initial);
   const [status, setStatus] = useState<"ready" | "loading" | "error">(
@@ -48,7 +49,7 @@ export function MetarBoard({ initial }: { initial: Weather | null }) {
   }
 
   function show(next: string[]) {
-    setIds(next);
+    setShownIds(next);
     setDraft(next.join(", "));
     const query = sameIds(next, DEFAULT_IDS) ? location.pathname : `?ids=${next.join(",")}`;
     history.replaceState(null, "", query);
@@ -59,11 +60,13 @@ export function MetarBoard({ initial }: { initial: Weather | null }) {
   const start = useEffectEvent(() => {
     const fromUrl = parseIds(new URLSearchParams(location.search).get("ids") ?? "");
     if (fromUrl.length > 0 && !sameIds(fromUrl, DEFAULT_IDS)) {
-      setIds(fromUrl);
+      setShownIds(fromUrl);
       setDraft(fromUrl.join(", "));
       void load(fromUrl);
-    } else if (!initial) {
-      void load(DEFAULT_IDS);
+    } else {
+      // The store outlives the page: a visit before this one can have left other airports in it.
+      setShownIds(DEFAULT_IDS);
+      if (!initial) void load(DEFAULT_IDS);
     }
   });
   // oxlint-disable-next-line react/set-state-in-effect -- the URL is read once, after hydration
