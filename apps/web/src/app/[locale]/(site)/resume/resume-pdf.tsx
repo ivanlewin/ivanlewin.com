@@ -4,12 +4,14 @@ import path from "node:path";
 import type { Resume } from "./resume-data";
 import { styles } from "./resume-pdf-styles";
 
-// The font is read from disk on the server. It is not in public/: next.config.ts traces it into
-// this route's function (outputFileTracingIncludes).
-Font.register({
-  family: "Geist",
-  src: path.join(process.cwd(), "assets", "resume", "Geist-Regular.ttf"),
-});
+// The font and the portrait are read from disk on the server. They are not in public/:
+// next.config.ts traces them into this route's function (outputFileTracingIncludes).
+const ASSETS = path.join(process.cwd(), "assets", "resume");
+
+Font.register({ family: "Geist", src: path.join(ASSETS, "Geist-Regular.ttf") });
+
+// 336 px: six times its 56 pt size, sharp in print. A bigger image only makes the file larger.
+const PORTRAIT = path.join(ASSETS, "portrait.jpg");
 
 Font.registerHyphenationCallback((word) => [word]);
 
@@ -22,10 +24,7 @@ export function ResumePdf({ resume }: { resume: Resume }) {
     >
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
-          <Image
-            src="https://nlwvnjztfczoiaelysqb.supabase.co/storage/v1/object/public/dual/shape_Mr00S9js5Dj1jZCLGLsqG.png"
-            style={styles.markImage}
-          />
+          <Image src={PORTRAIT} style={styles.markImage} />
           <View style={styles.identity}>
             <Text style={styles.name}>{resume.person.name}</Text>
             <Text style={styles.role}>{resume.person.role}</Text>
