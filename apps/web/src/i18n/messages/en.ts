@@ -10,6 +10,7 @@ const en = {
       label: "My Spotify",
       now: "Listening now on Spotify",
       last: "Last played on Spotify {time}",
+      lastNoTime: "Last played on Spotify",
       paused: "Paused on Spotify",
       open: "Open in Spotify",
     },

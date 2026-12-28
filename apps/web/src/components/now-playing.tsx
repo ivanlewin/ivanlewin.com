@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 
 import { useLocale, useMessages } from "@/i18n/client";
 import { format } from "@/i18n/format";
@@ -25,15 +25,30 @@ function ago(date: string, locale: string): string {
   return formatter.format(0, "minute");
 }
 
+function subscribeToNothing() {
+  return () => {};
+}
+
+/** False in the server's HTML and during hydration, true after. */
+function useHydrated(): boolean {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+}
+
 /**
- * The song that plays now on my Spotify, else the last one I played. It comes from /api/spotify
- * after the page loads, so the home page stays static. When Spotify does not answer, the section
- * does not show.
+ * The song that plays now on my Spotify, else the last one I played. Stale while it revalidates:
+ * the page's HTML has the song from when the page was built (at most a minute old), so the tile
+ * takes its place at once, without a layout shift; then the browser asks /api/spotify for a
+ * newer one. When Spotify has no song, the section does not show.
  */
-export function NowPlaying() {
+export function NowPlaying({ initial }: { initial: Song | null }) {
   const text = useMessages().home.song;
   const locale = useLocale();
-  const [song, setSong] = useState<Song | null>(null);
+  const hydrated = useHydrated();
+  const [song, setSong] = useState(initial);
 
   const load = useEffectEvent(async () => {
     if (document.visibilityState !== "visible") return;
@@ -54,11 +69,12 @@ export function NowPlaying() {
 
   if (!song) return null;
 
-  const status = song.playing
-    ? text.now
-    : song.playedAt
-      ? format(text.last, { time: ago(song.playedAt, locale) })
-      : text.paused;
+  // The time is relative to now, which the HTML cannot know: it shows after hydration.
+  let status = text.paused;
+  if (song.playing) status = text.now;
+  else if (song.playedAt && hydrated) {
+    status = format(text.last, { time: ago(song.playedAt, locale) });
+  } else if (song.playedAt) status = text.lastNoTime;
 
   return (
     <section aria-label={text.label} className="flex flex-col gap-3">
@@ -79,7 +95,6 @@ export function NowPlaying() {
             alt=""
             width={56}
             height={56}
-            loading="lazy"
             className="size-14 shrink-0 rounded-md bg-muted object-cover"
           />
         ) : (

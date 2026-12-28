@@ -11,6 +11,9 @@ import { databaseUrl, spotifyClient } from "@/config/server";
 
 const API = "https://api.spotify.com/v1";
 
+// The requests set no `cache` option, so a page that shows the song can still be prerendered and
+// rebuilt on its own schedule (`revalidate`). `cache: "no-store"` would render it on each request.
+
 /** The song that the home page shows. */
 export type Song = {
   title: string;
@@ -51,7 +54,6 @@ async function accessToken(): Promise<string> {
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refreshToken }),
-    cache: "no-store",
   });
   if (!response.ok) throw new Error(`Spotify token: HTTP ${response.status}`);
   const body = (await response.json()) as {
@@ -70,7 +72,6 @@ async function accessToken(): Promise<string> {
 async function get<T>(path: string): Promise<T | null> {
   const response = await fetch(`${API}${path}`, {
     headers: { Authorization: `Bearer ${await accessToken()}` },
-    cache: "no-store",
   });
   // 204: nothing plays now.
   if (response.status === 204) return null;

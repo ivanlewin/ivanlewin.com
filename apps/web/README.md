@@ -29,6 +29,10 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   `/oscars/compare?name=…&votes=…` shows a friend's picks next to yours.
 - `/readinglist` ("My reading list", hidden like `/oscars`): a list of books to read, in localStorage. A book added by ISBN gets its details
   from Open Library's Books API, which the browser calls directly (`open-library.ts`).
+- The home page shows the song that plays on my Spotify, or the last one. The page's HTML has it
+  (the page is rebuilt at most once a minute), then the browser asks `/api/spotify` for a newer one.
+  `pnpm --filter web spotify:auth` signs in once and keeps the refresh token in Postgres (table
+  `spotify_auth`); run it again when the token expires (180 days).
 - `/tools`: small tools, such as the OTP key generator (`/tools/otp`) and the GPS speedometer. To add one, create
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.

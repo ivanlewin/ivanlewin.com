@@ -2,13 +2,19 @@ import { notFound } from "next/navigation";
 
 import { CompanyLogo } from "@/components/company-logo";
 import { LinkCards } from "@/components/link-cards";
-import { NowPlaying } from "@/components/now-playing";
 import { SITE_PAGES, type SitePage } from "@/components/site-pages";
+import { SpotifySong } from "@/components/spotify-song";
 import { ToolPage } from "@/components/tool-page";
 import { formatRich } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
 import { getMessages, type Messages } from "@/i18n/messages";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
+
+/**
+ * The page is built with my Spotify song in it, so the song's tile is there at first paint, and
+ * rebuilt at most once a minute. The browser then asks for a newer song (spotify-song.tsx).
+ */
+export const revalidate = 60;
 
 /** One line on each page, for its card. */
 function summaries(messages: Messages): Record<SitePage, string> {
@@ -49,7 +55,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           summary: summary[page],
         }))}
       />
-      <NowPlaying />
+      <SpotifySong />
     </ToolPage>
   );
 }
