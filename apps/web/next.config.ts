@@ -49,6 +49,12 @@ const config: NextConfig = {
       ["/", "/metar"],
       ["/:path+", "/metar"],
     ]),
+    // The Oscars ballot was its own project, at oscars.ivanlewin.com. Share links keep their query.
+    ...moved("oscars.ivanlewin.com", [
+      ["/", "/oscars"],
+      ["/compare", "/oscars/compare"],
+      ["/:path+", "/oscars"],
+    ]),
     // The Spanish word, an address I hand out.
     { source: "/curriculum", destination: "/es/resume", permanent: false },
     { source: "/curriculum/:path+", destination: "/es/resume/:path+", permanent: false },

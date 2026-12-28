@@ -4,7 +4,7 @@
 Its functions run in São Paulo (`gru1`, `vercel.json`), next to the Neon database (`sa-east-1`).
 
 English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The site redirects the old
-`recetas.`, `colectivos.`, `resume.`, `experiments.` and `metar.` subdomains and the old `/resume/en` and `/resume/es` paths to their pages (`next.config.ts`).
+`recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.` and `oscars.` subdomains and the old `/resume/en` and `/resume/es` paths to their pages (`next.config.ts`).
 
 - `src/app/[locale]/(site)/`: the pages that scroll, with the footer. `(app)/`: the full-screen
   apps (the bus map). `src/app/api/`: the cron and proxy route handlers.
@@ -20,6 +20,10 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
 - `/metar`: METARs and TAFs of any airports, from the JSON endpoints behind aviationweather.gov's
   own METAR page (`weather.ts`). The browser asks `/metar/reports?ids=…`, which this server
   answers from a 2-minute cache; the page is built with SABE and SAME and keeps the codes in `?ids=`.
+- `/oscars`: a ballot for the 98th Academy Awards. The nominees (`nominees.ts`) and the winners
+  (`winners.ts`) are fixed data; the picks stay in localStorage. A share link holds the picks as one
+  character per category (the nominee's position in base 36), so do not change the nominee order.
+  `/oscars/compare?name=…&votes=…` shows a friend's picks next to yours.
 - `/experiments`: small experiments, such as the GPS speedometer. To add one, create
   `experiments/<name>/page.tsx` and add a card to `experiments/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.

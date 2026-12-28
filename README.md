@@ -32,7 +32,8 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 - The recipes (`/recetas`) and the bus map (`/colectivos`) are pages of `apps/web`. The map's data
   comes from the Python pipeline in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
 - The resume (`/resume`) is a page of `apps/web` too, with PDF, Markdown and plain text versions.
-- The experiments (`/experiments`) and the METAR page (`/metar`) are pages of `apps/web`, like the
-  tools.
-- The old subdomains `recetas.`, `colectivos.`, `resume.`, `experiments.` and `metar.ivanlewin.com`
+- The experiments (`/experiments`), the METAR page (`/metar`) and the Oscars ballot (`/oscars`) are
+  pages of `apps/web`, like the tools.
+- The old subdomains `recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.` and
+  `oscars.ivanlewin.com`
   redirect to those pages.

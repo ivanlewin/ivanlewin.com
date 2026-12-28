@@ -118,6 +118,22 @@ export const RefreshCw = outline(
   "RefreshCw",
 );
 
+export const RotateCcw = outline(
+  <>
+    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+    <path d="M3 3v5h5" />
+  </>,
+  "RotateCcw",
+);
+
+export const Trophy = outline(
+  <>
+    <path d="M10 14.66v1.63a2 2 0 0 1-.97 1.69A5 5 0 0 0 7 22h10a5 5 0 0 0-2.03-4.02 2 2 0 0 1-.97-1.69v-1.63" />
+    <path d="M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm0 0H4.5a1 1 0 0 1 0-5H6" />
+  </>,
+  "Trophy",
+);
+
 export const Search = outline(
   <>
     <circle cx="11" cy="11" r="8" />

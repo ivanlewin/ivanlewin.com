@@ -24,6 +24,7 @@
   --color-muted-hover: var(--muted-hover);
   --color-muted-foreground: var(--muted-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
   --color-destructive-ring: var(--destructive-ring);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -70,6 +71,7 @@
   --muted-hover: oklch(0.955 0.002 286);
   --muted-foreground: oklch(0.54 0.009 286);
   --destructive: oklch(0.53 0.22 27);
+  --success: oklch(0.52 0.14 150);
   --destructive-ring: color-mix(in oklab, var(--destructive) 20%, transparent);
   --border: oklch(0.92 0.003 286);
   --input: oklch(0.9 0.004 286);
@@ -99,6 +101,7 @@
     --muted-foreground: oklch(0.71 0.008 286);
     /* Lifted for dark: at the light value red text fails contrast on the page. */
     --destructive: oklch(0.68 0.19 27);
+    --success: oklch(0.76 0.15 150);
     --destructive-ring: color-mix(in oklab, var(--destructive) 40%, transparent);
     --border: oklch(1 0 0 / 9%);
     --input: oklch(1 0 0 / 15%);
