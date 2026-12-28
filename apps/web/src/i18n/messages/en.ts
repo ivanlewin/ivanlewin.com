@@ -1,3 +1,5 @@
+import { authEn } from "./auth";
+
 const en = {
   meta: {
     title: "Iván Lewin",
@@ -37,6 +39,7 @@ const en = {
     on: "On",
     off: "Off",
   },
+  auth: authEn,
   preferences: {
     label: "Preferences",
   },
@@ -108,13 +111,8 @@ const en = {
     clear: "Clear the pick in {category}",
     share: "Share your picks",
     shareHint: "A friend who opens the link sees their picks next to yours.",
-    yourName: "Your name",
-    nameHint:
-      "Type your name to open your ballot. Use the same name each time. There is no password, so anyone who types your name can change your picks.",
-    nameInvalid: "Type a name of 1 to 40 characters.",
-    openBallot: "Open my ballot",
+    signIn: "Sign in to open your ballot.",
     ballotOf: "{name}'s picks",
-    changeName: "Change name",
     copyLink: "Copy link",
     copied: "Copied",
     friend: "Friend",
@@ -126,10 +124,11 @@ const en = {
       paste: "Paste a share link from a friend to see their picks next to yours.",
       open: "Open",
       invalid: "This is not a share link.",
-      noBallot: "To see your picks next to your friend's, open your ballot first.",
+      noBallot: "Sign in to see your picks next to your friend's.",
     },
   },
   readinglist: {
+    signIn: "This list is private. Sign in to see it.",
     title: "My reading list",
     summary: "A list of books to read. Add one by its ISBN and Open Library fills in the rest.",
     description:

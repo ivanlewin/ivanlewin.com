@@ -7,29 +7,25 @@ import { format } from "@/i18n/format";
 import { Trophy } from "@ivanlewin/ui/icons";
 
 import { CATEGORIES } from "../nominees";
-import { decodePicks, score } from "../picks";
+import { decodePicks, score, type Picks } from "../picks";
 import { isWinner } from "../winners";
 import { NoBallot, OpenLink } from "./open-link";
-import { useMyPicks } from "./use-my-picks";
 
 const TAG = "rounded-md border border-border px-1.5 py-0.5 text-xs";
 
 /**
- * Your picks next to a friend's, from their share link (?name=…&votes=…). "You" are the last
- * ballot opened in this browser; its picks come from the database.
+ * Your picks next to a friend's, from their share link (?name=…&votes=…). Your picks are null
+ * when you are not signed in.
  */
-export function Comparison() {
+export function Comparison({ myPicks }: { myPicks: Picks | null }) {
   const text = useMessages().oscars;
   const locale = useLocale();
   const params = useSearchParams();
-  const myPicks = useMyPicks();
   const theirs = decodePicks(params.get("votes") ?? "");
   const friend = (params.get("name") ?? "").trim().slice(0, 40) || text.friend;
 
   if (!theirs) return <OpenLink />;
-  if (myPicks === "none") return <NoBallot />;
-  // Until your picks load.
-  if (myPicks === null) return null;
+  if (myPicks === null) return <NoBallot />;
   const picks = myPicks;
 
   const mine = score(picks);

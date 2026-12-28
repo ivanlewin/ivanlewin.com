@@ -1,11 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 import { localizedPath } from "@/i18n/config";
 import { useLocale, useMessages } from "@/i18n/client";
-import { LocaleLink } from "@/i18n/link";
 import { Button } from "@ivanlewin/ui/button";
 import { Input } from "@ivanlewin/ui/input";
 import { textLinkClass } from "@ivanlewin/ui/text-link";
@@ -63,15 +62,19 @@ export function OpenLink() {
   );
 }
 
-/** With a link but no ballot opened in this browser: there are no picks of yours to show. */
+/** With a link but no sign-in: there are no picks of yours to show. Sign-in comes back here. */
 export function NoBallot() {
-  const text = useMessages().oscars;
+  const messages = useMessages();
+  const locale = useLocale();
+  const params = useSearchParams();
+  const here = localizedPath(`/oscars/compare?${params}`, locale);
+  const signIn = localizedPath(`/signin?next=${encodeURIComponent(here)}`, locale);
   return (
     <p className="text-sm text-pretty text-muted-foreground">
-      {text.compare.noBallot}{" "}
-      <LocaleLink href="/oscars" className={textLinkClass}>
-        {text.openBallot}
-      </LocaleLink>
+      {messages.oscars.compare.noBallot}{" "}
+      <a href={signIn} className={textLinkClass}>
+        {messages.auth.title}
+      </a>
     </p>
   );
 }

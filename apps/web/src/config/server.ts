@@ -38,3 +38,22 @@ export function spotifyClient(): { id: string; secret: string } {
   return { id, secret };
 }
 //#endregion
+
+//#region Sign-in
+/** Resend's API key, for the sign-in emails. Without it (on my machine), the link goes to the log. */
+export const RESEND_API_KEY = process.env.RESEND_API_KEY;
+
+/** The sender of the sign-in emails. auth.ivanlewin.com is the domain that Resend verified. */
+export const SIGN_IN_FROM = "Iván Lewin <noreply@auth.ivanlewin.com>";
+
+/**
+ * Where the links in the sign-in emails go. It never comes from the request's Host header, so a
+ * request with a false Host cannot make an email with a link to another site.
+ */
+export function siteOrigin(): string {
+  if (ENVIRONMENT === "production") return "https://ivanlewin.com";
+  const preview = process.env.VERCEL_BRANCH_URL ?? process.env.VERCEL_URL;
+  if (ENVIRONMENT === "preview" && preview) return `https://${preview}`;
+  return "http://localhost:3000";
+}
+//#endregion

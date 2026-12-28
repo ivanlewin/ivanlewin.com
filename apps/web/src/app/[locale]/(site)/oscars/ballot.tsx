@@ -15,7 +15,7 @@ import { usePicks } from "./use-picks";
 /** One person's ballot: the score, the progress, the share link, then one card per category. */
 export function Ballot({ name, initial }: { name: string; initial: Picks }) {
   const text = useMessages().oscars;
-  const { picks, failed, pick, clear, clearAll } = usePicks(name, initial);
+  const { picks, failed, pick, clear, clearAll } = usePicks(initial);
   const filled = Object.keys(picks).length;
   const result = score(picks);
 

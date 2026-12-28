@@ -1,5 +1,4 @@
-// A ballot belongs to a name. There is no password (the user's choice, for now): a person types
-// their name and gets their picks, so anyone who types the same name gets the same ballot.
+// A ballot belongs to a name: the name of a signed-in person (table `users`).
 
 export const MAX_NAME = 40;
 

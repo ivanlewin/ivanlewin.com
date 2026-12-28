@@ -26,7 +26,7 @@ function forgetOldPicks() {
   }
 }
 
-export function usePicks(name: string, initial: Picks) {
+export function usePicks(initial: Picks) {
   const [picks, setPicks] = useState(initial);
   /** True when a save failed: the page then shows what the database does not have. */
   const [failed, setFailed] = useState(false);
@@ -45,7 +45,7 @@ export function usePicks(name: string, initial: Picks) {
       return;
     }
     setPicks({ ...old, ...picks });
-    addMissingPicks(name, old).then(
+    addMissingPicks(old).then(
       () => forgetOldPicks(),
       () => setFailed(true),
     );
@@ -57,11 +57,11 @@ export function usePicks(name: string, initial: Picks) {
     picks,
     failed,
     pick: (categoryId: string, nominee: string) =>
-      save({ ...picks, [categoryId]: nominee }, savePick(name, categoryId, nominee)),
+      save({ ...picks, [categoryId]: nominee }, savePick(categoryId, nominee)),
     clear: (categoryId: string) => {
       const { [categoryId]: _removed, ...rest } = picks;
-      save(rest, savePick(name, categoryId, null));
+      save(rest, savePick(categoryId, null));
     },
-    clearAll: () => save({}, clearPicks(name)),
+    clearAll: () => save({}, clearPicks()),
   };
 }

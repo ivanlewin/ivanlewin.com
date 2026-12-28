@@ -7,7 +7,7 @@ import { databaseUrl } from "@/config/server";
 import type { Book } from "./books";
 
 // The list is in Postgres (table books, `pnpm db:tables`): each book is one JSON document, keyed
-// by its ISBN. The page is only for me and is not linked, so nothing checks who reads or writes.
+// by its ISBN. Only an admin sees the page (page.tsx) and changes the list (actions.ts).
 
 /** The books in the order I added them. */
 export async function getBooks(): Promise<Book[]> {

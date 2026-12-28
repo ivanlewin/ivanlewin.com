@@ -1,5 +1,7 @@
 import type { Messages } from "./en";
 
+import { authEs } from "./auth";
+
 const es: Messages = {
   meta: {
     title: "Iván Lewin",
@@ -39,6 +41,7 @@ const es: Messages = {
     on: "Activada",
     off: "Desactivada",
   },
+  auth: authEs,
   preferences: {
     label: "Preferencias",
   },
@@ -110,13 +113,8 @@ const es: Messages = {
     clear: "Borrar la elección en {category}",
     share: "Compartí tus elecciones",
     shareHint: "Un amigo que abra el link ve sus elecciones al lado de las tuyas.",
-    yourName: "Tu nombre",
-    nameHint:
-      "Escribí tu nombre para abrir tu boleta. Usá siempre el mismo nombre. No hay contraseña, así que cualquiera que escriba tu nombre puede cambiar tus elecciones.",
-    nameInvalid: "Escribí un nombre de 1 a 40 caracteres.",
-    openBallot: "Abrir mi boleta",
+    signIn: "Iniciá sesión para abrir tu boleta.",
     ballotOf: "Elecciones de {name}",
-    changeName: "Cambiar nombre",
     copyLink: "Copiar link",
     copied: "Copiado",
     friend: "Amigo",
@@ -128,10 +126,11 @@ const es: Messages = {
       paste: "Pegá el link de un amigo para ver sus elecciones al lado de las tuyas.",
       open: "Abrir",
       invalid: "Esto no es un link para compartir.",
-      noBallot: "Para ver tus elecciones al lado de las de tu amigo, primero abrí tu boleta.",
+      noBallot: "Iniciá sesión para ver tus elecciones al lado de las de tu amigo.",
     },
   },
   readinglist: {
+    signIn: "Esta lista es privada. Iniciá sesión para verla.",
     title: "Mi lista de lectura",
     summary:
       "Una lista de libros para leer. Agregá uno por su ISBN y Open Library completa el resto.",

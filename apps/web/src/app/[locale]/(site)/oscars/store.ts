@@ -8,8 +8,8 @@ import { cleanName, nameKey } from "./names";
 import { cleanPicks, type Picks } from "./picks";
 
 // The ballots are in Postgres (`pnpm db:tables`): oscar_users has each person's name, oscar_bets
-// has one row for each person, year and category, with the nominee they picked. The pages have no
-// sign-in (the user's choice): a name opens its ballot.
+// has one row for each person, year and category, with the nominee they picked. A signed-in
+// person's name (table `users`) opens their ballot.
 
 /** The ceremony of nominees.ts. Bets of other years stay in the database. */
 export const BALLOT = 2026;
@@ -23,8 +23,8 @@ export type Ballot = {
 };
 
 /**
- * The ballot of a name, as typed in a form or a URL. A name without a ballot gets an empty one.
- * Null when the name is not valid (names.ts).
+ * The ballot of a name. A name without a ballot gets an empty one. Null when the name is not valid
+ * (names.ts).
  */
 export async function getBallot(typed: unknown): Promise<Ballot | null> {
   const name = cleanName(typed);
