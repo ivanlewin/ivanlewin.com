@@ -4,7 +4,7 @@ const en = {
     description: "Web developer",
   },
   home: {
-    role: "Developer at {company}",
+    role: "Developer from Buenos Aires working at {company}",
     resume: "My work, my stack and my languages. Also as a PDF, Markdown or plain text.",
     song: {
       label: "My Spotify",

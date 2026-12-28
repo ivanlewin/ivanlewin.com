@@ -6,7 +6,7 @@ const es: Messages = {
     description: "Desarrollador web",
   },
   home: {
-    role: "Desarrollador en {company}",
+    role: "Desarrollador de Buenos Aires que trabaja en {company}",
     resume: "Mi trabajo, mis herramientas y mis idiomas. También en PDF, Markdown o texto plano.",
     song: {
       label: "Mi Spotify",
