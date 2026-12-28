@@ -206,6 +206,33 @@ export const Blend = outline(
   "Blend",
 );
 
+export const BookOpen = outline(
+  <>
+    <path d="M12 7v14" />
+    <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+  </>,
+  "BookOpen",
+);
+
+export const Pencil = outline(
+  <>
+    <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+    <path d="m15 5 4 4" />
+  </>,
+  "Pencil",
+);
+
+export const Trash = outline(
+  <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />,
+  "Trash",
+);
+
+export const Plus = outline(<path d="M5 12h14M12 5v14" />, "Plus");
+
+export const ArrowUp = outline(<path d="m5 12 7-7 7 7M12 19V5" />, "ArrowUp");
+
+export const ArrowDown = outline(<path d="M12 5v14m7-7-7 7-7-7" />, "ArrowDown");
+
 export const Download = outline(
   <path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5" />,
   "Download",

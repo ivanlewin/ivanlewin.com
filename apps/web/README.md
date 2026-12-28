@@ -4,7 +4,7 @@
 Its functions run in São Paulo (`gru1`, `vercel.json`), next to the Neon database (`sa-east-1`).
 
 English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The site redirects the old
-`recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.` and `oscars.` subdomains, the old `/resume/en` and `/resume/es` paths, and the old `/experiments` paths to their pages (`next.config.ts`).
+`recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.`, `oscars.` and `readinglist.` subdomains, the old `/resume/en` and `/resume/es` paths, and the old `/experiments` paths to their pages (`next.config.ts`).
 
 - `src/app/[locale]/(site)/`: the pages that scroll. `(app)/`: the full-screen
   apps (the bus map). `src/app/api/`: the cron and proxy route handlers.
@@ -25,6 +25,8 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   (`winners.ts`) are fixed data; the picks stay in localStorage. A share link holds the picks as one
   character per category (the nominee's position in base 36), so do not change the nominee order.
   `/oscars/compare?name=…&votes=…` shows a friend's picks next to yours.
+- `/readinglist`: a list of books to read, in localStorage. A book added by ISBN gets its details
+  from Open Library's Books API, which the browser calls directly (`open-library.ts`).
 - `/tools`: small tools, such as the 2FA QR code maker and the GPS speedometer. To add one, create
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.

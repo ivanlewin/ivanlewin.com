@@ -61,6 +61,11 @@ const config: NextConfig = {
       ["/compare", "/oscars/compare"],
       ["/:path+", "/oscars"],
     ]),
+    // The reading list was its own project, at readinglist.ivanlewin.com.
+    ...moved("readinglist.ivanlewin.com", [
+      ["/", "/readinglist"],
+      ["/:path+", "/readinglist"],
+    ]),
     // The Spanish word, an address I hand out.
     { source: "/curriculum", destination: "/es/resume", permanent: false },
     { source: "/curriculum/:path+", destination: "/es/resume/:path+", permanent: false },
