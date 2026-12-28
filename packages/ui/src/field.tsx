@@ -6,6 +6,10 @@ import { cn } from "./utils";
 // `htmlFor` the label names one input, which spreads `fieldControlProps` to be described by the
 // hint and the error. Without it the field is a group that its label names, for a control that is
 // itself several (a radio group).
+//
+// A field has two rows: the label with its hint, then the control with its error. In a grid the
+// field takes two of the grid's rows (subgrid), so the controls in one row line up when only some
+// fields have a hint. Outside a grid the two rows simply stack.
 
 function fieldIds(base: string) {
   return { label: `${base}-label`, hint: `${base}-hint`, error: `${base}-error` };
@@ -57,7 +61,7 @@ export function Field({
       role={group ? "group" : undefined}
       aria-labelledby={group ? ids.label : undefined}
       aria-describedby={group ? describedBy(base, hint, error) : undefined}
-      className={cn("flex min-w-0 flex-col gap-2", className)}
+      className={cn("row-span-2 grid min-w-0 grid-rows-subgrid gap-2", className)}
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         {htmlFor ? (
@@ -75,8 +79,10 @@ export function Field({
           </span>
         ) : null}
       </div>
-      {children}
-      {error ? <FieldError id={ids.error}>{error}</FieldError> : null}
+      <div className="flex min-w-0 flex-col gap-2">
+        {children}
+        {error ? <FieldError id={ids.error}>{error}</FieldError> : null}
+      </div>
     </div>
   );
 }
