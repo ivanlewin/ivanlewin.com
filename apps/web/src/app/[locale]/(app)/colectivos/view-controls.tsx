@@ -4,10 +4,9 @@ import type { ReactNode } from "react";
 
 import { SegmentedControl } from "@ivanlewin/ui/segmented-control";
 
-import { decimal } from "./load-map";
 import {
   CLASSES,
-  DEFAULT_NORM,
+  decimal,
   activeLabels,
   caption,
   ranking,
@@ -117,7 +116,7 @@ export function ViewControls({
           <LegendRow index={0} className="me-2">
             {viewOf(view).none}
           </LegendRow>
-          {activeLabels(view, data?.norm ?? DEFAULT_NORM).map((label, i) => (
+          {(data ? activeLabels(view, data.norm) : viewOf(view).labels).map((label, i) => (
             <LegendRow key={label} index={i + 1}>
               {label}
             </LegendRow>

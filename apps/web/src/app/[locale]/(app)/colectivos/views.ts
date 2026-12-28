@@ -18,10 +18,10 @@ export type ViewState = {
   noiseWeight: number;
 };
 
-/** Una cuadra (o un barrio, con promedios). Las claves son cortas porque son 31.961 cuadras. */
 /** Colectivos por hora (bh por la cuadra, bw a pie), con el sufijo del momento. */
 type Frequencies = { [key in `b${"h" | "w"}${Moment}`]: number };
 
+/** Una cuadra (o un barrio, con promedios). Las claves son cortas porque son 31.961 cuadras. */
 export type Block = Frequencies & {
   /** Calle, y la altura o el tramo. */
   s: string;
@@ -53,16 +53,7 @@ export type Line = { linea: string; cuadras: number; src: "gtfs" | "paradas" };
 export type Norm = {
   lines: { access: number; noise: number };
   buses: { access: number; noise: number };
-  barrio_breaks?: Record<string, number[]>;
-};
-
-/**
- * Constantes del índice: el acceso por su p99 y el ruido por su p95. Las calcula
- * scripts/10_ideal_blocks.py y llegan en data/norm.json; éstas son el respaldo.
- */
-export const DEFAULT_NORM: Norm = {
-  lines: { access: 28, noise: 6 },
-  buses: { access: 837.6, noise: 113.7 },
+  barrio_breaks: Record<string, number[]>;
 };
 
 /**
@@ -79,7 +70,6 @@ export const CLASSES = [
 ] as const;
 
 type View = {
-  value: (state: ViewState, norm: Norm) => ExpressionSpecification;
   none: string;
   /** Cortes por cuartiles de cada distribución, redondeados a números legibles. */
   breaks: number[];
@@ -87,7 +77,15 @@ type View = {
   caption: string;
 };
 
-const frequency = (base: "bh" | "bw", moment: Moment) => `${base}${moment}` as const;
+export const frequency = (base: "bh" | "bw", moment: Moment) => `${base}${moment}` as const;
+
+/** Lo que mide la vista en una cuadra, por ella (`on`) o a pie (`walk`): líneas o colectivos por hora. */
+const metric = (layer: "on" | "walk", state: ViewState) =>
+  state.metricMode === "lines"
+    ? layer === "on"
+      ? "n"
+      : "nw"
+    : frequency(layer === "on" ? "bh" : "bw", state.moment);
 
 /**
  * El índice: acceso menos ruido, recortado en cero y llevado a 0..100. El ruido es el peor de dos:
@@ -100,14 +98,8 @@ const normalized = (prop: string, by: number): ExpressionSpecification => [
   ["/", ["get", prop], by],
 ];
 
-function indexExpression(
-  metric: MetricMode,
-  state: ViewState,
-  norm: Norm,
-): ExpressionSpecification {
-  const { access, noise } = norm[metric];
-  const accessProp = metric === "lines" ? "nw" : frequency("bw", state.moment);
-  const noiseProp = metric === "lines" ? "n" : frequency("bh", state.moment);
+function indexExpression(state: ViewState, norm: Norm): ExpressionSpecification {
+  const { access, noise } = norm[state.metricMode];
   return [
     "case",
     ["!", ["get", "r"]],
@@ -120,21 +112,27 @@ function indexExpression(
         0,
         [
           "-",
-          normalized(accessProp, access),
-          ["*", state.noiseWeight, ["max", normalized(noiseProp, noise), ["get", "tf"]]],
+          normalized(metric("walk", state), access),
+          ["*", state.noiseWeight, ["max", normalized(metric("on", state), noise), ["get", "tf"]]],
         ],
       ],
     ],
   ];
 }
 
+/** El valor que pinta la vista, por cuadra o por barrio. */
+function valueExpression(state: ViewState, norm: Norm): ExpressionSpecification {
+  return state.layerMode === "index"
+    ? indexExpression(state, norm)
+    : ["get", metric(state.layerMode, state)];
+}
+
 /** El mismo cálculo que `indexExpression`, en JS, para ordenar. Si cambia uno, cambia el otro. */
 export function blockScore(block: Block, state: ViewState, norm: Norm): number {
   if (!block.r) return -1;
   const { access, noise } = norm[state.metricMode];
-  const accessValue =
-    state.metricMode === "lines" ? block.nw : block[frequency("bw", state.moment)];
-  const noiseValue = state.metricMode === "lines" ? block.n : block[frequency("bh", state.moment)];
+  const accessValue = block[metric("walk", state)];
+  const noiseValue = block[metric("on", state)];
   return (
     Math.max(
       0,
@@ -144,49 +142,40 @@ export function blockScore(block: Block, state: ViewState, norm: Norm): number {
   );
 }
 
+const INDEX_VIEW: View = {
+  none: "no califica",
+  breaks: [1, 25, 50, 75],
+  labels: ["baja", "media", "alta", "muy alta"],
+  caption: "Cuadra ideal: tranquila y bien conectada",
+};
+
 const VIEWS: Record<`${LayerMode}-${MetricMode}`, View> = {
   "on-lines": {
-    value: () => ["get", "n"],
     none: "ninguna",
     breaks: [1, 3, 6, 11],
     labels: ["1 a 2", "3 a 5", "6 a 10", "11 o más"],
     caption: "Líneas que pasan por la cuadra",
   },
   "on-buses": {
-    value: (state) => ["get", frequency("bh", state.moment)],
     none: "ninguno",
     breaks: [1, 25, 75, 150],
     labels: ["1 a 24", "25 a 74", "75 a 149", "150 o más"],
     caption: "Colectivos por hora que pasan por la cuadra",
   },
   "walk-lines": {
-    value: () => ["get", "nw"],
     none: "ninguna",
     breaks: [1, 5, 10, 20],
     labels: ["1 a 4", "5 a 9", "10 a 19", "20 o más"],
     caption: "Líneas que se toman caminando 400 m",
   },
   "walk-buses": {
-    value: (state) => ["get", frequency("bw", state.moment)],
     none: "ninguno",
     breaks: [1, 100, 200, 400],
     labels: ["1 a 99", "100 a 199", "200 a 399", "400 o más"],
     caption: "Colectivos por hora a 400 m caminando",
   },
-  "index-lines": {
-    value: (state, norm) => indexExpression("lines", state, norm),
-    none: "no califica",
-    breaks: [1, 25, 50, 75],
-    labels: ["baja", "media", "alta", "muy alta"],
-    caption: "Cuadra ideal: tranquila y bien conectada",
-  },
-  "index-buses": {
-    value: (state, norm) => indexExpression("buses", state, norm),
-    none: "no califica",
-    breaks: [1, 25, 50, 75],
-    labels: ["baja", "media", "alta", "muy alta"],
-    caption: "Cuadra ideal: tranquila y bien conectada",
-  },
+  "index-lines": INDEX_VIEW,
+  "index-buses": INDEX_VIEW,
 };
 
 export const viewOf = (state: ViewState) => VIEWS[`${state.layerMode}-${state.metricMode}`];
@@ -197,19 +186,12 @@ export const viewOf = (state: ViewState) => VIEWS[`${state.layerMode}-${state.me
  */
 export function activeBreaks(state: ViewState, norm: Norm): number[] {
   const view = viewOf(state);
-  if (state.grain !== "barrio" || state.layerMode === "index" || !norm.barrio_breaks) {
-    return view.breaks;
-  }
-  const prop =
-    state.metricMode === "lines"
-      ? state.layerMode === "on"
-        ? "n"
-        : "nw"
-      : frequency(state.layerMode === "on" ? "bh" : "bw", state.moment);
-  return [0.0001, ...(norm.barrio_breaks[prop] ?? [])];
+  if (state.grain !== "barrio" || state.layerMode === "index") return view.breaks;
+  return [0.0001, ...(norm.barrio_breaks[metric(state.layerMode, state)] ?? [])];
 }
 
-const decimal = (x: number) => (x >= 100 ? String(Math.round(x)) : x.toFixed(1).replace(".", ","));
+export const decimal = (x: number) =>
+  x >= 100 ? String(Math.round(x)) : x.toFixed(1).replace(".", ",");
 
 /** Con los cortes del barrio, las etiquetas se recalculan: "1 a 2" no dice nada de un promedio. */
 export function activeLabels(state: ViewState, norm: Norm): string[] {
@@ -236,7 +218,7 @@ export function colorExpression(
   color: (token: string) => string,
 ): ExpressionSpecification {
   const steps = activeBreaks(state, norm).flatMap((min, i) => [min, color(CLASSES[i + 1]!.color)]);
-  return ["step", viewOf(state).value(state, norm), color(CLASSES[0].color), ...steps] as never;
+  return ["step", valueExpression(state, norm), color(CLASSES[0].color), ...steps] as never;
 }
 
 export function widthExpression(state: ViewState, norm: Norm): ExpressionSpecification {
@@ -244,7 +226,7 @@ export function widthExpression(state: ViewState, norm: Norm): ExpressionSpecifi
   const atZoom = (factor: number) =>
     [
       "step",
-      view.value(state, norm),
+      valueExpression(state, norm),
       CLASSES[0].width * factor,
       ...view.breaks.flatMap((min, i) => [min, CLASSES[i + 1]!.width * factor]),
     ] as never;
@@ -256,8 +238,7 @@ export function widthExpression(state: ViewState, norm: Norm): ExpressionSpecifi
  * muestra una sola cuadra por calle y barrio: doce veces la misma calle no ayuda a elegir.
  */
 export function ranking(source: Block[], state: ViewState, norm: Norm) {
-  const access = (b: Block) =>
-    state.metricMode === "lines" ? b.nw : b[frequency("bw", state.moment)];
+  const access = (b: Block) => b[metric("walk", state)];
   const seen = new Set<string>();
   const best: { block: Block; score: number }[] = [];
   const ordered = source
@@ -273,5 +254,3 @@ export function ranking(source: Block[], state: ViewState, norm: Norm) {
   }
   return best;
 }
-
-export { frequency };

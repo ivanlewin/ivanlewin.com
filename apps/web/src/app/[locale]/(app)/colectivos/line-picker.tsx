@@ -16,7 +16,7 @@ import type { Line } from "./views";
 /** El número tal como se lee: sin ceros a la izquierda ("065" → "65"). */
 const label = (code: string) => String(Number(code));
 
-export function summary(codes: string[]): string {
+function summary(codes: string[]): string {
   if (codes.length === 0) return "Ninguna línea";
   if (codes.length === 1) return `Línea ${label(codes[0]!)}`;
   return `${codes.length} líneas`;

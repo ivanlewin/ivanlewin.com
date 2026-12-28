@@ -1,7 +1,7 @@
 "use client";
 
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useIsDark } from "@ivanlewin/ui/theme";
 
@@ -31,11 +31,7 @@ export function ColectivosMap() {
   });
   const [selected, setSelected] = useState<string[]>([]);
   // Los popups leen la vista de este momento, no la de cuando se creó el mapa.
-  const viewRef = useRef(view);
-
-  useEffect(() => {
-    viewRef.current = view;
-  }, [view]);
+  const currentView = useEffectEvent(() => view);
 
   // Crea el mapa una vez y carga los datos.
   useEffect(() => {
@@ -44,10 +40,13 @@ export function ColectivosMap() {
     if (!element) return;
     loadMap(
       element,
+      // Si el efecto ya se limpió (StrictMode, o el usuario se fue antes de que cargara MapLibre),
+      // el mapa nace tarde: se quita en el acto.
       (map) => {
-        mapRef.current = map;
+        if (cancelled) map.remove();
+        else mapRef.current = map;
       },
-      () => viewRef.current,
+      () => currentView(),
     ).then(
       (loaded) => {
         if (!cancelled) setData(loaded);
@@ -77,15 +76,13 @@ export function ColectivosMap() {
     map.setPaintProperty("blocks", "line-width", widthExpression(view, data.norm));
     map.setPaintProperty("blocks-picked", "line-color", color("--pick"));
     map.setPaintProperty("routes-picked", "line-color", color("--pick"));
-    if (map.getLayer("barrios")) {
-      const visibility = barrios ? "visible" : "none";
-      map.setLayoutProperty("barrios", "visibility", visibility);
-      map.setLayoutProperty("barrios-line", "visibility", visibility);
-      map.setPaintProperty("barrios", "fill-color", colorExpression(view, data.norm, color));
-      map.setPaintProperty("barrios-line", "line-color", color("--edge"));
-      // Con los barrios pintados, las cuadras estorban: quedan apenas como referencia.
-      map.setPaintProperty("blocks", "line-opacity", barrios ? 0.18 : 0.9);
-    }
+    const visibility = barrios ? "visible" : "none";
+    map.setLayoutProperty("barrios", "visibility", visibility);
+    map.setLayoutProperty("barrios-line", "visibility", visibility);
+    map.setPaintProperty("barrios", "fill-color", colorExpression(view, data.norm, color));
+    map.setPaintProperty("barrios-line", "line-color", color("--edge"));
+    // Con los barrios pintados, las cuadras estorban: quedan apenas como referencia.
+    map.setPaintProperty("blocks", "line-opacity", barrios ? 0.18 : 0.9);
   }, [view, data, dark]);
 
   // Las líneas elegidas: su recorrido y las cuadras que se le atribuyen.

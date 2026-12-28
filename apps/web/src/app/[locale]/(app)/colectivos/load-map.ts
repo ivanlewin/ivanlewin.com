@@ -1,8 +1,8 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 
 import {
-  DEFAULT_NORM,
   blockScore,
+  decimal,
   frequency,
   type Block,
   type Line,
@@ -33,7 +33,6 @@ async function json<T>(file: string): Promise<T | null> {
 
 const escape = (text: unknown) =>
   String(text ?? "").replaceAll(/[&<>"']/gu, (c) => `&#${c.codePointAt(0)};`);
-export const decimal = (x: number) => x.toFixed(1).replace(".", ",");
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many);
 
 /** El detalle de una cuadra, o de un barrio (sus cifras son promedios: conviene decirlo). */
@@ -116,15 +115,14 @@ export async function loadMap(
   map.addControl(new maplibre.ScaleControl({ maxWidth: 90, unit: "metric" }), "bottom-right");
 
   // El ranking necesita las 31.961 cuadras, no sólo las visibles: por eso se descargan acá.
-  const [loadedNorm, barrios, blocks, lines] = await Promise.all([
-    json<Norm>("norm.json").catch(() => null),
-    json<Collection>("barrios.geojson").catch(() => null),
+  const [norm, barrios, blocks, lines] = await Promise.all([
+    json<Norm>("norm.json"),
+    json<Collection>("barrios.geojson"),
     json<Collection>("blocks.geojson"),
     json<Line[]>("lines.json"),
     map.loaded() ? null : map.once("load"),
   ]);
-  if (!blocks || !lines) throw new Error("The map data didn't load.");
-  const norm = loadedNorm ?? DEFAULT_NORM;
+  if (!norm || !barrios || !blocks || !lines) throw new Error("The map data didn't load.");
 
   map.addSource("blocks", { type: "geojson", data: blocks as never });
   map.addSource("routes", { type: "geojson", data: `${DATA}/routes.geojson` });
@@ -156,34 +154,31 @@ export async function loadMap(
     source: "blocks",
     paint: { "line-color": "#000", "line-opacity": 0, "line-width": 10 },
   });
-  if (barrios) {
-    // Áreas, no ejes: van rellenas y debajo, para que el recorrido elegido quede arriba.
-    map.addSource("barrios", { type: "geojson", data: barrios as never });
-    map.addLayer(
-      {
-        id: "barrios",
-        type: "fill",
-        source: "barrios",
-        layout: { visibility: "none" },
-        paint: { "fill-opacity": 0.62 },
-      },
-      "blocks",
-    );
-    map.addLayer(
-      {
-        id: "barrios-line",
-        type: "line",
-        source: "barrios",
-        layout: { visibility: "none" },
-        paint: { "line-width": 1, "line-opacity": 0.5 },
-      },
-      "blocks",
-    );
-  }
+  // Áreas, no ejes: van rellenas y debajo, para que el recorrido elegido quede arriba.
+  map.addSource("barrios", { type: "geojson", data: barrios as never });
+  map.addLayer(
+    {
+      id: "barrios",
+      type: "fill",
+      source: "barrios",
+      layout: { visibility: "none" },
+      paint: { "fill-opacity": 0.62 },
+    },
+    "blocks",
+  );
+  map.addLayer(
+    {
+      id: "barrios-line",
+      type: "line",
+      source: "barrios",
+      layout: { visibility: "none" },
+      paint: { "line-width": 1, "line-opacity": 0.5 },
+    },
+    "blocks",
+  );
 
   const popup = new maplibre.Popup({ closeButton: false, maxWidth: "260px" });
-  const clickable = barrios ? ["blocks-hit", "barrios"] : ["blocks-hit"];
-  for (const layer of clickable) {
+  for (const layer of ["blocks-hit", "barrios"]) {
     map.on("click", layer, (event) => {
       const properties = event.features?.[0]?.properties as Block | undefined;
       if (!properties) return;
@@ -209,6 +204,6 @@ export async function loadMap(
       feature.properties.c = c[Math.floor(c.length / 2)] as [number, number];
       return feature.properties;
     }),
-    barrios: barrios?.features.map((feature) => feature.properties) ?? [],
+    barrios: barrios.features.map((feature) => feature.properties),
   };
 }
