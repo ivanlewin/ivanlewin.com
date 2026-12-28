@@ -3,7 +3,6 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import type { ComponentProps } from "react";
 
-import { Check } from "./icons";
 import { cn } from "./utils";
 
 // A dropdown menu on Base UI's Menu. The popup opens at once and fades out: a menu answers a press
@@ -68,42 +67,6 @@ export function MenuLinkItem({
 }: Omit<ComponentProps<typeof MenuPrimitive.LinkItem>, "className"> & { className?: string }) {
   return (
     <MenuPrimitive.LinkItem data-slot="menu-link-item" className={cn(ITEM, className)} {...props} />
-  );
-}
-
-/** A group label: sentence case, small and muted, never uppercase. */
-export function MenuLabel({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof MenuPrimitive.GroupLabel>, "className"> & { className?: string }) {
-  return (
-    <MenuPrimitive.GroupLabel
-      data-slot="menu-label"
-      className={cn("px-3 pt-1.5 pb-1 text-xs font-medium text-muted-foreground", className)}
-      {...props}
-    />
-  );
-}
-
-export const MenuRadioGroup = MenuPrimitive.RadioGroup;
-
-/** One choice in a `MenuRadioGroup`; a check at its end marks the chosen one. */
-export function MenuRadioItem({
-  className,
-  children,
-  ...props
-}: Omit<ComponentProps<typeof MenuPrimitive.RadioItem>, "className"> & { className?: string }) {
-  return (
-    <MenuPrimitive.RadioItem
-      data-slot="menu-radio-item"
-      className={cn(ITEM, "pe-9", className)}
-      {...props}
-    >
-      {children}
-      <MenuPrimitive.RadioItemIndicator className="absolute end-3 flex items-center">
-        <Check />
-      </MenuPrimitive.RadioItemIndicator>
-    </MenuPrimitive.RadioItem>
   );
 }
 
