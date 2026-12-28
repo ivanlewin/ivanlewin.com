@@ -30,8 +30,13 @@
   --grain: url("/ink-light.png");
   --grain-blend: multiply;
 }
+/* `isolation` makes the body one blend group, with the fixed texture layer (`body::before`) in it,
+   and `will-change` gives the grain its own compositing layer. Without both, iOS Safari can blend the
+   grain with an empty backdrop in place of the texture: on dark pages it then shows the grain image
+   as a light paper, with the light text lost on it. */
 body {
   position: relative;
+  isolation: isolate;
 }
 body::after {
   content: "";
@@ -43,6 +48,7 @@ body::after {
   background: var(--grain) 0 0 / 600px;
   mix-blend-mode: var(--grain-blend);
   opacity: var(--text-grain);
+  will-change: transform;
 
   @media print, (forced-colors: active) {
     display: none;
