@@ -31,6 +31,6 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
 - `src/components/`: the site's own components (header, page frame, link cards). The header
-  has my GitHub and LinkedIn links, a bar, and a gear: the preferences menu (language, theme,
+  has my GitHub, LinkedIn and X links, a bar, and a gear: the preferences menu (language, theme,
   texture on or off).
 - `pnpm --filter web texture`: rebuilds the paper textures (`scripts/texture.py`) and prints their tones.

@@ -1,11 +1,12 @@
 import { Button } from "@ivanlewin/ui/button";
-import { GitHub, LinkedIn } from "@ivanlewin/ui/icons";
+import { GitHub, LinkedIn, XLogo } from "@ivanlewin/ui/icons";
 
 import { PreferencesMenu } from "./preferences-menu";
 
 const PROFILES = [
   { href: "https://github.com/ivanlewin", label: "GitHub", Icon: GitHub },
   { href: "https://www.linkedin.com/in/ivanlewin", label: "LinkedIn", Icon: LinkedIn },
+  { href: "https://x.com/ivanlewin", label: "X", Icon: XLogo },
 ];
 
 /** My profiles, a bar, then the preferences gear. */
