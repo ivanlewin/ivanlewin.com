@@ -11,8 +11,12 @@ import { databaseUrl, spotifyClient } from "@/config/server";
 
 const API = "https://api.spotify.com/v1";
 
-// No copy of the song is kept anywhere (`cache: "no-store"`): each request asks Spotify, so the
-// page and /api/spotify always show the latest song.
+// Spotify's own answers are never cached (`cache: "no-store"`). `getSong` shares one answer for a
+// few seconds on this server instance, so a burst of visits or open tabs asks Spotify once, not
+// once each (Spotify limits the calls per app). The song is at most that old.
+
+/** How long one answer from Spotify serves the requests on this instance. */
+const SHARE_FOR_MS = 5000;
 
 /** The song that the home page shows. */
 export type Song = {
@@ -96,8 +100,22 @@ function toSong(track: ApiTrack, playing: boolean, playedAt: string | null): Son
   };
 }
 
+/** The last call to Spotify on this instance, while it runs or for `SHARE_FOR_MS` after. */
+let shared: { since: number; song: Promise<Song | null> } | null = null;
+
 /** The song that plays now, else the last one played. Null when Spotify has neither. */
-export async function getSong(): Promise<Song | null> {
+export function getSong(): Promise<Song | null> {
+  if (shared && Date.now() - shared.since < SHARE_FOR_MS) return shared.song;
+  const call = { since: Date.now(), song: askSpotify() };
+  // A failed call is not shared: the next request asks again.
+  call.song.catch(() => {
+    if (shared === call) shared = null;
+  });
+  shared = call;
+  return call.song;
+}
+
+async function askSpotify(): Promise<Song | null> {
   const now = await get<{ is_playing: boolean; item: ApiTrack | { type: string } | null }>(
     "/me/player/currently-playing",
   );

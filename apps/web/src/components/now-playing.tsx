@@ -25,6 +25,16 @@ function ago(date: string, locale: string): string {
   return formatter.format(0, "minute");
 }
 
+/** The section's size and shape while the song streams in, so the song takes its place without a shift. */
+export function SongPlaceholder() {
+  return (
+    <div aria-hidden className="flex flex-col gap-3">
+      <span className="h-5 w-48 rounded-md bg-muted" />
+      <span className="h-20 rounded-xl surface-tile" />
+    </div>
+  );
+}
+
 /**
  * The song that plays now on my Spotify, else the last one I played. The page gives the song of its
  * request (spotify-song.tsx); the browser asks /api/spotify again every 30 s and when the tab comes
