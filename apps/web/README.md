@@ -8,7 +8,7 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
 `recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.`, `oscars.` and `readinglist.` subdomains, the old `/resume/en` and `/resume/es` paths, and the old `/experiments` paths to their pages (`next.config.ts`).
 
 - `src/app/[locale]/(site)/`: the pages that scroll. `(app)/`: the full-screen
-  apps (the bus map). `src/app/api/`: the route handlers (cron, Spotify).
+  apps (the bus map). `src/app/api/spotify`: the Spotify route handler.
 - `/recetas`: the recipe library. Recipes are JSON documents in Neon Postgres (`DATABASE_URL`, see
   `.env.example`); `pnpm --filter web db:seed` loads `data/recipes.json`. The pages are built ahead
   and rebuilt at most once an hour, so a change in the database shows within an hour (or at once,

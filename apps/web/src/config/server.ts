@@ -10,11 +10,6 @@ export const ENVIRONMENT =
       : "development";
 //#endregion
 
-//#region other
-export const CRON_SECRET = process.env.CRON_SECRET;
-export const SUPABASE_PROJECT_IDS = process.env.SUPABASE_PROJECT_IDS;
-//#endregion
-
 //#region Database
 /** The recipes database (Neon). Read on first use, so pages that don't need it build without it. */
 export function databaseUrl(): string {
