@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useMessages } from "@/i18n/client";
 import { stripLocale } from "@/i18n/config";
 import { LocaleLink } from "@/i18n/link";
-import { Button } from "@ivanlewin/ui/button";
+import { Button, buttonVariants } from "@ivanlewin/ui/button";
 import { Check, MenuLines } from "@ivanlewin/ui/icons";
 import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from "@ivanlewin/ui/menu";
 
@@ -20,15 +20,14 @@ export function SiteNav() {
       {SITE_PAGES.map((page) => {
         const current = isCurrentPage(pathname, page);
         return (
-          <Button
+          <LocaleLink
             key={page}
-            variant={current ? "ghost" : "muted"}
-            size="sm"
-            nativeButton={false}
-            render={<LocaleLink href={`/${page}`} aria-current={current ? "page" : undefined} />}
+            href={`/${page}`}
+            aria-current={current ? "page" : undefined}
+            className={buttonVariants({ variant: current ? "ghost" : "muted", size: "sm" })}
           >
             {nav[page]}
-          </Button>
+          </LocaleLink>
         );
       })}
     </nav>

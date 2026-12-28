@@ -1,5 +1,5 @@
 import { LocaleLink } from "@/i18n/link";
-import { Button } from "@ivanlewin/ui/button";
+import { buttonVariants } from "@ivanlewin/ui/button";
 import { GitHub, LinkedIn, XLogo } from "@ivanlewin/ui/icons";
 
 import { PreferencesMenu } from "./preferences-menu";
@@ -18,22 +18,23 @@ const PROFILES = [
 export function SiteHeader() {
   return (
     <header className="flex items-center gap-1 px-3 py-3 sm:px-5 print:hidden">
-      <Button variant="ghost" size="sm" nativeButton={false} render={<LocaleLink href="/" />}>
+      <LocaleLink href="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>
         Iván Lewin
-      </Button>
+      </LocaleLink>
       <SiteNav />
       <div className="ms-auto flex items-center gap-1">
         {PROFILES.map(({ href, label, Icon }) => (
-          <Button
+          <a
             key={href}
-            variant="muted"
-            size="icon-sm"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
             title={label}
-            nativeButton={false}
-            render={<a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} />}
+            aria-label={label}
+            className={buttonVariants({ variant: "muted", size: "icon-sm" })}
           >
             <Icon />
-          </Button>
+          </a>
         ))}
         <span aria-hidden="true" className="mx-1.5 h-4 w-px bg-border" />
         <PreferencesMenu />
