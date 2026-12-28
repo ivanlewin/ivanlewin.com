@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
+import { CompanyLogo } from "@/components/company-logo";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 import { getResume, type Resume } from "./resume-data";
@@ -105,7 +106,11 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
                     <h3 className="font-medium">
-                      {job.role}, <ExternalLink href={job.companyUrl}>{job.company}</ExternalLink>
+                      {job.role},{" "}
+                      <ExternalLink href={job.companyUrl}>
+                        {job.company}
+                        <CompanyLogo company={job.logo} />
+                      </ExternalLink>
                     </h3>
                     <p className="text-sm text-muted-foreground tabular-nums">{job.period}</p>
                   </div>

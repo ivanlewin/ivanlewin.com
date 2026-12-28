@@ -6,7 +6,7 @@ const es: Messages = {
     description: "Desarrollador web",
   },
   home: {
-    role: "Desarrollador en Endless",
+    role: "Desarrollador en {company}",
   },
   nav: {
     home: "Inicio",

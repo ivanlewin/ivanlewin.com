@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import type { Company } from "@/components/company-logo";
 
 // The resume, in each language of the site. The web page, the PDF and the Markdown all read it.
 
@@ -45,6 +46,7 @@ export type Resume = {
     role: string;
     company: string;
     companyUrl: string;
+    logo: Company;
     period: string;
     bullets: string[];
   }>;
@@ -125,7 +127,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       {
         role: "Full-stack Product Engineer",
         company: "Endless",
-        companyUrl: "http://endless.app/",
+        companyUrl: "https://endless.app/",
+        logo: "endless",
         period: "Oct 2023 - Present",
         bullets: [
           "Build AI tools for creative teams across social research, content creation, media workflows, and campaign planning.",
@@ -137,6 +140,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         role: "Web Developer",
         company: "BRIO",
         companyUrl: "https://brio.team/",
+        logo: "brio",
         period: "May 2021 - Oct 2023",
         bullets: [
           "Developed and maintained a production web platform across React, Next.js, TypeScript, Django REST Framework, Python, and PostgreSQL.",
@@ -148,6 +152,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         role: "Data Analyst",
         company: "Menta Comunicación",
         companyUrl: "https://mentacomunicacion.com.ar/",
+        logo: "menta",
         period: "Feb 2020 - Apr 2021",
         bullets: [
           "Built web and social media scraping tools with Selenium, Python, and JavaScript for recurring sentiment analysis workflows.",
@@ -212,7 +217,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       {
         role: "Ingeniero de producto full-stack",
         company: "Endless",
-        companyUrl: "http://endless.app/",
+        companyUrl: "https://endless.app/",
+        logo: "endless",
         period: "Oct 2023 - Presente",
         bullets: [
           "Construyo herramientas con IA para equipos creativos en investigación de redes sociales, creación de contenido, medios y planificación de campañas.",
@@ -224,6 +230,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         role: "Desarrollador web",
         company: "BRIO",
         companyUrl: "https://brio.team/",
+        logo: "brio",
         period: "May 2021 - Oct 2023",
         bullets: [
           "Desarrollé y mantuve una plataforma web en producción con React, Next.js, TypeScript, Django REST Framework, Python y PostgreSQL.",
@@ -235,6 +242,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
         role: "Analista de datos",
         company: "Menta Comunicación",
         companyUrl: "https://mentacomunicacion.com.ar/",
+        logo: "menta",
         period: "Feb 2020 - Abr 2021",
         bullets: [
           "Armé herramientas de scraping web y de redes sociales con Selenium, Python y JavaScript para flujos recurrentes de análisis de sentimiento.",

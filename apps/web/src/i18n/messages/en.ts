@@ -4,7 +4,7 @@ const en = {
     description: "Web developer",
   },
   home: {
-    role: "Developer at Endless",
+    role: "Developer at {company}",
   },
   nav: {
     home: "Home",
