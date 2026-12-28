@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 
 import { useLocale, useMessages } from "@/i18n/client";
 import { format } from "@/i18n/format";
-import type { Song } from "@/utils/spotify";
+import { songKey, type Song } from "@/utils/song";
 import { ArrowUpRight, Music } from "@ivanlewin/ui/icons";
 
 /** The section asks for the song again this often while the page is visible. */
-const REFRESH_EVERY_MS = 60 * 1000;
+const REFRESH_EVERY_MS = 30 * 1000;
+/** A song checked longer ago than this is not "now" any more: it may have stopped. */
+const LIVE_FOR_MS = 2 * 60 * 1000;
 
-/** "3 minutes ago", in the page's language. */
-function ago(date: string, locale: string): string {
-  const seconds = (new Date(date).getTime() - Date.now()) / 1000;
+/** "3 minutes ago", in the page's language, as seen at the time `now`. */
+function ago(date: string, now: number, locale: string): string {
+  const seconds = (new Date(date).getTime() - now) / 1000;
   const units = [
     ["day", 86_400],
     ["hour", 3600],
@@ -25,62 +27,53 @@ function ago(date: string, locale: string): string {
   return formatter.format(0, "minute");
 }
 
-function subscribeToNothing() {
-  return () => {};
-}
-
-/** False in the server's HTML and during hydration, true after. */
-function useHydrated(): boolean {
-  return useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  );
-}
-
 /**
- * The song that plays now on my Spotify, else the last one I played. Stale while it revalidates:
- * the page's HTML has the song from when the page was built (at most a minute old), so the tile
- * takes its place at once, without a layout shift; then the browser asks /api/spotify for a
- * newer one. When Spotify has no song, the section does not show.
+ * The song that plays now on my Spotify, else the last one I played. The page's HTML has the song
+ * from when the page was made, so the tile is there at first paint, without a layout shift. Then
+ * the browser asks /api/spotify for the latest song, at once, every 30 s and when the tab comes
+ * back. The first request tells the server which song the page showed: when it changed, the
+ * server makes the page again, so the next reload shows the latest song at once.
  */
 export function NowPlaying({ initial }: { initial: Song | null }) {
   const text = useMessages().home.song;
   const locale = useLocale();
-  const hydrated = useHydrated();
   const [song, setSong] = useState(initial);
-  /**
-   * True after an answer from /api/spotify, which is at most 30 s old. The page's own song can be
-   * hours old (the first visit after a quiet time gets the old page while a new one is made), so
-   * it never says "now".
-   */
-  const [live, setLive] = useState(false);
+  // The time the text is relative to. The server and the hydration use the time of the check,
+  // so their HTML is the same; after hydration it is the real time.
+  const [now, setNow] = useState(() => (initial ? Date.parse(initial.checkedAt) : 0));
 
-  const load = useEffectEvent(async () => {
+  const load = useEffectEvent(async (first: boolean) => {
     if (document.visibilityState !== "visible") return;
+    const query = first ? `?shown=${encodeURIComponent(songKey(initial))}` : "";
     try {
-      const response = await fetch("/api/spotify");
-      if (!response.ok) return;
-      setSong(((await response.json()) as { song: Song | null }).song);
-      setLive(true);
+      const response = await fetch(`/api/spotify${query}`);
+      if (response.ok) setSong(((await response.json()) as { song: Song | null }).song);
     } catch {
       // Keep the song that shows. The next refresh tries again.
     }
+    setNow(Date.now());
   });
   useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- the state changes after the fetch, not at once
-    void load();
-    const timer = setInterval(() => void load(), REFRESH_EVERY_MS);
-    return () => clearInterval(timer);
+    // oxlint-disable-next-line react/set-state-in-effect -- the clock is known only in the browser
+    setNow(Date.now());
+    void load(true);
+    const timer = setInterval(() => void load(false), REFRESH_EVERY_MS);
+    const onVisible = () => void load(false);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   if (!song) return null;
 
-  // The time is relative to now, which the HTML cannot know: it shows after hydration.
-  // Until the answer is known to be recent, a playing or paused song is only "last played".
+  // An old page (the first visit after a quiet time gets the old page while a new one is made)
+  // does not say "now" about a song that may have stopped.
+  const live = now - Date.parse(song.checkedAt) < LIVE_FOR_MS;
   let status = text.lastNoTime;
-  if (song.playedAt && hydrated) status = format(text.last, { time: ago(song.playedAt, locale) });
-  else if (!song.playedAt && live) status = song.playing ? text.now : text.paused;
+  if (song.playedAt) status = format(text.last, { time: ago(song.playedAt, now, locale) });
+  else if (live) status = song.playing ? text.now : text.paused;
 
   return (
     <section aria-label={text.label} className="flex flex-col gap-3">

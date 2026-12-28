@@ -4,6 +4,8 @@ import { neon } from "@neondatabase/serverless";
 
 import { databaseUrl, spotifyClient } from "@/config/server";
 
+import type { Song } from "./song";
+
 // The song on my Spotify: the one that plays now, else the last one I played. Spotify gives this
 // only to an app I signed in to, so `pnpm spotify:auth` signs in once and keeps the refresh token
 // in Postgres (table spotify_auth). Spotify can send a new refresh token on a refresh, and then the
@@ -13,20 +15,6 @@ const API = "https://api.spotify.com/v1";
 
 // The requests set no `cache` option, so a page that shows the song can still be prerendered and
 // rebuilt on its own schedule (`revalidate`). `cache: "no-store"` would render it on each request.
-
-/** The song that the home page shows. */
-export type Song = {
-  title: string;
-  artists: string;
-  album: string;
-  /** The album cover, about 300 px wide. */
-  image: string | null;
-  url: string;
-  /** True while the song plays. */
-  playing: boolean;
-  /** When the song stopped, as an ISO date. Null while it plays or is paused. */
-  playedAt: string | null;
-};
 
 type ApiTrack = {
   type: "track";
@@ -91,6 +79,7 @@ function toSong(track: ApiTrack, playing: boolean, playedAt: string | null): Son
     url: track.external_urls.spotify ?? "https://open.spotify.com",
     playing,
     playedAt,
+    checkedAt: new Date().toISOString(),
   };
 }
 
