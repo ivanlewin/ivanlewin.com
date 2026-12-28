@@ -54,7 +54,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const messages = await getMessages(locale);
 
   return (
-    <html lang={locale} className={sans.variable} suppressHydrationWarning>
+    // data-scroll-behavior: the page scrolls smoothly (styles.css), and Next turns it off while it
+    // changes pages, so a new page opens at its top at once.
+    <html
+      lang={locale}
+      className={sans.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <PreferenceScripts />
       </head>

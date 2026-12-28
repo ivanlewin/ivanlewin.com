@@ -127,6 +127,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  /* An app on Next.js must also put `data-scroll-behavior="smooth"` on <html>. */
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
