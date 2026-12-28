@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
-import { textLinkClass } from "@ivanlewin/ui/text-link";
+import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 import { getResume, type Resume } from "./resume-data";
 import { ResumeToolbar } from "./resume-toolbar";
@@ -159,14 +159,6 @@ function Meta({ label, children }: { label: string; children: ReactNode }) {
       <dt className="text-muted-foreground">{label}</dt>
       <dd>{children}</dd>
     </div>
-  );
-}
-
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
-      {children}
-    </a>
   );
 }
 

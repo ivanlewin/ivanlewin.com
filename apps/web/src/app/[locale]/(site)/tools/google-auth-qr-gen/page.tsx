@@ -5,7 +5,7 @@ import { ToolPage } from "@/components/tool-page";
 import { isLocale } from "@/i18n/config";
 import { formatRich } from "@/i18n/format";
 import { getMessages } from "@/i18n/messages";
-import { textLinkClass } from "@ivanlewin/ui/text-link";
+import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 import { OtpGenerator } from "./otp-generator";
 
@@ -23,14 +23,9 @@ export default async function OtpPage({ params }: PageProps<"/[locale]/tools/goo
   if (!isLocale(locale)) notFound();
   const messages = await getMessages(locale);
   const link = (
-    <a
-      href="https://github.com/google/google-authenticator/wiki/Key-Uri-Format"
-      target="_blank"
-      rel="noopener noreferrer"
-      className={textLinkClass}
-    >
+    <ExternalLink href="https://github.com/google/google-authenticator/wiki/Key-Uri-Format">
       {messages.otp.keyUriFormat}
-    </a>
+    </ExternalLink>
   );
 
   return (

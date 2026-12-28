@@ -33,6 +33,8 @@ Tokens, primitives and taste rules for the apps in this repository, modeled on E
 - One page title style (`text-2xl font-semibold`), one section heading style (`text-sm font-medium`).
 - Zero layout shift: reserve space, keep a stable scrollbar gutter.
 - The hit area is as large as possible: the whole card is the link.
+- A text link to another site is an `ExternalLink`: it opens a new tab and ends in the external-link
+  arrow. Icon-only links (the footer's brand marks) need no arrow.
 - Motion is fast (≤200 ms), opacity-based and interruptible. Popups open at once and fade out. Nothing
   animates on cold load except a landing page's hero.
 - A primitive takes `variant` and `size` for its look; `className` only places it.

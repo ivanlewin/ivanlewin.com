@@ -10,6 +10,7 @@
     "./styles.css": "./src/styles.css",
     "./breadcrumbs": "./src/breadcrumbs.tsx",
     "./button": "./src/button.tsx",
+    "./external-link": "./src/external-link.tsx",
     "./field": "./src/field.tsx",
     "./icons": "./src/icons.tsx",
     "./input": "./src/input.tsx",

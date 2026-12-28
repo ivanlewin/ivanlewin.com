@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ToolPage } from "@/components/tool-page";
 import { useMessages } from "@/i18n/client";
 import { format, formatRich } from "@/i18n/format";
-import { textLinkClass } from "@ivanlewin/ui/text-link";
+import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 import { formatQuantity, type Units } from "../recipe-utils";
 import { RecipeTable } from "../recipe-table";
@@ -122,11 +122,7 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
     );
   }
 
-  const source = (
-    <a href={recipe.source} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
-      {recipe.author}
-    </a>
-  );
+  const source = <ExternalLink href={recipe.source}>{recipe.author}</ExternalLink>;
   return (
     <ToolPage
       wide

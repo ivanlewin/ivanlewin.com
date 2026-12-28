@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ToolPage } from "@/components/tool-page";
 import { isLocale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
-import { textLinkClass } from "@ivanlewin/ui/text-link";
+import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 import "../../../(app)/colectivos/colectivos.css";
 
@@ -51,14 +51,9 @@ export default async function AcercaPage({ params }: PageProps<"/[locale]/colect
           <p>
             Contestarla exigió tres mediciones distintas y varias correcciones sobre la marcha. Todo
             el código y los datos están en{" "}
-            <a
-              href="https://github.com/ivanlewin/ivanlewin.com/tree/main/apps/colectivos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={textLinkClass}
-            >
+            <ExternalLink href="https://github.com/ivanlewin/ivanlewin.com/tree/main/apps/colectivos">
               GitHub
-            </a>{" "}
+            </ExternalLink>
             .
           </p>
 
@@ -184,14 +179,9 @@ export default async function AcercaPage({ params }: PageProps<"/[locale]/colect
           <p>
             El tránsito general se estima con la <strong>velocidad máxima legal</strong> de cada
             tipo de vía, que sale del Código de Tránsito de la Ciudad (
-            <a
-              href="https://juristeca.jusbaires.gob.ar/compilacion-normativa-juristeca/ley-2148/tit-6/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={textLinkClass}
-            >
+            <ExternalLink href="https://juristeca.jusbaires.gob.ar/compilacion-normativa-juristeca/ley-2148/tit-6/">
               Ley 2148, art. 6.2.2
-            </a>{" "}
+            </ExternalLink>{" "}
             ). Es un dato externo al análisis y ordena exactamente lo que hay que ordenar:
           </p>
           <div className="overflow-x-auto">
@@ -263,70 +253,43 @@ export default async function AcercaPage({ params }: PageProps<"/[locale]/colect
               <tbody>
                 <tr>
                   <td>
-                    <a
-                      href="https://data.buenosaires.gob.ar/dataset/calles"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={textLinkClass}
-                    >
+                    <ExternalLink href="https://data.buenosaires.gob.ar/dataset/calles">
                       Callejero
-                    </a>
+                    </ExternalLink>
                   </td>
                   <td>jul 2026</td>
                   <td>La unidad de análisis: 31.961 cuadras, una por tramo entre esquinas</td>
                 </tr>
                 <tr>
                   <td>
-                    <a
-                      href="https://data.buenosaires.gob.ar/dataset/colectivos-paradas"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={textLinkClass}
-                    >
+                    <ExternalLink href="https://data.buenosaires.gob.ar/dataset/colectivos-paradas">
                       Paradas de colectivo
-                    </a>
+                    </ExternalLink>
                   </td>
                   <td>jun 2026</td>
                   <td>Qué líneas paran dónde. La fuente más actual</td>
                 </tr>
                 <tr>
                   <td>
-                    <a
-                      href="https://data.buenosaires.gob.ar/dataset/colectivos-gtfs-frequency"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={textLinkClass}
-                    >
+                    <ExternalLink href="https://data.buenosaires.gob.ar/dataset/colectivos-gtfs-frequency">
                       GTFS de colectivos
-                    </a>
+                    </ExternalLink>
                   </td>
                   <td>2019</td>
                   <td>Geometría de los recorridos y frecuencias</td>
                 </tr>
                 <tr>
                   <td>
-                    <a
-                      href="https://data.buenosaires.gob.ar/dataset/barrios"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={textLinkClass}
-                    >
+                    <ExternalLink href="https://data.buenosaires.gob.ar/dataset/barrios">
                       Barrios
-                    </a>
+                    </ExternalLink>
                   </td>
                   <td>—</td>
                   <td>Los 48 polígonos de la vista agregada</td>
                 </tr>
                 <tr>
                   <td>
-                    <a
-                      href="https://epok.buenosaires.gob.ar/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={textLinkClass}
-                    >
-                      EPOK
-                    </a>
+                    <ExternalLink href="https://epok.buenosaires.gob.ar/">EPOK</ExternalLink>
                   </td>
                   <td>actual</td>
                   <td>Padrón de líneas, como control</td>
@@ -442,23 +405,13 @@ export default async function AcercaPage({ params }: PageProps<"/[locale]/colect
 
           <p className="border-t border-border pt-6 text-sm text-muted-foreground">
             Código, datos y documentación larga en{" "}
-            <a
-              href="https://github.com/ivanlewin/ivanlewin.com/tree/main/apps/colectivos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={textLinkClass}
-            >
+            <ExternalLink href="https://github.com/ivanlewin/ivanlewin.com/tree/main/apps/colectivos">
               GitHub
-            </a>{" "}
+            </ExternalLink>
             . Mapa base ©{" "}
-            <a
-              href="https://www.openstreetmap.org/copyright"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={textLinkClass}
-            >
+            <ExternalLink href="https://www.openstreetmap.org/copyright">
               OpenStreetMap
-            </a>{" "}
+            </ExternalLink>{" "}
             contributors, sin API key, dibujado con MapLibre.
           </p>
         </article>
