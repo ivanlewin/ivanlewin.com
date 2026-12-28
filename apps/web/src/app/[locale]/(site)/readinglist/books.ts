@@ -15,6 +15,18 @@ export type Book = {
   pages?: number;
 };
 
+/** A book from outside this code: the browser's old storage, or a request to the server. */
+export function isBook(value: unknown): value is Book {
+  if (typeof value !== "object" || value === null) return false;
+  const book = value as Partial<Book>;
+  return (
+    typeof book.isbn === "string" &&
+    typeof book.title === "string" &&
+    Array.isArray(book.authors) &&
+    book.authors.every((author) => typeof author === "string")
+  );
+}
+
 export type SortField = "title" | "published" | "pages";
 export type SortOrder = "asc" | "desc";
 

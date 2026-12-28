@@ -128,7 +128,8 @@ const es: Messages = {
     summary:
       "Una lista de libros para leer. Agregá uno por su ISBN y Open Library completa el resto.",
     description:
-      "Libros para leer. Agregá uno por su ISBN y los datos vienen de Open Library, o escribilos vos. La lista queda en este navegador.",
+      "Libros para leer. Agregá uno por su ISBN y los datos vienen de Open Library, o escribilos vos. La lista se guarda en el servidor.",
+    saveFailed: "Tu último cambio no se guardó. Recargá la página y probá de nuevo.",
     add: {
       title: "Agregar un libro",
       byIsbn: "Por ISBN",

@@ -1,84 +1,80 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 
-import type { Book } from "./books";
+import { addBooks, removeBook, replaceBook } from "./actions";
+import { isBook, type Book } from "./books";
 
-// The list lives in this browser's localStorage. The server knows none, so it renders an empty
-// list and the browser fills it in after hydration.
+// The list comes from the server (Postgres). A change shows at once and is saved in the
+// background; the client sends the saves one at a time, so they reach the database in order.
 
-const STORAGE_KEY = "reading-list";
-const CHANGE_EVENT = "readinglist";
-const NONE: Book[] = [];
+/** Where the list was before it moved to the database. */
+const OLD_STORAGE_KEY = "reading-list";
 
-let lastRaw: string | null = null;
-let lastBooks: Book[] = NONE;
-
-function isBook(value: unknown): value is Book {
-  if (typeof value !== "object" || value === null) return false;
-  const book = value as Partial<Book>;
-  return (
-    typeof book.isbn === "string" && typeof book.title === "string" && Array.isArray(book.authors)
-  );
+/** Books that were in this browser's localStorage. They move to the database once. */
+function oldBooks(): Book[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((item) => isBook(item)) : [];
+  } catch {
+    return [];
+  }
 }
 
-/** The same array while the stored text is the same, as useSyncExternalStore requires. */
-function read(): Book[] {
-  let raw: string | null = null;
+function forgetOldBooks() {
   try {
-    raw = localStorage.getItem(STORAGE_KEY);
+    localStorage.removeItem(OLD_STORAGE_KEY);
   } catch {
-    return lastBooks;
+    // Storage can be blocked; then there was nothing to move.
   }
-  if (raw !== lastRaw) {
-    lastRaw = raw;
-    try {
-      const parsed: unknown = raw === null ? [] : JSON.parse(raw);
-      lastBooks = Array.isArray(parsed) ? parsed.filter((item) => isBook(item)) : NONE;
-    } catch {
-      lastBooks = NONE;
+}
+
+export function useBooks(initial: Book[]) {
+  const [books, setBooks] = useState(initial);
+  /** True when a save failed: the page then shows what the database does not have. */
+  const [failed, setFailed] = useState(false);
+
+  function save(next: Book[], action: Promise<void>) {
+    setBooks(next);
+    action.catch(() => setFailed(true));
+  }
+
+  const moveOldBooks = useEffectEvent(() => {
+    const missing = oldBooks().filter((book) => !books.some((other) => other.isbn === book.isbn));
+    if (missing.length === 0) {
+      forgetOldBooks();
+      return;
     }
-  }
-  return lastBooks;
-}
+    setBooks([...books, ...missing]);
+    addBooks(missing).then(
+      () => forgetOldBooks(),
+      () => setFailed(true),
+    );
+  });
+  // oxlint-disable-next-line react/set-state-in-effect -- localStorage is known only in the browser
+  useEffect(() => moveOldBooks(), []);
 
-function write(books: Book[]) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
-  } catch {
-    // Storage can be blocked; the list then lasts until the page closes.
-    lastBooks = books;
-  }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
-}
-
-function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGE_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGE_EVENT, onChange);
-  };
-}
-
-export function useBooks() {
-  const books = useSyncExternalStore(subscribe, read, () => NONE);
   return {
     books,
+    failed,
     /** False when the list already has a book with this ISBN. */
     add(book: Book): boolean {
-      const current = read();
-      if (current.some((other) => other.isbn === book.isbn)) return false;
-      write([...current, book]);
+      if (books.some((other) => other.isbn === book.isbn)) return false;
+      save([...books, book], addBooks([book]));
       return true;
     },
     /** False when the new ISBN belongs to another book in the list. */
     replace(isbn: string, book: Book): boolean {
-      const current = read();
-      if (book.isbn !== isbn && current.some((other) => other.isbn === book.isbn)) return false;
-      write(current.map((other) => (other.isbn === isbn ? book : other)));
+      if (book.isbn !== isbn && books.some((other) => other.isbn === book.isbn)) return false;
+      save(
+        books.map((other) => (other.isbn === isbn ? book : other)),
+        replaceBook(isbn, book),
+      );
       return true;
     },
     remove(isbn: string) {
-      write(read().filter((book) => book.isbn !== isbn));
+      save(
+        books.filter((book) => book.isbn !== isbn),
+        removeBook(isbn),
+      );
     },
   };
 }

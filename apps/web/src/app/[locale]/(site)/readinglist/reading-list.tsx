@@ -8,14 +8,14 @@ import { BookOpen } from "@ivanlewin/ui/icons";
 
 import { AddBook } from "./add-book";
 import { BookCard } from "./book-card";
-import { allAuthors, filterBooks, sortBooks } from "./books";
+import { allAuthors, filterBooks, sortBooks, type Book } from "./books";
 import { ListControls, type ListView } from "./list-controls";
 import { useBooks } from "./use-books";
 
-/** The add form, the controls and the books. */
-export function ReadingList() {
+/** The add form, the controls and the books. The page gives the books from the database. */
+export function ReadingList({ initial }: { initial: Book[] }) {
   const t = useMessages().readinglist;
-  const { books, add, replace, remove } = useBooks();
+  const { books, failed, add, replace, remove } = useBooks(initial);
   const [view, setView] = useState<ListView>({
     query: "",
     author: null,
@@ -29,6 +29,11 @@ export function ReadingList() {
 
   return (
     <div className="flex flex-col gap-6">
+      {failed ? (
+        <p role="alert" className="text-sm text-destructive">
+          {t.saveFailed}
+        </p>
+      ) : null}
       <AddBook onAdd={add} />
 
       {books.length === 0 ? (

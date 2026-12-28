@@ -27,8 +27,12 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   (`winners.ts`) are fixed data; the picks stay in localStorage. A share link holds the picks as one
   character per category (the nominee's position in base 36), so do not change the nominee order.
   `/oscars/compare?name=…&votes=…` shows a friend's picks next to yours.
-- `/readinglist` ("My reading list", hidden like `/oscars`): a list of books to read, in localStorage. A book added by ISBN gets its details
+- `/readinglist` ("My reading list", hidden like `/oscars`): a list of books to read, in Postgres (table `books`). A book added by ISBN gets its details
   from Open Library's Books API, which the browser calls directly (`open-library.ts`).
+- The hidden pages have no sign-in (my choice, for now): anyone with the address can change
+  them. Each saves with server actions (`actions.ts`) that check the data's shape, and renders on
+  each request. `pnpm --filter web db:tables` makes their tables. Data from the time before, in a
+  browser's localStorage, moves to the database when that browser opens the page.
 - The home page shows the song that plays on my Spotify, or the last one. The page's HTML has it
   (the page is rebuilt at most once a minute), then the browser asks `/api/spotify` for a newer one.
   `pnpm --filter web spotify:auth` signs in once and keeps the refresh token in Postgres (table

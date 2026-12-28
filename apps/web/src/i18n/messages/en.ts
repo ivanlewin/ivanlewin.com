@@ -125,7 +125,8 @@ const en = {
     title: "My reading list",
     summary: "A list of books to read. Add one by its ISBN and Open Library fills in the rest.",
     description:
-      "Books to read. Add one by its ISBN and the details come from Open Library, or type them in. The list stays in this browser.",
+      "Books to read. Add one by its ISBN and the details come from Open Library, or type them in. The list is saved on the server.",
+    saveFailed: "Your last change was not saved. Reload the page and try again.",
     add: {
       title: "Add a book",
       byIsbn: "By ISBN",

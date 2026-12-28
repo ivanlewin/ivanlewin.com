@@ -9,6 +9,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "texture": "python3 scripts/texture.py",
     "db:seed": "node --env-file=.env.local scripts/seed-recipes.mjs",
+    "db:tables": "node --env-file=.env.local scripts/create-tables.mjs",
     "spotify:auth": "node --env-file=.env.local scripts/spotify-auth.mjs"
   },
   "dependencies": {
