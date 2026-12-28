@@ -4,8 +4,6 @@ import { Breadcrumbs } from "@ivanlewin/ui/breadcrumbs";
 
 import { DownloadMenu } from "./download-menu";
 import { resumeFileName, type Resume } from "./resume-data";
-import { renderResumeMarkdown } from "./resume-markdown";
-import { renderResumeText } from "./resume-text";
 
 // The row above the resume: the way back home and the files. Printed, it is hidden.
 export function ResumeToolbar({
@@ -41,13 +39,11 @@ export function ResumeToolbar({
               label: resume.nav.formats.markdown,
               href: localizedPath("/resume/markdown", locale),
               fileName: resumeFileName(resume, "md"),
-              text: renderResumeMarkdown(resume),
             },
             {
               label: resume.nav.formats.text,
               href: localizedPath("/resume/text", locale),
               fileName: resumeFileName(resume, "txt"),
-              text: renderResumeText(resume, locale),
             },
           ]}
         />

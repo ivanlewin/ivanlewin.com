@@ -17,9 +17,8 @@ export type Resume = {
     linkedin: string;
   };
   nav: {
-    export: string;
+    download: string;
     formats: { pdf: string; markdown: string; text: string };
-    actions: { view: string; download: string; copy: string; copied: string };
   };
   summary: string;
   sectionLabels: {
@@ -97,9 +96,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       role: "Full-stack product engineer",
     },
     nav: {
-      export: "Export",
+      download: "Download",
       formats: { pdf: "PDF", markdown: "Markdown", text: "Plain text" },
-      actions: { view: "View", download: "Download", copy: "Copy", copied: "Copied" },
     },
     summary:
       "I build AI-powered tools on a modern product stack, moving comfortably between product, engineering, operations, and go-to-market work.",
@@ -187,9 +185,8 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       role: "Ingeniero de producto full-stack",
     },
     nav: {
-      export: "Exportar",
+      download: "Descargar",
       formats: { pdf: "PDF", markdown: "Markdown", text: "Texto plano" },
-      actions: { view: "Ver", download: "Descargar", copy: "Copiar", copied: "Copiado" },
     },
     summary:
       "Construyo herramientas con IA sobre un stack moderno de producto, moviéndome cómodo entre producto, ingeniería, operaciones y go-to-market.",
