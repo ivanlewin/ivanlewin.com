@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 
+import { forgetOld, readOld } from "@/utils/old-storage";
+
 import { addMissingPicks, clearPicks, savePick } from "./actions";
 import { cleanPicks, type Picks } from "./picks";
 
@@ -8,23 +10,6 @@ import { cleanPicks, type Picks } from "./picks";
 
 /** Where the picks were before they moved to the database, under the old app's key. */
 const OLD_STORAGE_KEY = "oscar-predictions-2026";
-
-/** Picks that were in this browser's localStorage. They move to the first ballot opened here. */
-function oldPicks(): Picks {
-  try {
-    return cleanPicks(JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) ?? "{}"));
-  } catch {
-    return {};
-  }
-}
-
-function forgetOldPicks() {
-  try {
-    localStorage.removeItem(OLD_STORAGE_KEY);
-  } catch {
-    // Storage can be blocked; then there was nothing to move.
-  }
-}
 
 export function usePicks(initial: Picks) {
   const [picks, setPicks] = useState(initial);
@@ -36,17 +21,18 @@ export function usePicks(initial: Picks) {
     action.catch(() => setFailed(true));
   }
 
-  // A pick in the database wins over an old one in this browser.
+  // Picks from this browser's localStorage move to the first ballot opened here. A pick in the
+  // database wins over an old one.
   const moveOldPicks = useEffectEvent(() => {
-    const old = oldPicks();
+    const old = cleanPicks(readOld(OLD_STORAGE_KEY));
     const missing = Object.keys(old).filter((id) => picks[id] === undefined);
     if (missing.length === 0) {
-      forgetOldPicks();
+      forgetOld(OLD_STORAGE_KEY);
       return;
     }
     setPicks({ ...old, ...picks });
     addMissingPicks(old).then(
-      () => forgetOldPicks(),
+      () => forgetOld(OLD_STORAGE_KEY),
       () => setFailed(true),
     );
   });

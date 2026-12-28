@@ -5,7 +5,6 @@ import { format } from "@/i18n/format";
 import { Button } from "@ivanlewin/ui/button";
 import { RotateCcw } from "@ivanlewin/ui/icons";
 
-import { BallotHeader } from "./ballot-header";
 import { CategoryCard } from "./category-card";
 import { CATEGORIES } from "./nominees";
 import { score, type Picks } from "./picks";
@@ -21,7 +20,7 @@ export function Ballot({ name, initial }: { name: string; initial: Picks }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <BallotHeader name={name} />
+      <h2 className="text-lg font-semibold">{format(text.ballotOf, { name })}</h2>
       {failed ? (
         <p role="alert" className="text-sm text-destructive">
           {text.saveFailed}

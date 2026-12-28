@@ -26,8 +26,7 @@ export const WINNERS: Record<string, string | string[]> = {
   "best-documentary-short": "All the Empty Rooms",
 };
 
-export function isWinner(categoryId: string, nominee: string | undefined): boolean {
-  if (nominee === undefined) return false;
+export function isWinner(categoryId: string, nominee: string): boolean {
   const winner = WINNERS[categoryId];
   return Array.isArray(winner) ? winner.includes(nominee) : winner === nominee;
 }

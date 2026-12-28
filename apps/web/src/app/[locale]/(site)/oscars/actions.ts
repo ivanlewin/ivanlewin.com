@@ -5,7 +5,6 @@ import { neon } from "@neondatabase/serverless";
 import { getUser } from "@/auth/session";
 import { databaseUrl } from "@/config/server";
 
-import { cleanName, nameKey } from "./names";
 import { CATEGORIES } from "./nominees";
 import { cleanPicks } from "./picks";
 import { BALLOT } from "./store";
@@ -13,12 +12,11 @@ import { BALLOT } from "./store";
 // The ballot's changes. Each one changes only the ballot of the signed-in person, and takes only
 // known categories and nominees.
 
-/** The signed-in person's ballot: their name, as in `users`, and its key. */
+/** The signed-in person's ballot: their name, as in `users`, and its key (store.ts). */
 async function myBallot(): Promise<{ name: string; key: string }> {
   const user = await getUser();
-  const name = cleanName(user?.name);
-  if (!name) throw new Error("Not signed in.");
-  return { name, key: nameKey(name) };
+  if (!user) throw new Error("Not signed in.");
+  return { name: user.name, key: user.name.toLowerCase() };
 }
 
 /** Saves one pick, or clears it when the nominee is null. The first pick saves the name too. */

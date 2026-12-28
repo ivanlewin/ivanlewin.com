@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 
+import { forgetOld, readOld } from "@/utils/old-storage";
+
 import { addBooks, removeBook, replaceBook } from "./actions";
 import { isBook, type Book } from "./books";
 
@@ -8,24 +10,6 @@ import { isBook, type Book } from "./books";
 
 /** Where the list was before it moved to the database. */
 const OLD_STORAGE_KEY = "reading-list";
-
-/** Books that were in this browser's localStorage. They move to the database once. */
-function oldBooks(): Book[] {
-  try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) ?? "[]");
-    return Array.isArray(parsed) ? parsed.filter((item) => isBook(item)) : [];
-  } catch {
-    return [];
-  }
-}
-
-function forgetOldBooks() {
-  try {
-    localStorage.removeItem(OLD_STORAGE_KEY);
-  } catch {
-    // Storage can be blocked; then there was nothing to move.
-  }
-}
 
 export function useBooks(initial: Book[]) {
   const [books, setBooks] = useState(initial);
@@ -37,15 +21,19 @@ export function useBooks(initial: Book[]) {
     action.catch(() => setFailed(true));
   }
 
+  // Books from this browser's localStorage move to the database once.
   const moveOldBooks = useEffectEvent(() => {
-    const missing = oldBooks().filter((book) => !books.some((other) => other.isbn === book.isbn));
+    const old = readOld(OLD_STORAGE_KEY);
+    const missing = (Array.isArray(old) ? old.filter((item) => isBook(item)) : []).filter(
+      (book) => !books.some((other) => other.isbn === book.isbn),
+    );
     if (missing.length === 0) {
-      forgetOldBooks();
+      forgetOld(OLD_STORAGE_KEY);
       return;
     }
     setBooks([...books, ...missing]);
     addBooks(missing).then(
-      () => forgetOldBooks(),
+      () => forgetOld(OLD_STORAGE_KEY),
       () => setFailed(true),
     );
   });

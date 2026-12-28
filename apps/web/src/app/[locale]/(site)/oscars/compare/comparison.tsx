@@ -26,12 +26,12 @@ export function Comparison({ myPicks }: { myPicks: Picks | null }) {
 
   if (!theirs) return <OpenLink />;
   if (myPicks === null) return <NoBallot />;
-  const picks = myPicks;
 
-  const mine = score(picks);
+  const mine = score(myPicks);
   const their = score(theirs);
   const same = CATEGORIES.filter(
-    (category) => picks[category.id] !== undefined && picks[category.id] === theirs[category.id],
+    (category) =>
+      myPicks[category.id] !== undefined && myPicks[category.id] === theirs[category.id],
   ).length;
 
   return (
@@ -61,7 +61,7 @@ export function Comparison({ myPicks }: { myPicks: Picks | null }) {
             <ul className="flex flex-col gap-0.5">
               {category.nominees.map((nominee) => {
                 const winner = isWinner(category.id, nominee);
-                const yours = picks[category.id] === nominee;
+                const yours = myPicks[category.id] === nominee;
                 const theirPick = theirs[category.id] === nominee;
                 return (
                   <li
