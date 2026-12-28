@@ -7,7 +7,7 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**"],
       "env": ["DATABASE_URL", "DATABASE_URL_UNPOOLED"],
-      "passThroughEnv": ["CRON_SECRET", "PROXY_ALLOWED_ORIGINS", "SUPABASE_PROJECT_IDS"]
+      "passThroughEnv": ["CRON_SECRET", "SUPABASE_PROJECT_IDS"]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]

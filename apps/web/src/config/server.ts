@@ -12,7 +12,6 @@ export const ENVIRONMENT =
 
 //#region other
 export const CRON_SECRET = process.env.CRON_SECRET;
-export const PROXY_ALLOWED_ORIGINS = process.env.PROXY_ALLOWED_ORIGINS;
 export const SUPABASE_PROJECT_IDS = process.env.SUPABASE_PROJECT_IDS;
 //#endregion
 
