@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { I18nProvider } from "@/i18n/client";
 import { LOCALES, isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
+import { ThemeSync } from "@ivanlewin/ui/theme";
 import { ThemeScript } from "@ivanlewin/ui/theme-script";
 
 import "../globals.css";
@@ -58,6 +59,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <ThemeScript />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <ThemeSync />
         <I18nProvider locale={locale} messages={messages}>
           <SiteHeader />
           {children}

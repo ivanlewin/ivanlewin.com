@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 
 import { DARK_QUERY, STORAGE_KEY } from "./theme-script";
 
@@ -58,6 +58,17 @@ function setTheme(choice: ThemeChoice) {
   }
   apply(choice);
   window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+/**
+ * Puts the theme back on <html> when React renders it again. A layout that renders <html> and
+ * changes on navigation (such as a `[locale]` root layout, when the language changes) gives React
+ * a new <html> without `.dark`, and `ThemeScript` runs only on the first load. A layout effect runs
+ * before the paint, so the page does not flash. Render it in the layout that renders <html>.
+ */
+export function ThemeSync() {
+  useLayoutEffect(() => apply(readChoice()), []);
+  return null;
 }
 
 /** The server knows no choice, so it renders "system"; the client corrects it after hydration. */
