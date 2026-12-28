@@ -4,17 +4,15 @@ import { useEffect, useEffectEvent, useState } from "react";
 
 import { useLocale, useMessages } from "@/i18n/client";
 import { format } from "@/i18n/format";
-import { songKey, type Song } from "@/utils/song";
+import type { Song } from "@/utils/spotify";
 import { ArrowUpRight, Music } from "@ivanlewin/ui/icons";
 
 /** The section asks for the song again this often while the page is visible. */
 const REFRESH_EVERY_MS = 30 * 1000;
-/** A song checked longer ago than this is not "now" any more: it may have stopped. */
-const LIVE_FOR_MS = 2 * 60 * 1000;
 
-/** "3 minutes ago", in the page's language, as seen at the time `now`. */
-function ago(date: string, now: number, locale: string): string {
-  const seconds = (new Date(date).getTime() - now) / 1000;
+/** "3 minutes ago", in the page's language. */
+function ago(date: string, locale: string): string {
+  const seconds = (new Date(date).getTime() - Date.now()) / 1000;
   const units = [
     ["day", 86_400],
     ["hour", 3600],
@@ -28,37 +26,27 @@ function ago(date: string, now: number, locale: string): string {
 }
 
 /**
- * The song that plays now on my Spotify, else the last one I played. The page's HTML has the song
- * from when the page was made, so the tile is there at first paint, without a layout shift. Then
- * the browser asks /api/spotify for the latest song, at once, every 30 s and when the tab comes
- * back. The first request tells the server which song the page showed: when it changed, the
- * server makes the page again, so the next reload shows the latest song at once.
+ * The song that plays now on my Spotify, else the last one I played. The page gives the song of its
+ * request (spotify-song.tsx); the browser asks /api/spotify again every 30 s and when the tab comes
+ * back. When Spotify has no song, the section does not show.
  */
 export function NowPlaying({ initial }: { initial: Song | null }) {
   const text = useMessages().home.song;
   const locale = useLocale();
   const [song, setSong] = useState(initial);
-  // The time the text is relative to. The server and the hydration use the time of the check,
-  // so their HTML is the same; after hydration it is the real time.
-  const [now, setNow] = useState(() => (initial ? Date.parse(initial.checkedAt) : 0));
 
-  const load = useEffectEvent(async (first: boolean) => {
+  const load = useEffectEvent(async () => {
     if (document.visibilityState !== "visible") return;
-    const query = first ? `?shown=${encodeURIComponent(songKey(initial))}` : "";
     try {
-      const response = await fetch(`/api/spotify${query}`);
+      const response = await fetch("/api/spotify");
       if (response.ok) setSong(((await response.json()) as { song: Song | null }).song);
     } catch {
       // Keep the song that shows. The next refresh tries again.
     }
-    setNow(Date.now());
   });
   useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- the clock is known only in the browser
-    setNow(Date.now());
-    void load(true);
-    const timer = setInterval(() => void load(false), REFRESH_EVERY_MS);
-    const onVisible = () => void load(false);
+    const timer = setInterval(() => void load(), REFRESH_EVERY_MS);
+    const onVisible = () => void load();
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       clearInterval(timer);
@@ -68,19 +56,18 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
 
   if (!song) return null;
 
-  // An old page (the first visit after a quiet time gets the old page while a new one is made)
-  // does not say "now" about a song that may have stopped.
-  const live = now - Date.parse(song.checkedAt) < LIVE_FOR_MS;
-  let status = text.lastNoTime;
-  if (song.playedAt) status = format(text.last, { time: ago(song.playedAt, now, locale) });
-  else if (live) status = song.playing ? text.now : text.paused;
+  let status = text.paused;
+  if (song.playing) status = text.now;
+  else if (song.playedAt) status = format(text.last, { time: ago(song.playedAt, locale) });
 
   return (
     <section aria-label={text.label} className="flex flex-col gap-3">
-      <h2 className="flex items-center gap-2 text-sm text-muted-foreground">
-        {song.playing && live ? (
-          <span aria-hidden className="size-2 rounded-full bg-success" />
-        ) : null}
+      {/* "3 minutes ago" can differ by a minute in the browser; the server's text stays until the next refresh. */}
+      <h2
+        className="flex items-center gap-2 text-sm text-muted-foreground"
+        suppressHydrationWarning
+      >
+        {song.playing ? <span aria-hidden className="size-2 rounded-full bg-success" /> : null}
         {status}
       </h2>
       <a

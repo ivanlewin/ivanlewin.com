@@ -14,7 +14,6 @@ const es: Messages = {
       label: "Mi Spotify",
       now: "Escuchando ahora en Spotify",
       last: "Lo último en Spotify, {time}",
-      lastNoTime: "Lo último en Spotify",
       paused: "En pausa en Spotify",
       open: "Abrir en Spotify",
     },
