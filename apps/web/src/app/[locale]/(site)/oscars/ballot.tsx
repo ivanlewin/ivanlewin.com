@@ -5,21 +5,28 @@ import { format } from "@/i18n/format";
 import { Button } from "@ivanlewin/ui/button";
 import { RotateCcw } from "@ivanlewin/ui/icons";
 
+import { BallotHeader } from "./ballot-header";
 import { CategoryCard } from "./category-card";
 import { CATEGORIES } from "./nominees";
-import { score } from "./picks";
+import { score, type Picks } from "./picks";
 import { SharePanel } from "./share-panel";
 import { usePicks } from "./use-picks";
 
-/** The ballot: your score, your progress, the share link, then one card per category. */
-export function Ballot() {
+/** One person's ballot: the score, the progress, the share link, then one card per category. */
+export function Ballot({ name, initial }: { name: string; initial: Picks }) {
   const text = useMessages().oscars;
-  const { picks, pick, clear, clearAll } = usePicks();
+  const { picks, failed, pick, clear, clearAll } = usePicks(name, initial);
   const filled = Object.keys(picks).length;
   const result = score(picks);
 
   return (
     <div className="flex flex-col gap-6">
+      <BallotHeader name={name} />
+      {failed ? (
+        <p role="alert" className="text-sm text-destructive">
+          {text.saveFailed}
+        </p>
+      ) : null}
       {result.picked > 0 ? (
         <dl className="grid grid-cols-3 gap-3 text-center">
           <Stat label={text.correct} value={result.correct} className="text-success" />
@@ -50,7 +57,7 @@ export function Ballot() {
         ) : null}
       </div>
 
-      {filled > 0 ? <SharePanel picks={picks} /> : null}
+      {filled > 0 ? <SharePanel name={name} picks={picks} /> : null}
 
       <div className="flex flex-col gap-4">
         {CATEGORIES.map((category) => (

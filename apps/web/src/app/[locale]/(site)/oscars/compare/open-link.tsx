@@ -5,8 +5,10 @@ import { useState, type FormEvent } from "react";
 
 import { localizedPath } from "@/i18n/config";
 import { useLocale, useMessages } from "@/i18n/client";
+import { LocaleLink } from "@/i18n/link";
 import { Button } from "@ivanlewin/ui/button";
 import { Input } from "@ivanlewin/ui/input";
+import { textLinkClass } from "@ivanlewin/ui/text-link";
 
 import { decodePicks } from "../picks";
 
@@ -58,5 +60,18 @@ export function OpenLink() {
       </div>
       {invalid ? <p className="text-sm text-destructive">{text.compare.invalid}</p> : null}
     </form>
+  );
+}
+
+/** With a link but no ballot opened in this browser: there are no picks of yours to show. */
+export function NoBallot() {
+  const text = useMessages().oscars;
+  return (
+    <p className="text-sm text-pretty text-muted-foreground">
+      {text.compare.noBallot}{" "}
+      <LocaleLink href="/oscars" className={textLinkClass}>
+        {text.openBallot}
+      </LocaleLink>
+    </p>
   );
 }

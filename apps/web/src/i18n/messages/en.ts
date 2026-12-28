@@ -95,7 +95,8 @@ const en = {
     title: "Oscars predictions",
     summary: "Pick the winners of the 98th Academy Awards and compare your picks with friends.",
     description:
-      "Pick a winner in each category of the 98th Academy Awards (March 2026). The winners are marked, so you see your score at once. Your picks stay in this browser.",
+      "Pick a winner in each category of the 98th Academy Awards (March 2026). The winners are marked, so you see your score at once. Your picks are saved on the server.",
+    saveFailed: "Your last change was not saved. Reload the page and try again.",
     compareLink: "Compare picks with a friend",
     picked: "{count} of {total} picked",
     reset: "Reset",
@@ -108,6 +109,12 @@ const en = {
     share: "Share your picks",
     shareHint: "A friend who opens the link sees their picks next to yours.",
     yourName: "Your name",
+    nameHint:
+      "Type your name to open your ballot. Use the same name each time. There is no password, so anyone who types your name can change your picks.",
+    nameInvalid: "Type a name of 1 to 40 characters.",
+    openBallot: "Open my ballot",
+    ballotOf: "{name}'s picks",
+    changeName: "Change name",
     copyLink: "Copy link",
     copied: "Copied",
     friend: "Friend",
@@ -119,6 +126,7 @@ const en = {
       paste: "Paste a share link from a friend to see their picks next to yours.",
       open: "Open",
       invalid: "This is not a share link.",
+      noBallot: "To see your picks next to your friend's, open your ballot first.",
     },
   },
   readinglist: {

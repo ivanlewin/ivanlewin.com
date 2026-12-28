@@ -24,9 +24,10 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   answers from a 2-minute cache; the page is built with the Buenos Aires airports
   (SABE, SAEZ, SADF, SADP, SADM) and keeps the codes in `?ids=`.
 - `/oscars` ("Oscars predictions", hidden: not in the header or on the home page): a ballot for the 98th Academy Awards. The nominees (`nominees.ts`) and the winners
-  (`winners.ts`) are fixed data; the picks stay in localStorage. A share link holds the picks as one
+  (`winners.ts`) are fixed data; the picks are in Postgres. A name opens its ballot (`/oscars?name=…`), with no password: table
+  `oscar_users` has the names, and `oscar_bets` has one row for each name, year and category. A share link holds the picks as one
   character per category (the nominee's position in base 36), so do not change the nominee order.
-  `/oscars/compare?name=…&votes=…` shows a friend's picks next to yours.
+  `/oscars/compare?name=…&votes=…` shows a friend's picks next to the last ballot opened in that browser.
 - `/readinglist` ("My reading list", hidden like `/oscars`): a list of books to read, in Postgres (table `books`). A book added by ISBN gets its details
   from Open Library's Books API, which the browser calls directly (`open-library.ts`).
 - The hidden pages have no sign-in (my choice, for now): anyone with the address can change

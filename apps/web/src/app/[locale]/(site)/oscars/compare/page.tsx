@@ -27,7 +27,7 @@ export default async function ComparePage({ params }: PageProps<"/[locale]/oscar
       breadcrumbs={[{ href: "/oscars", label: messages.oscars.title }]}
       title={messages.oscars.compare.title}
     >
-      {/* The friend's picks are in the link's query, which only the browser reads. */}
+      {/* The friend's picks are in the link's query, and your name is in this browser. */}
       <Suspense>
         <Comparison />
       </Suspense>

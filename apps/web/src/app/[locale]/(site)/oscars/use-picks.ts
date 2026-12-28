@@ -1,65 +1,67 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 
+import { addMissingPicks, clearPicks, savePick } from "./actions";
 import { cleanPicks, type Picks } from "./picks";
 
-// Your picks live in this browser's localStorage, under the old app's key. The server knows none,
-// so it renders an empty ballot and the browser fills it in after hydration.
+// One person's picks. They come from the server (Postgres); a change shows at once and is saved in
+// the background, one pick at a time. The client sends the saves in order.
 
-const STORAGE_KEY = "oscar-predictions-2026";
-const CHANGE_EVENT = "oscarpicks";
-const NONE: Picks = {};
+/** Where the picks were before they moved to the database, under the old app's key. */
+const OLD_STORAGE_KEY = "oscar-predictions-2026";
 
-let lastRaw: string | null = null;
-let lastPicks: Picks = NONE;
-
-/** The same object while the stored text is the same, as useSyncExternalStore requires. */
-function read(): Picks {
-  let raw: string | null = null;
+/** Picks that were in this browser's localStorage. They move to the first ballot opened here. */
+function oldPicks(): Picks {
   try {
-    raw = localStorage.getItem(STORAGE_KEY);
+    return cleanPicks(JSON.parse(localStorage.getItem(OLD_STORAGE_KEY) ?? "{}"));
   } catch {
-    return lastPicks;
+    return {};
   }
-  if (raw !== lastRaw) {
-    lastRaw = raw;
-    try {
-      lastPicks = raw === null ? NONE : cleanPicks(JSON.parse(raw));
-    } catch {
-      lastPicks = NONE;
+}
+
+function forgetOldPicks() {
+  try {
+    localStorage.removeItem(OLD_STORAGE_KEY);
+  } catch {
+    // Storage can be blocked; then there was nothing to move.
+  }
+}
+
+export function usePicks(name: string, initial: Picks) {
+  const [picks, setPicks] = useState(initial);
+  /** True when a save failed: the page then shows what the database does not have. */
+  const [failed, setFailed] = useState(false);
+
+  function save(next: Picks, action: Promise<void>) {
+    setPicks(next);
+    action.catch(() => setFailed(true));
+  }
+
+  // A pick in the database wins over an old one in this browser.
+  const moveOldPicks = useEffectEvent(() => {
+    const old = oldPicks();
+    const missing = Object.keys(old).filter((id) => picks[id] === undefined);
+    if (missing.length === 0) {
+      forgetOldPicks();
+      return;
     }
-  }
-  return lastPicks;
-}
+    setPicks({ ...old, ...picks });
+    addMissingPicks(name, old).then(
+      () => forgetOldPicks(),
+      () => setFailed(true),
+    );
+  });
+  // oxlint-disable-next-line react/set-state-in-effect -- localStorage is known only in the browser
+  useEffect(() => moveOldPicks(), []);
 
-function write(picks: Picks) {
-  try {
-    if (Object.keys(picks).length === 0) localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, JSON.stringify(picks));
-  } catch {
-    // Storage can be blocked; the picks then last until the page closes.
-    lastPicks = picks;
-  }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
-}
-
-function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGE_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGE_EVENT, onChange);
-  };
-}
-
-export function usePicks() {
-  const picks = useSyncExternalStore(subscribe, read, () => NONE);
   return {
     picks,
-    pick: (categoryId: string, nominee: string) => write({ ...read(), [categoryId]: nominee }),
+    failed,
+    pick: (categoryId: string, nominee: string) =>
+      save({ ...picks, [categoryId]: nominee }, savePick(name, categoryId, nominee)),
     clear: (categoryId: string) => {
-      const { [categoryId]: _removed, ...rest } = read();
-      write(rest);
+      const { [categoryId]: _removed, ...rest } = picks;
+      save(rest, savePick(name, categoryId, null));
     },
-    clearAll: () => write({}),
+    clearAll: () => save({}, clearPicks(name)),
   };
 }

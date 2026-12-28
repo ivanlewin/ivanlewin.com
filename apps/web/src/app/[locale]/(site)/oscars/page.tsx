@@ -8,6 +8,8 @@ import { getMessages } from "@/i18n/messages";
 import { textLinkClass } from "@ivanlewin/ui/text-link";
 
 import { Ballot } from "./ballot";
+import { NameForm } from "./name-form";
+import { getBallot } from "./store";
 
 export async function generateMetadata({
   params,
@@ -18,10 +20,12 @@ export async function generateMetadata({
   return { title: oscars.title, description: oscars.summary };
 }
 
-export default async function OscarsPage({ params }: PageProps<"/[locale]/oscars">) {
+/** /oscars asks for a name; /oscars?name=… opens that person's ballot. */
+export default async function OscarsPage({ params, searchParams }: PageProps<"/[locale]/oscars">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const messages = await getMessages(locale);
+  const typed = (await searchParams).name;
+  const [messages, ballot] = await Promise.all([getMessages(locale), getBallot(typed)]);
   const { oscars } = messages;
 
   return (
@@ -38,7 +42,12 @@ export default async function OscarsPage({ params }: PageProps<"/[locale]/oscars
         </>
       }
     >
-      <Ballot />
+      {ballot ? (
+        // A new name is a new ballot, with new state.
+        <Ballot key={ballot.key} name={ballot.name} initial={ballot.picks} />
+      ) : (
+        <NameForm invalid={typed !== undefined} />
+      )}
     </ToolPage>
   );
 }

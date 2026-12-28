@@ -97,7 +97,8 @@ const es: Messages = {
     title: "Predicciones de los Óscar",
     summary: "Elegí los ganadores de los 98.º Premios Óscar y compará tus elecciones con amigos.",
     description:
-      "Elegí un ganador en cada categoría de los 98.º Premios Óscar (marzo de 2026). Los ganadores están marcados, así que ves tu puntaje al instante. Tus elecciones quedan en este navegador.",
+      "Elegí un ganador en cada categoría de los 98.º Premios Óscar (marzo de 2026). Los ganadores están marcados, así que ves tu puntaje al instante. Tus elecciones se guardan en el servidor.",
+    saveFailed: "Tu último cambio no se guardó. Recargá la página y probá de nuevo.",
     compareLink: "Comparar con un amigo",
     picked: "{count} de {total} elegidas",
     reset: "Reiniciar",
@@ -110,6 +111,12 @@ const es: Messages = {
     share: "Compartí tus elecciones",
     shareHint: "Un amigo que abra el link ve sus elecciones al lado de las tuyas.",
     yourName: "Tu nombre",
+    nameHint:
+      "Escribí tu nombre para abrir tu boleta. Usá siempre el mismo nombre. No hay contraseña, así que cualquiera que escriba tu nombre puede cambiar tus elecciones.",
+    nameInvalid: "Escribí un nombre de 1 a 40 caracteres.",
+    openBallot: "Abrir mi boleta",
+    ballotOf: "Elecciones de {name}",
+    changeName: "Cambiar nombre",
     copyLink: "Copiar link",
     copied: "Copiado",
     friend: "Amigo",
@@ -121,6 +128,7 @@ const es: Messages = {
       paste: "Pegá el link de un amigo para ver sus elecciones al lado de las tuyas.",
       open: "Abrir",
       invalid: "Esto no es un link para compartir.",
+      noBallot: "Para ver tus elecciones al lado de las de tu amigo, primero abrí tu boleta.",
     },
   },
   readinglist: {
