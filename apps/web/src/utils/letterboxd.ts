@@ -1,10 +1,11 @@
 import "server-only";
 
 // My last film on Letterboxd. Letterboxd has no public API, but each profile has an RSS feed of its
-// latest diary entries, newest first. The page keeps the feed for an hour: films change slowly.
+// latest diary entries, newest first. The feed is kept for a minute, as long as the home page, so
+// a film I log shows on the next rebuild of the page.
 
 const FEED = "https://letterboxd.com/ivanlewin/rss/";
-const KEEP_FOR_SECONDS = 3600;
+const KEEP_FOR_SECONDS = 60;
 
 /** The film that the home page shows. */
 export type Film = {
