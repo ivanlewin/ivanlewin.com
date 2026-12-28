@@ -118,6 +118,14 @@ export const Search = outline(
 
 export const X = outline(<path d="M18 6 6 18M6 6l12 12" />, "X");
 
+export const Eye = outline(
+  <>
+    <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
+    <circle cx="12" cy="12" r="3" />
+  </>,
+  "Eye",
+);
+
 export const Copy = outline(
   <>
     <rect width="14" height="14" x="8" y="8" rx="2" />

@@ -4,6 +4,8 @@ import { Breadcrumbs } from "@ivanlewin/ui/breadcrumbs";
 
 import { DownloadMenu } from "./download-menu";
 import { resumeFileName, type Resume } from "./resume-data";
+import { renderResumeMarkdown } from "./resume-markdown";
+import { renderResumeText } from "./resume-text";
 
 // The row above the resume: the way back home and the files. Printed, it is hidden.
 export function ResumeToolbar({
@@ -28,22 +30,24 @@ export function ResumeToolbar({
       />
       <div className="flex items-center gap-1">
         <DownloadMenu
-          label={resume.nav.download}
+          nav={resume.nav}
           formats={[
             {
-              href: localizedPath("/resume/pdf", locale),
               label: resume.nav.formats.pdf,
+              href: localizedPath("/resume/pdf", locale),
               fileName: resumeFileName(resume, "pdf"),
             },
             {
-              href: localizedPath("/resume/markdown", locale),
               label: resume.nav.formats.markdown,
+              href: localizedPath("/resume/markdown", locale),
               fileName: resumeFileName(resume, "md"),
+              text: renderResumeMarkdown(resume),
             },
             {
-              href: localizedPath("/resume/text", locale),
               label: resume.nav.formats.text,
+              href: localizedPath("/resume/text", locale),
               fileName: resumeFileName(resume, "txt"),
+              text: renderResumeText(resume, locale),
             },
           ]}
         />

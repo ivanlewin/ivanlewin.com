@@ -70,6 +70,23 @@ export function MenuLinkItem({
   );
 }
 
+/** Items that belong together, such as the actions on one file. Label it with `MenuGroupLabel`. */
+export const MenuGroup = MenuPrimitive.Group;
+
+/** A group's label: sentence case, never uppercase. */
+export function MenuGroupLabel({
+  className,
+  ...props
+}: Omit<ComponentProps<typeof MenuPrimitive.GroupLabel>, "className"> & { className?: string }) {
+  return (
+    <MenuPrimitive.GroupLabel
+      data-slot="menu-group-label"
+      className={cn("px-3 py-1.5 text-sm font-medium", className)}
+      {...props}
+    />
+  );
+}
+
 export function MenuSeparator({
   className,
   ...props
