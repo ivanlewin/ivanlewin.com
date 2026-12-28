@@ -135,7 +135,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       },
       {
         role: "Web Developer",
-        company: "Brio Team",
+        company: "BRIO",
         companyUrl: "https://brio.team/",
         period: "May 2021 - Oct 2023",
         bullets: [
@@ -222,7 +222,7 @@ export const resumes: Record<ResumeLanguage, Resume> = {
       },
       {
         role: "Desarrollador web",
-        company: "Brio Team",
+        company: "BRIO",
         companyUrl: "https://brio.team/",
         period: "May 2021 - Oct 2023",
         bullets: [
