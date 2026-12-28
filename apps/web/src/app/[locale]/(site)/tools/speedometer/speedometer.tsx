@@ -13,7 +13,7 @@ const PERMISSION_DENIED = 1;
 
 /** Watches the device's position and shows its speed. GPS reports no speed until it moves. */
 export function Speedometer() {
-  const { speedometer: text } = useMessages().experiments;
+  const text = useMessages().speedometer;
   const [reading, setReading] = useState<Reading>({ status: "waiting" });
 
   useEffect(() => {

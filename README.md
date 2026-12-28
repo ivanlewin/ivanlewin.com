@@ -5,7 +5,7 @@ Compiler, Tailwind CSS 4 and Base UI.
 
 | Folder            | What it is                                                   | Vercel project | URL                                                          |
 | ----------------- | ------------------------------------------------------------ | -------------- | ------------------------------------------------------------ |
-| `apps/web`        | My site: resume, tools, recipes, bus map, METAR, experiments | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                       |
+| `apps/web`        | My site: resume, tools, recipes, bus map, METAR, Oscars      | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                       |
 | `apps/colectivos` | The bus map's data pipeline (Python)                         |                | [ivanlewin.com/colectivos](https://ivanlewin.com/colectivos) |
 | `packages/ui`     | The design system (`@ivanlewin/ui`)                          |                |                                                              |
 | `packages/config` | Shared tsconfig files (`@ivanlewin/config`)                  |                |                                                              |
@@ -32,8 +32,8 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 - The recipes (`/recetas`) and the bus map (`/colectivos`) are pages of `apps/web`. The map's data
   comes from the Python pipeline in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
 - The resume (`/resume`) is a page of `apps/web` too, with PDF, Markdown and plain text versions.
-- The experiments (`/experiments`), the METAR page (`/metar`) and the Oscars ballot (`/oscars`) are
-  pages of `apps/web`, like the tools.
+- The tools (`/tools`, with the old experiments such as the speedometer), the METAR page (`/metar`)
+  and the Oscars ballot (`/oscars`) are pages of `apps/web`.
 - The old subdomains `recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.` and
   `oscars.ivanlewin.com`
-  redirect to those pages.
+  redirect to those pages, and so do the old `/experiments` paths.

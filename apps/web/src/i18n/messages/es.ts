@@ -14,7 +14,6 @@ const es: Messages = {
     recetas: "Recetas",
     colectivos: "Colectivos",
     resume: "Currículum",
-    experiments: "Experimentos",
     metar: "METAR",
     oscars: "Oscars",
   },
@@ -48,18 +47,14 @@ const es: Messages = {
     description:
       "Herramientas chicas que hice para resolver una tarea cada una. Hacer la tarea a mano habría sido más rápido, claro.",
   },
-  experiments: {
-    title: "Experimentos",
-    description: "Cosas chicas que pruebo, para ver cómo funcionan.",
-    speedometer: {
-      title: "Velocímetro",
-      summary: "Tu velocidad según el GPS del teléfono, en km/h.",
-      unit: "km/h",
-      waiting: "Esperando tu ubicación",
-      unsupported: "Este navegador no puede compartir tu ubicación.",
-      denied: "El acceso a la ubicación está desactivado. Activalo para ver tu velocidad.",
-      unavailable: "Tu ubicación no está disponible ahora.",
-    },
+  speedometer: {
+    title: "Velocímetro",
+    summary: "Tu velocidad según el GPS del teléfono, en km/h.",
+    unit: "km/h",
+    waiting: "Esperando tu ubicación",
+    unsupported: "Este navegador no puede compartir tu ubicación.",
+    denied: "El acceso a la ubicación está desactivado. Activalo para ver tu velocidad.",
+    unavailable: "Tu ubicación no está disponible ahora.",
   },
   metar: {
     title: "METAR",

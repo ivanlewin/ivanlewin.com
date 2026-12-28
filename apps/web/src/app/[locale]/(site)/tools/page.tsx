@@ -25,6 +25,11 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
       title: messages.otp.title,
       summary: messages.otp.summary,
     },
+    {
+      href: "/tools/speedometer",
+      title: messages.speedometer.title,
+      summary: messages.speedometer.summary,
+    },
   ];
 
   return (

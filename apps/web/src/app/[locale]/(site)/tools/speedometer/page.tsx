@@ -9,29 +9,29 @@ import { Speedometer } from "./speedometer";
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/experiments/speedometer">): Promise<Metadata> {
+}: PageProps<"/[locale]/tools/speedometer">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const { experiments } = await getMessages(locale);
-  return { title: experiments.speedometer.title, description: experiments.speedometer.summary };
+  const { speedometer } = await getMessages(locale);
+  return { title: speedometer.title, description: speedometer.summary };
 }
 
 export default async function SpeedometerPage({
   params,
-}: PageProps<"/[locale]/experiments/speedometer">) {
+}: PageProps<"/[locale]/tools/speedometer">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const messages = await getMessages(locale);
-  const { experiments } = messages;
+  const { speedometer } = messages;
 
   return (
     <ToolPage
       breadcrumbs={[
         { href: "/", label: messages.nav.home },
-        { href: "/experiments", label: experiments.title },
+        { href: "/tools", label: messages.tools.title },
       ]}
-      title={experiments.speedometer.title}
-      description={<p>{experiments.speedometer.summary}</p>}
+      title={speedometer.title}
+      description={<p>{speedometer.summary}</p>}
     >
       <Speedometer />
     </ToolPage>

@@ -38,12 +38,15 @@ const config: NextConfig = {
     { source: "/resume/en/:path+", destination: "/resume/:path+", permanent: true },
     { source: "/resume/es", destination: "/es/resume", permanent: true },
     { source: "/resume/es/:path+", destination: "/es/resume/:path+", permanent: true },
-    // The experiments were their own project, at experiments.ivanlewin.com.
+    // The experiments were their own project, at experiments.ivanlewin.com, then the /experiments
+    // pages of this site. They are tools now.
     ...moved("experiments.ivanlewin.com", [
-      ["/", "/experiments"],
-      ["/experiments/:path*", "/experiments/:path*"],
-      ["/:path+", "/experiments/:path+"],
+      ["/", "/tools"],
+      ["/experiments/:path*", "/tools/:path*"],
+      ["/:path+", "/tools/:path+"],
     ]),
+    { source: "/experiments/:path*", destination: "/tools/:path*", permanent: true },
+    { source: "/es/experiments/:path*", destination: "/es/tools/:path*", permanent: true },
     // The METAR page was its own project, at metar.ivanlewin.com.
     ...moved("metar.ivanlewin.com", [
       ["/", "/metar"],

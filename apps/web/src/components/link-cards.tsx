@@ -1,7 +1,7 @@
 import { LocaleLink } from "@/i18n/link";
 import { ArrowRight } from "@ivanlewin/ui/icons";
 
-/** A list of pages, one card each, as on /tools and /experiments. The whole card is the link. */
+/** A list of pages, one card each, as on /tools. The whole card is the link. */
 export function LinkCards({
   items,
 }: {
