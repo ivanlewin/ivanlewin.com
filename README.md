@@ -3,13 +3,12 @@
 The monorepo of my personal projects. pnpm workspaces and turbo; Next.js 16, React 19 with the React
 Compiler, Tailwind CSS 4 and Base UI.
 
-| Folder             | What it is                                  | Vercel project | URL                                                            |
-| ------------------ | ------------------------------------------- | -------------- | -------------------------------------------------------------- |
-| `apps/web`         | My site, resume, recipes and bus map        | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                         |
-| `apps/experiments` | Small experiments                           | experiments    | [ivanlewin.com/experiments](https://ivanlewin.com/experiments) |
-| `apps/colectivos`  | The bus map's data pipeline (Python)        |                | [ivanlewin.com/colectivos](https://ivanlewin.com/colectivos)   |
-| `packages/ui`      | The design system (`@ivanlewin/ui`)         |                |                                                                |
-| `packages/config`  | Shared tsconfig files (`@ivanlewin/config`) |                |                                                                |
+| Folder            | What it is                                            | Vercel project | URL                                                          |
+| ----------------- | ----------------------------------------------------- | -------------- | ------------------------------------------------------------ |
+| `apps/web`        | My site: resume, tools, recipes, bus map, experiments | ivanlewin.com  | [ivanlewin.com](https://ivanlewin.com)                       |
+| `apps/colectivos` | The bus map's data pipeline (Python)                  |                | [ivanlewin.com/colectivos](https://ivanlewin.com/colectivos) |
+| `packages/ui`     | The design system (`@ivanlewin/ui`)                   |                |                                                              |
+| `packages/config` | Shared tsconfig files (`@ivanlewin/config`)           |                |                                                              |
 
 Each app has its own README. The design system's rules are in `packages/ui/DESIGN.md`.
 
@@ -19,8 +18,8 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 
 | Command          | What it does                                     |
 | ---------------- | ------------------------------------------------ |
-| `pnpm dev`       | Starts every app's dev server.                   |
-| `pnpm build`     | Builds every app.                                |
+| `pnpm dev`       | Starts the site's dev server (localhost:3000).   |
+| `pnpm build`     | Builds the site.                                 |
 | `pnpm typecheck` | Type-checks every package.                       |
 | `pnpm lint`      | Runs oxlint (`pnpm lint:fix` applies the fixes). |
 | `pnpm fmt`       | Formats with oxfmt.                              |
@@ -33,4 +32,6 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 - The recipes (`/recetas`) and the bus map (`/colectivos`) are pages of `apps/web`. The map's data
   comes from the Python pipeline in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
 - The resume (`/resume`) is a page of `apps/web` too, with PDF, Markdown and plain text versions.
-- The old subdomains `recetas.`, `colectivos.` and `resume.ivanlewin.com` redirect to those pages.
+- The experiments (`/experiments`) are pages of `apps/web`, like the tools.
+- The old subdomains `recetas.`, `colectivos.`, `resume.` and `experiments.ivanlewin.com` redirect to
+  those pages.

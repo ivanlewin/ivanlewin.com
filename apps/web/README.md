@@ -2,9 +2,8 @@
 
 [ivanlewin.com](https://ivanlewin.com) (Vercel project `ivanlewin.com`, root directory `apps/web`).
 
-English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The site also rewrites
-`/experiments/*` to apps/experiments, and redirects the old `recetas.`, `colectivos.` and `resume.`
-subdomains and the old `/resume/en` and `/resume/es` paths to their pages (`next.config.ts`).
+English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The site redirects the old
+`recetas.`, `colectivos.`, `resume.` and `experiments.` subdomains and the old `/resume/en` and `/resume/es` paths to their pages (`next.config.ts`).
 
 - `src/app/[locale]/(site)/`: the pages that scroll, with the footer. `(app)/`: the full-screen
   apps (the bus map). `src/app/api/`: the cron and proxy route handlers.
@@ -15,6 +14,8 @@ subdomains and the old `/resume/en` and `/resume/es` paths to their pages (`next
 - `/resume`: my resume. One data file (`resume-data.ts`) makes the page, the PDF (`/resume/pdf`,
   react-pdf, with the font in `assets/resume/`), the Markdown (`/resume/markdown`) and the plain text
   (`/resume/text`).
+- `/experiments`: small experiments, such as the GPS speedometer. To add one, create
+  `experiments/<name>/page.tsx` and add a card to `experiments/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
-- `src/components/`: the site's own components (header, footer, page frame).
+- `src/components/`: the site's own components (header, footer, page frame, link cards).
 - `pnpm --filter web texture`: rebuilds the paper textures (`scripts/texture.py`) and prints their tones.

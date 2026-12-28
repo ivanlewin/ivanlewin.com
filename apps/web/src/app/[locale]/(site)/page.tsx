@@ -5,7 +5,7 @@ import { buttonVariants } from "@ivanlewin/ui/button";
 import { ArrowRight } from "@ivanlewin/ui/icons";
 import { notFound } from "next/navigation";
 
-const LINKS = ["resume", "tools", "recetas", "colectivos"] as const;
+const LINKS = ["resume", "tools", "recetas", "colectivos", "experiments"] as const;
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;

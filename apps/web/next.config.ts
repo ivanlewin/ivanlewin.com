@@ -38,17 +38,15 @@ const config: NextConfig = {
     { source: "/resume/en/:path+", destination: "/resume/:path+", permanent: true },
     { source: "/resume/es", destination: "/es/resume", permanent: true },
     { source: "/resume/es/:path+", destination: "/es/resume/:path+", permanent: true },
+    // The experiments were their own project, at experiments.ivanlewin.com.
+    ...moved("experiments.ivanlewin.com", [
+      ["/", "/experiments"],
+      ["/experiments/:path*", "/experiments/:path*"],
+      ["/:path+", "/experiments/:path+"],
+    ]),
     // The Spanish word, an address I hand out.
     { source: "/curriculum", destination: "/es/resume", permanent: false },
     { source: "/curriculum/:path+", destination: "/es/resume/:path+", permanent: false },
-  ],
-  // apps/experiments, served under this domain. The proxy (src/proxy.ts) skips these paths.
-  rewrites: () => [
-    { source: "/experiments", destination: "https://experiments.ivanlewin.com/experiments" },
-    {
-      source: "/experiments/:path+",
-      destination: "https://experiments.ivanlewin.com/experiments/:path+",
-    },
   ],
 };
 

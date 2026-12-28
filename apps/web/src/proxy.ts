@@ -38,7 +38,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Not API routes, Next's own files, files with an extension, or apps/experiments, which
-  // next.config.ts rewrites to its own project.
-  matcher: ["/((?!api|_next|experiments|.*\\..*).*)"],
+  // Not API routes, Next's own files, or files with an extension.
+  matcher: ["/((?!api|_next|.*\\..*).*)"],
 };

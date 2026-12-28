@@ -12,6 +12,7 @@ const en = {
     recetas: "Recipes",
     colectivos: "Colectivos",
     resume: "Resume",
+    experiments: "Experiments",
   },
   footer: {
     connect: "Connect with me",
@@ -34,6 +35,19 @@ const en = {
     title: "Tools",
     description:
       "Small tools I made to solve one task each. Doing the task by hand would have been faster, of course.",
+  },
+  experiments: {
+    title: "Experiments",
+    description: "Small things I try out, to see how they work.",
+    speedometer: {
+      title: "Speedometer",
+      summary: "Your speed from the phone's GPS, in km/h.",
+      unit: "km/h",
+      waiting: "Waiting for your location",
+      unsupported: "This browser can't share your location.",
+      denied: "Location access is off. Allow it to see your speed.",
+      unavailable: "Your location is not available now.",
+    },
   },
   recetas: {
     title: "Recipes",
