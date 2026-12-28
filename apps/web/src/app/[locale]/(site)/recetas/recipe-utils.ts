@@ -23,6 +23,20 @@ export function ingredientAmount(ingredient: Ingredient, scale: number, units: U
   return `${formatQuantity(measurement.quantity * scale)}${measurement.unit ? ` ${measurement.unit}` : ""}`;
 }
 
-export function recipeText(recipe: Recipe, scale: number, units: Units) {
-  return `${recipe.title}\n${formatQuantity(recipe.servings * scale)} ${recipe.yieldUnit}\n\nPREP\n${recipe.prep.join("\n")}\n\nINGREDIENTS\n${recipe.ingredients.map((i) => `${ingredientAmount(i, scale, units)} ${i.name}`).join("\n")}\n\nMETHOD\n${recipe.steps.map((step, i) => `${i + 1}. ${step.label}`).join("\n")}\n\nSource: ${recipe.source}`;
+/** The headings of the copied recipe, in the page's language. */
+export type RecipeTextLabels = {
+  prep: string;
+  ingredients: string;
+  method: string;
+  source: string;
+};
+
+export function recipeText(recipe: Recipe, scale: number, units: Units, labels: RecipeTextLabels) {
+  return [
+    `${recipe.title}\n${formatQuantity(recipe.servings * scale)} ${recipe.yieldUnit}`,
+    `${labels.prep.toUpperCase()}\n${recipe.prep.join("\n")}`,
+    `${labels.ingredients.toUpperCase()}\n${recipe.ingredients.map((i) => `${ingredientAmount(i, scale, units)} ${i.name}`).join("\n")}`,
+    `${labels.method.toUpperCase()}\n${recipe.steps.map((step, i) => `${i + 1}. ${step.label}`).join("\n")}`,
+    `${labels.source}: ${recipe.source}`,
+  ].join("\n\n");
 }

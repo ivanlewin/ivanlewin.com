@@ -203,6 +203,9 @@ const es: Messages = {
     cooking:
       "Modo cocina: el texto es más grande y la pantalla muestra solo la tabla. Tocá Esc para salir.",
     prep: "Antes",
+    ingredients: "Ingredientes",
+    method: "Preparación",
+    sourceLabel: "Fuente",
     tableLabel: "Tabla de la receta. Deslizá hacia el costado para ver todos los pasos.",
     tableCaption:
       "{title}: los ingredientes en filas, los pasos de izquierda a derecha. Tocá un ingrediente o un paso para marcarlo.",

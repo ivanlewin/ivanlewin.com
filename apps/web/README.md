@@ -11,7 +11,9 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
 - `/recetas`: the recipe library. Recipes are JSON documents in Neon Postgres (`DATABASE_URL`, see
   `.env.example`); `pnpm --filter web db:seed` loads `data/recipes.json`. The pages are built ahead
   and rebuilt at most once an hour, so a change in the database shows within an hour (or at once,
-  with a redeploy).
+  with a redeploy). Each recipe is written in English, with its Spanish words in `translations.es`
+  (one entry per ingredient, step and prep line, in the same order); `recetas/localize.ts` picks
+  the page's language and translates the unit names.
 - `/colectivos`: the bus map (MapLibre), in Spanish in both locales. Its data in
   `public/colectivos/data/` comes from the pipeline in `apps/colectivos`.
 - `/resume`: my resume. One data file (`resume-data.ts`) makes the page, the PDF (`/resume/pdf`,

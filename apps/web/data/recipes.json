@@ -134,7 +134,43 @@
     "yieldUnit": "servings",
     "yieldNote": "1 loaf",
     "author": "Sarah Fennel",
-    "source": "https://bromabakery.com/pumpkin-bread/"
+    "source": "https://bromabakery.com/pumpkin-bread/",
+    "translations": {
+      "es": {
+        "title": "Budín de calabaza",
+        "summary": "Un budín de calabaza suave y especiado. Un bowl, un batidor y un poco de paciencia mientras se enfría.",
+        "tags": ["Pastelería", "Calabaza"],
+        "yieldUnit": "porciones",
+        "yieldNote": "1 budín",
+        "prep": [
+          "Precalentar el horno a 175 °C / 350 °F",
+          "Forrar un molde de budín con papel manteca en todos los lados"
+        ],
+        "ingredients": [
+          "harina común",
+          "azúcar",
+          "bicarbonato de sodio",
+          "polvo de hornear",
+          "sal",
+          "canela molida",
+          "jengibre molido",
+          "nuez moscada molida",
+          "clavo de olor molido",
+          "puré de calabaza",
+          "huevos grandes, a temperatura ambiente",
+          "aceite neutro",
+          "leche",
+          "extracto de vainilla"
+        ],
+        "steps": [
+          "Batir los secos y las especias",
+          "Sumar los húmedos, batir hasta que no se vea harina",
+          "Volcar en el molde, hornear a 175 °C / 350 °F, 30 min",
+          "Tapar con papel aluminio, hornear 20 min más",
+          "Dejar enfriar por completo antes de servir"
+        ]
+      }
+    }
   },
   {
     "title": "Cheese and Onion Scones",
@@ -220,6 +256,31 @@
     "yieldUnit": "scones",
     "yieldNote": null,
     "author": "Apply To Face Blog",
-    "source": "https://applytofaceblog.com/cheese-and-onion-scones/"
+    "source": "https://applytofaceblog.com/cheese-and-onion-scones/",
+    "translations": {
+      "es": {
+        "title": "Scones de queso y cebolla de verdeo",
+        "summary": "Scones mantecosos con cheddar fuerte y cebolla de verdeo, pintados con huevo y horneados hasta que se doran.",
+        "tags": ["Pastelería", "Queso"],
+        "yieldUnit": "scones",
+        "prep": ["Precalentar el horno a 200 °C / 400 °F (gas, marca 6)"],
+        "ingredients": [
+          "harina leudante",
+          "sal",
+          "manteca sin sal, fría",
+          "cheddar estacionado",
+          "cebollas de verdeo medianas, en rodajas",
+          "leche",
+          "huevo batido (para pintar)"
+        ],
+        "steps": [
+          "Integrar la manteca hasta tener migas finas",
+          "Sumar el queso, la cebolla y la leche",
+          "Formar un disco de 3,5 cm, cortar círculos de 6 cm",
+          "Batir el huevo",
+          "Pintar con huevo, hornear a 200 °C / 400 °F, 15 min"
+        ]
+      }
+    }
   }
 ]

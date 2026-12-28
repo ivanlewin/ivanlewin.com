@@ -32,7 +32,7 @@ export default async function RecetasPage({ params }: PageProps<"/[locale]/recet
       title={messages.recetas.title}
       description={<p>{messages.recetas.description}</p>}
     >
-      <Library recipes={await getRecipes()} />
+      <Library recipes={await getRecipes(locale)} />
     </ToolPage>
   );
 }

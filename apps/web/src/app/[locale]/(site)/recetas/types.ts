@@ -12,6 +12,20 @@ export type RecipeStep = {
   column: number;
 };
 
+/** A recipe's words in another language. Each list is in the same order as in the recipe. */
+export type RecipeText = {
+  title: string;
+  summary: string;
+  tags: string[];
+  yieldUnit: string;
+  yieldNote?: string;
+  prep: string[];
+  /** The ingredient names. */
+  ingredients: string[];
+  /** The step labels. */
+  steps: string[];
+};
+
 export type Recipe = {
   id: string;
   title: string;
@@ -26,4 +40,6 @@ export type Recipe = {
   prep: string[];
   ingredients: Ingredient[];
   steps: RecipeStep[];
+  /** The recipe is written in English; this has its words in the other languages. */
+  translations?: { es?: RecipeText };
 };

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { isLocale } from "@/i18n/config";
 
-import { getRecipe, getRecipes } from "../recipes";
+import { getRecipe, getRecipeIds } from "../recipes";
 import { RecipeView } from "./recipe-view";
 
 // Built ahead, one page per recipe, and rebuilt at most once an hour (as the library is). A recipe
@@ -11,13 +11,15 @@ import { RecipeView } from "./recipe-view";
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  return (await getRecipes()).map((recipe) => ({ id: recipe.id }));
+  return (await getRecipeIds()).map((id) => ({ id }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/recetas/[id]">): Promise<Metadata> {
-  const recipe = await getRecipe((await params).id);
+  const { locale, id } = await params;
+  if (!isLocale(locale)) return {};
+  const recipe = await getRecipe(id, locale);
   if (!recipe) return {};
   return { title: recipe.title, description: recipe.summary };
 }
@@ -25,7 +27,7 @@ export async function generateMetadata({
 export default async function RecipePage({ params }: PageProps<"/[locale]/recetas/[id]">) {
   const { locale, id } = await params;
   if (!isLocale(locale)) notFound();
-  const recipe = await getRecipe(id);
+  const recipe = await getRecipe(id, locale);
   if (!recipe) notFound();
 
   // Structured data, so search engines can show the recipe as a recipe.
@@ -33,6 +35,7 @@ export default async function RecipePage({ params }: PageProps<"/[locale]/receta
     "@context": "https://schema.org",
     "@type": "Recipe",
     name: recipe.title,
+    inLanguage: locale,
     description: recipe.summary,
     author: { "@type": "Person", name: recipe.author },
     recipeYield: `${recipe.servings} ${recipe.yieldUnit}`,

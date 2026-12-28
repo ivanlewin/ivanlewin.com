@@ -199,6 +199,9 @@ const en = {
     stopCooking: "Stop cooking",
     cooking: "Cooking mode: bigger text, and the screen shows only the table. Press Esc to stop.",
     prep: "Prep",
+    ingredients: "Ingredients",
+    method: "Method",
+    sourceLabel: "Source",
     tableLabel: "Recipe table. Scroll sideways to see all the steps.",
     tableCaption:
       "{title}: ingredients in rows, steps from left to right. Select an ingredient or a step to check it off.",

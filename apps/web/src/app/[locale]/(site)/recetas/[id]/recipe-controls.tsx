@@ -44,7 +44,14 @@ export function RecipeControls({
 
   async function copyRecipe() {
     try {
-      await navigator.clipboard.writeText(recipeText(recipe, scale, units));
+      await navigator.clipboard.writeText(
+        recipeText(recipe, scale, units, {
+          prep: t.prep,
+          ingredients: t.ingredients,
+          method: t.method,
+          source: t.sourceLabel,
+        }),
+      );
       setCopy("copied");
     } catch {
       setCopy("failed");
