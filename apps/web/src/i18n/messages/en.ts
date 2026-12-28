@@ -6,6 +6,13 @@ const en = {
   home: {
     role: "Developer at {company}",
     resume: "My work, my stack and my languages. Also as a PDF, Markdown or plain text.",
+    song: {
+      label: "My Spotify",
+      now: "Listening now on Spotify",
+      last: "Last played on Spotify {time}",
+      paused: "Paused on Spotify",
+      open: "Open in Spotify",
+    },
   },
   nav: {
     menu: "Pages",

@@ -8,6 +8,13 @@ const es: Messages = {
   home: {
     role: "Desarrollador en {company}",
     resume: "Mi trabajo, mis herramientas y mis idiomas. También en PDF, Markdown o texto plano.",
+    song: {
+      label: "Mi Spotify",
+      now: "Escuchando ahora en Spotify",
+      last: "Lo último en Spotify, {time}",
+      paused: "En pausa en Spotify",
+      open: "Abrir en Spotify",
+    },
   },
   nav: {
     menu: "Páginas",

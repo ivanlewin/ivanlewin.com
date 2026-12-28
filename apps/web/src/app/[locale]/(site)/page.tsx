@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { CompanyLogo } from "@/components/company-logo";
 import { LinkCards } from "@/components/link-cards";
+import { NowPlaying } from "@/components/now-playing";
 import { SITE_PAGES, type SitePage } from "@/components/site-pages";
 import { ToolPage } from "@/components/tool-page";
 import { formatRich } from "@/i18n/format";
@@ -48,6 +49,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           summary: summary[page],
         }))}
       />
+      <NowPlaying />
     </ToolPage>
   );
 }
