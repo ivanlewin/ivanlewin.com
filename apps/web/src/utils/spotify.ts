@@ -11,12 +11,8 @@ import { databaseUrl, spotifyClient } from "@/config/server";
 
 const API = "https://api.spotify.com/v1";
 
-// Spotify's own answers are never cached (`cache: "no-store"`). `getSong` shares one answer for a
-// few seconds on this server instance, so a burst of visits or open tabs asks Spotify once, not
-// once each (Spotify limits the calls per app). The song is at most that old.
-
-/** How long one answer from Spotify serves the requests on this instance. */
-const SHARE_FOR_MS = 5000;
+// The requests set no `cache` option, so a page that shows the song can still be prerendered and
+// rebuilt on its own schedule (`revalidate`). `cache: "no-store"` would render it on each request.
 
 /** The song that the home page shows. */
 export type Song = {
@@ -58,7 +54,6 @@ async function accessToken(): Promise<string> {
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refreshToken }),
-    cache: "no-store",
   });
   if (!response.ok) throw new Error(`Spotify token: HTTP ${response.status}`);
   const body = (await response.json()) as {
@@ -77,7 +72,6 @@ async function accessToken(): Promise<string> {
 async function get<T>(path: string): Promise<T | null> {
   const response = await fetch(`${API}${path}`, {
     headers: { Authorization: `Bearer ${await accessToken()}` },
-    cache: "no-store",
   });
   // 204: nothing plays now.
   if (response.status === 204) return null;
@@ -100,22 +94,8 @@ function toSong(track: ApiTrack, playing: boolean, playedAt: string | null): Son
   };
 }
 
-/** The last call to Spotify on this instance, while it runs or for `SHARE_FOR_MS` after. */
-let shared: { since: number; song: Promise<Song | null> } | null = null;
-
 /** The song that plays now, else the last one played. Null when Spotify has neither. */
-export function getSong(): Promise<Song | null> {
-  if (shared && Date.now() - shared.since < SHARE_FOR_MS) return shared.song;
-  const call = { since: Date.now(), song: askSpotify() };
-  // A failed call is not shared: the next request asks again.
-  call.song.catch(() => {
-    if (shared === call) shared = null;
-  });
-  shared = call;
-  return call.song;
-}
-
-async function askSpotify(): Promise<Song | null> {
+export async function getSong(): Promise<Song | null> {
   const now = await get<{ is_playing: boolean; item: ApiTrack | { type: string } | null }>(
     "/me/player/currently-playing",
   );

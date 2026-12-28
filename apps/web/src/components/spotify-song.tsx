@@ -1,27 +1,18 @@
-import { connection } from "next/server";
-import { Suspense } from "react";
+import { unstable_rethrow } from "next/navigation";
 
 import { getSong } from "@/utils/spotify";
 
-import { NowPlaying, SongPlaceholder } from "./now-playing";
+import { NowPlaying } from "./now-playing";
 
 /**
- * My Spotify song, from the server. The page goes out at once with a placeholder of the same size,
- * and the song streams into the same response when Spotify answers. So the page never waits for
- * Spotify, and the first song is the current one, with no older copy to replace. The browser then
- * keeps it up to date (now-playing.tsx).
+ * My Spotify song, in the page's HTML: the tile is there at first paint, without a layout shift.
+ * The page that shows it sets how old the song can be (`revalidate`); the browser then asks for a
+ * newer one.
  */
-export function SpotifySong() {
-  return (
-    <Suspense fallback={<SongPlaceholder />}>
-      <SongOfThisRequest />
-    </Suspense>
-  );
-}
-
-async function SongOfThisRequest() {
-  await connection();
+export async function SpotifySong() {
   const song = await getSong().catch((error: unknown) => {
+    // Next's own signals (such as "render this on each request") must pass through.
+    unstable_rethrow(error);
     // Without Spotify the page shows no song, and the browser tries again.
     console.error(error);
     return null;

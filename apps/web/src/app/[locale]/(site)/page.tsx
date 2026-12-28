@@ -10,6 +10,12 @@ import { isLocale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
+/**
+ * The page is built with my Spotify song in it, so the song's tile is there at first paint, and
+ * rebuilt at most once a minute. The browser then asks for a newer song (spotify-song.tsx).
+ */
+export const revalidate = 60;
+
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

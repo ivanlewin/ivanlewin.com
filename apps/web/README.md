@@ -35,11 +35,8 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   (`pnpm --filter web db:user` adds one). Only an admin can change the reading list. Each page saves with server actions (`actions.ts`) that check the data's shape, and renders on
   each request. `pnpm --filter web db:tables` makes their tables. Data from the time before, in a
   browser's localStorage, moves to the database when that browser opens the page.
-- The home page shows the song that plays on my Spotify, or the last one. The page goes out at once
-  with a placeholder of the same size, and the server streams the song into the same response
-  (`spotify-song.tsx`), so the page never waits for Spotify. One answer from Spotify serves each
-  server instance for 5 seconds (`utils/spotify.ts`). The browser asks `/api/spotify` again every
-  30 seconds and when the tab comes back.
+- The home page shows the song that plays on my Spotify, or the last one. The page's HTML has it
+  (the page is rebuilt at most once a minute), then the browser asks `/api/spotify` for a newer one.
   `pnpm --filter web spotify:auth` signs in once and keeps the refresh token in Postgres (table
   `spotify_auth`); run it again when the token expires (180 days).
 - `/tools`: small tools, such as the OTP key generator (`/tools/otp`) and the GPS speedometer. To add one, create
