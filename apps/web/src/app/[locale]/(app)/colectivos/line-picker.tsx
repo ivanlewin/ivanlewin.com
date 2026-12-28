@@ -126,7 +126,7 @@ function LinePicker({
             <Combobox.Empty className="px-2 py-3 text-sm text-muted-foreground empty:hidden">
               No hay ninguna línea con ese número.
             </Combobox.Empty>
-            <Combobox.List className="max-h-[min(18rem,40dvh)] overflow-y-auto overscroll-contain">
+            <Combobox.List className="max-h-[min(18rem,40dvh)] overflow-y-auto overscroll-y-contain">
               {(code: string) => (
                 <Combobox.Item
                   key={code}

@@ -111,10 +111,12 @@ export function ViewControls({
 
       <div className="flex flex-col gap-2">
         <h2 className="text-sm font-medium">{caption(view)}</h2>
-        <ul className="flex flex-col gap-1 text-sm">
-          <LegendRow index={0}>{viewOf(view).none}</LegendRow>
-          {/* El hueco separa el estado "ninguna" de la escala de magnitud. */}
-          <li aria-hidden className="h-1" />
+        {/* En filas, no en columna: así el panel entra entero en una pantalla de laptop. */}
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {/* El margen separa el estado "ninguna" de la escala de magnitud. */}
+          <LegendRow index={0} className="me-2">
+            {viewOf(view).none}
+          </LegendRow>
           {activeLabels(view, data?.norm ?? DEFAULT_NORM).map((label, i) => (
             <LegendRow key={label} index={i + 1}>
               {label}
@@ -164,13 +166,21 @@ function Control({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function LegendRow({ index, children }: { index: number; children: ReactNode }) {
+function LegendRow({
+  index,
+  className = "",
+  children,
+}: {
+  index: number;
+  className?: string;
+  children: ReactNode;
+}) {
   const style = CLASSES[index]!;
   return (
-    <li className="flex items-center gap-3">
+    <li className={`flex items-center gap-2 ${className}`}>
       <span
         aria-hidden
-        className="w-7 shrink-0 rounded-xs"
+        className="w-5 shrink-0 rounded-xs"
         style={{ background: `var(${style.color})`, height: style.swatch }}
       />
       <span className="tabular-nums">{children}</span>
