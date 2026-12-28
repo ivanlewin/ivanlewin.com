@@ -42,11 +42,14 @@ const config: NextConfig = {
     // pages of this site. They are tools now.
     ...moved("experiments.ivanlewin.com", [
       ["/", "/tools"],
-      ["/experiments/:path*", "/tools/:path*"],
+      ["/experiments", "/tools"],
+      ["/experiments/:path+", "/tools/:path+"],
       ["/:path+", "/tools/:path+"],
     ]),
-    { source: "/experiments/:path*", destination: "/tools/:path*", permanent: true },
-    { source: "/es/experiments/:path*", destination: "/es/tools/:path*", permanent: true },
+    { source: "/experiments", destination: "/tools", permanent: true },
+    { source: "/experiments/:path+", destination: "/tools/:path+", permanent: true },
+    { source: "/es/experiments", destination: "/es/tools", permanent: true },
+    { source: "/es/experiments/:path+", destination: "/es/tools/:path+", permanent: true },
     // The METAR page was its own project, at metar.ivanlewin.com.
     ...moved("metar.ivanlewin.com", [
       ["/", "/metar"],
