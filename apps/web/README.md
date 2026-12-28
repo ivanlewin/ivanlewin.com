@@ -27,7 +27,7 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   `/oscars/compare?name=…&votes=…` shows a friend's picks next to yours.
 - `/readinglist`: a list of books to read, in localStorage. A book added by ISBN gets its details
   from Open Library's Books API, which the browser calls directly (`open-library.ts`).
-- `/tools`: small tools, such as the 2FA QR code maker and the GPS speedometer. To add one, create
+- `/tools`: small tools, such as the OTP key generator (`/tools/otp`) and the GPS speedometer. To add one, create
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
 - `src/components/`: the site's own components (header, page frame, link cards). The header

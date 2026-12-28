@@ -11,14 +11,14 @@ import { OtpGenerator } from "./otp-generator";
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/tools/google-auth-qr-gen">): Promise<Metadata> {
+}: PageProps<"/[locale]/tools/otp">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { otp } = await getMessages(locale);
   return { title: otp.title, description: otp.summary };
 }
 
-export default async function OtpPage({ params }: PageProps<"/[locale]/tools/google-auth-qr-gen">) {
+export default async function OtpPage({ params }: PageProps<"/[locale]/tools/otp">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const messages = await getMessages(locale);
@@ -35,13 +35,7 @@ export default async function OtpPage({ params }: PageProps<"/[locale]/tools/goo
         { href: "/tools", label: messages.nav.tools },
       ]}
       title={messages.otp.title}
-      description={
-        <>
-          {messages.otp.intro.map((paragraph) => (
-            <p key={paragraph}>{formatRich(paragraph, { link })}</p>
-          ))}
-        </>
-      }
+      description={<p>{formatRich(messages.otp.intro, { link })}</p>}
     >
       <OtpGenerator />
     </ToolPage>

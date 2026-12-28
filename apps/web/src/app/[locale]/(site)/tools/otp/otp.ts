@@ -1,6 +1,6 @@
 import type { Messages } from "@/i18n/messages/en";
 
-// One-time password entries: validation and the `otpauth://` URI that a QR code holds.
+// One-time password entries: validation and the `otpauth://` key URI that a QR code holds.
 // URI format: https://github.com/google/google-authenticator/wiki/Key-Uri-Format
 
 export const OTP_TYPES = ["totp", "hotp"] as const;
@@ -38,7 +38,7 @@ function whole(value: unknown, fallback: number): number {
 }
 
 /**
- * Checks one entry, from the form or from JSON, and fills the defaults (TOTP, SHA1, 6 digits,
+ * Checks the form's entry and fills the defaults (TOTP, SHA1, 6 digits,
  * 30 seconds). Accepts a secret with spaces, lowercase letters or `=` padding, as services often
  * show it, and a type or an algorithm in any case.
  */
@@ -83,41 +83,6 @@ export function validateOtp(raw: Record<string, unknown>): { entry?: OtpEntry; e
       counter,
     },
   };
-}
-
-/**
- * Reads JSON that holds one entry or an array of entries. Returns the valid entries and one
- * message per invalid entry; `invalidJson` when the text does not parse.
- */
-export function parseOtpJson(json: string): {
-  entries: OtpEntry[];
-  problems: { index: number; error: OtpErrorKey }[];
-  invalidJson: boolean;
-} {
-  const result = {
-    entries: [] as OtpEntry[],
-    problems: [] as { index: number; error: OtpErrorKey }[],
-  };
-  if (!json.trim()) return { ...result, invalidJson: false };
-
-  let data: unknown;
-  try {
-    data = JSON.parse(json);
-  } catch {
-    return { ...result, invalidJson: true };
-  }
-
-  const items = Array.isArray(data) ? data : [data];
-  items.forEach((item: unknown, index) => {
-    if (typeof item !== "object" || item === null || Array.isArray(item)) {
-      result.problems.push({ index: index + 1, error: "notObject" });
-      return;
-    }
-    const { entry, errors } = validateOtp(item as Record<string, unknown>);
-    if (entry) result.entries.push(entry);
-    else result.problems.push({ index: index + 1, error: Object.values(errors)[0] ?? "notObject" });
-  });
-  return { ...result, invalidJson: false };
 }
 
 /** The `otpauth://` URI of an entry. Labels and values are percent-encoded (spaces as %20). */

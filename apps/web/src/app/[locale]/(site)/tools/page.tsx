@@ -21,7 +21,7 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
   const messages = await getMessages(locale);
   const tools = [
     {
-      href: "/tools/google-auth-qr-gen",
+      href: "/tools/otp",
       title: messages.otp.title,
       summary: messages.otp.summary,
     },

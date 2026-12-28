@@ -66,6 +66,9 @@ const config: NextConfig = {
       ["/", "/readinglist"],
       ["/:path+", "/readinglist"],
     ]),
+    // The OTP tool made only QR codes at first, under this name.
+    { source: "/tools/google-auth-qr-gen", destination: "/tools/otp", permanent: true },
+    { source: "/es/tools/google-auth-qr-gen", destination: "/es/tools/otp", permanent: true },
     // The Spanish word, an address I hand out.
     { source: "/curriculum", destination: "/es/resume", permanent: false },
     { source: "/curriculum/:path+", destination: "/es/resume/:path+", permanent: false },
