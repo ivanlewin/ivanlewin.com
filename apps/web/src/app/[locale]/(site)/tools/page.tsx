@@ -19,23 +19,11 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const messages = await getMessages(locale);
-  const tools = [
-    {
-      href: "/tools/otp",
-      title: messages.otp.title,
-      summary: messages.otp.summary,
-    },
-    {
-      href: "/tools/metar",
-      title: messages.metar.title,
-      summary: messages.metar.summary,
-    },
-    {
-      href: "/tools/speedometer",
-      title: messages.speedometer.title,
-      summary: messages.speedometer.summary,
-    },
-  ];
+  const tools = (["otp", "metar", "speedometer"] as const).map((tool) => ({
+    href: `/tools/${tool}`,
+    title: messages[tool].title,
+    summary: messages[tool].summary,
+  }));
 
   return (
     <ToolPage title={messages.tools.title} description={<p>{messages.tools.description}</p>}>

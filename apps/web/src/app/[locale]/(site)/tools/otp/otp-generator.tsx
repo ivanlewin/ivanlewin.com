@@ -37,8 +37,11 @@ function OtpForm({ onGenerate }: { onGenerate: (entry: OtpEntry) => void }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    const result = validateOtp({ ...data, type, algorithm });
+    const result = validateOtp(
+      Object.fromEntries(new FormData(event.currentTarget)),
+      type,
+      algorithm,
+    );
     setErrors(result.errors);
     if (result.entry) onGenerate(result.entry);
   }

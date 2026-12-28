@@ -37,13 +37,12 @@ export type Station = { id: string; name: string | null; metar: Metar | null; ta
 export type Weather = { stations: Station[]; fetchedAt: string };
 
 /** The Buenos Aires airports: what the page shows when the URL names none. */
-const BUENOS_AIRES = ["SABE", "SAEZ", "SADF", "SADP", "SADM"];
-export const DEFAULT_IDS = BUENOS_AIRES;
-export const MAX_STATIONS = 12;
+export const DEFAULT_IDS = ["SABE", "SAEZ", "SADF", "SADP", "SADM"];
+const MAX_STATIONS = 12;
 
 /** Airport groups, one click each. */
 export const PRESETS = [
-  { label: "Buenos Aires", ids: BUENOS_AIRES },
+  { label: "Buenos Aires", ids: DEFAULT_IDS },
   { label: "Córdoba", ids: ["SACO"] },
   { label: "Mendoza", ids: ["SAME"] },
   { label: "Rosario", ids: ["SAAR"] },

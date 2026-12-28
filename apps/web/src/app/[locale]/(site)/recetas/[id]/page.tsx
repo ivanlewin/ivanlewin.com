@@ -39,7 +39,9 @@ export default async function RecipePage({ params }: PageProps<"/[locale]/receta
     description: recipe.summary,
     author: { "@type": "Person", name: recipe.author },
     recipeYield: `${recipe.servings} ${recipe.yieldUnit}`,
-    recipeIngredient: recipe.ingredients.map((i) => `${i.quantity} ${i.unit} ${i.name}`),
+    recipeIngredient: recipe.ingredients.map((i) =>
+      [i.quantity, i.unit, i.name].filter((part) => part !== "").join(" "),
+    ),
     recipeInstructions: [...recipe.prep, ...recipe.steps.map((step) => step.label)].map((text) => ({
       "@type": "HowToStep",
       text,

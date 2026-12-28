@@ -1,13 +1,12 @@
 "use client";
 
 import QRCode from "qrcode";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
+import { useCopy } from "@/components/use-copy";
 import { useMessages } from "@/i18n/client";
 import { Button } from "@ivanlewin/ui/button";
 import { Check, Copy } from "@ivanlewin/ui/icons";
-
-const COPIED_FOR_MS = 2000;
 
 /**
  * The key URI with a copy button, and its QR code on request. The QR code is a PNG <img>, so a
@@ -16,23 +15,9 @@ const COPIED_FOR_MS = 2000;
  */
 export function OtpResult({ uri, name }: { uri: string; name: string }) {
   const t = useMessages().otp.result;
-  const [copied, setCopied] = useState(false);
+  const [copyState, copy] = useCopy();
+  const copied = copyState === "copied";
   const [qr, setQr] = useState<{ uri: string; src: string } | null>(null);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), COPIED_FOR_MS);
-    return () => clearTimeout(timer);
-  }, [copied]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(uri);
-      setCopied(true);
-    } catch {
-      // The browser can refuse the clipboard; the key stays on the page to select.
-    }
-  }
 
   async function showQr() {
     const src = await QRCode.toDataURL(uri, { errorCorrectionLevel: "M", margin: 2, scale: 10 });
@@ -51,7 +36,7 @@ export function OtpResult({ uri, name }: { uri: string; name: string }) {
         {uri}
       </code>
       <div className="flex flex-wrap gap-2">
-        <Button variant="secondary" onClick={() => void copy()}>
+        <Button variant="secondary" onClick={() => void copy(uri)}>
           {copied ? <Check /> : <Copy />}
           {copied ? t.copied : t.copy}
         </Button>

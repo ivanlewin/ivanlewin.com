@@ -16,8 +16,7 @@ import { RecipeControls, RecipeProgress } from "./recipe-controls";
 const PRINT_PAGE = "@page { size: A4 landscape; margin: 12mm; }";
 
 export function RecipeView({ recipe }: { recipe: Recipe }) {
-  const messages = useMessages();
-  const t = messages.recetas;
+  const t = useMessages().recetas;
   const [scale, setScale] = useState(1);
   const [units, setUnits] = useState<Units>("metric");
   const [checked, setChecked] = useState<string[]>([]);

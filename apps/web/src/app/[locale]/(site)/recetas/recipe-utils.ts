@@ -1,3 +1,5 @@
+import type { Messages } from "@/i18n/messages/en";
+
 import type { Ingredient, Recipe } from "./types";
 
 export type Units = "metric" | "cups";
@@ -23,20 +25,18 @@ export function ingredientAmount(ingredient: Ingredient, scale: number, units: U
   return `${formatQuantity(measurement.quantity * scale)}${measurement.unit ? ` ${measurement.unit}` : ""}`;
 }
 
-/** The headings of the copied recipe, in the page's language. */
-export type RecipeTextLabels = {
-  prep: string;
-  ingredients: string;
-  method: string;
-  source: string;
-};
-
-export function recipeText(recipe: Recipe, scale: number, units: Units, labels: RecipeTextLabels) {
+/** The recipe as plain text, with its headings in the page's language. */
+export function recipeText(
+  recipe: Recipe,
+  scale: number,
+  units: Units,
+  labels: Pick<Messages["recetas"], "prep" | "ingredients" | "method" | "sourceLabel">,
+) {
   return [
     `${recipe.title}\n${formatQuantity(recipe.servings * scale)} ${recipe.yieldUnit}`,
     `${labels.prep.toUpperCase()}\n${recipe.prep.join("\n")}`,
     `${labels.ingredients.toUpperCase()}\n${recipe.ingredients.map((i) => `${ingredientAmount(i, scale, units)} ${i.name}`).join("\n")}`,
     `${labels.method.toUpperCase()}\n${recipe.steps.map((step, i) => `${i + 1}. ${step.label}`).join("\n")}`,
-    `${labels.source}: ${recipe.source}`,
+    `${labels.sourceLabel}: ${recipe.source}`,
   ].join("\n\n");
 }

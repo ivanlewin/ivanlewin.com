@@ -18,12 +18,6 @@ const allRecipes = cache(async (): Promise<Recipe[]> => {
   return rows.map((row) => row.document as Recipe);
 });
 
-const oneRecipe = cache(async (id: string): Promise<Recipe | undefined> => {
-  const sql = neon(databaseUrl());
-  const rows = await sql`SELECT document FROM recipes WHERE id = ${id} LIMIT 1`;
-  return rows[0]?.document as Recipe | undefined;
-});
-
 export async function getRecipeIds(): Promise<string[]> {
   return (await allRecipes()).map((recipe) => recipe.id);
 }
@@ -33,6 +27,6 @@ export async function getRecipes(locale: Locale): Promise<Recipe[]> {
 }
 
 export async function getRecipe(id: string, locale: Locale): Promise<Recipe | undefined> {
-  const recipe = await oneRecipe(id);
+  const recipe = (await allRecipes()).find((candidate) => candidate.id === id);
   return recipe && localizeRecipe(recipe, locale);
 }

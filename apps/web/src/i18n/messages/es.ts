@@ -273,8 +273,6 @@ const es: Messages = {
       digits: "Usá 6, 7 u 8.",
       period: "Usá un número entero, 1 o más.",
       counter: "Usá un número entero, 0 o más.",
-      type: "Usá TOTP o HOTP.",
-      algorithm: "Usá SHA1, SHA256 o SHA512.",
     },
     result: { title: "Clave", copy: "Copiar", copied: "Copiado", showQr: "Mostrar código QR" },
   },

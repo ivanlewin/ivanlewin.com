@@ -7,24 +7,20 @@ import { SpotifySong } from "@/components/spotify-song";
 import { ToolPage } from "@/components/tool-page";
 import { formatRich } from "@/i18n/format";
 import { isLocale } from "@/i18n/config";
-import { getMessages, type Messages } from "@/i18n/messages";
+import { getMessages } from "@/i18n/messages";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
-
-/** One line on each page, for its card. */
-function summaries(messages: Messages): Record<SitePage, string> {
-  return {
-    resume: messages.home.resume,
-    tools: messages.tools.summary,
-    recetas: messages.recetas.summary,
-    colectivos: messages.colectivos.summary,
-  };
-}
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const messages = await getMessages(locale);
-  const summary = summaries(messages);
+  // One line on each page, for its card.
+  const summary: Record<SitePage, string> = {
+    resume: messages.home.resume,
+    tools: messages.tools.summary,
+    recetas: messages.recetas.summary,
+    colectivos: messages.colectivos.summary,
+  };
 
   return (
     <ToolPage

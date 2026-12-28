@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import { useCopy } from "@/components/use-copy";
 import { useMessages } from "@/i18n/client";
 import { format } from "@/i18n/format";
 import { Button } from "@ivanlewin/ui/button";
@@ -34,29 +33,7 @@ export function RecipeControls({
   onCookingChange: (cooking: boolean) => void;
 }) {
   const t = useMessages().recetas;
-  const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
-
-  useEffect(() => {
-    if (copy === "idle") return;
-    const timeout = setTimeout(() => setCopy("idle"), 2000);
-    return () => clearTimeout(timeout);
-  }, [copy]);
-
-  async function copyRecipe() {
-    try {
-      await navigator.clipboard.writeText(
-        recipeText(recipe, scale, units, {
-          prep: t.prep,
-          ingredients: t.ingredients,
-          method: t.method,
-          source: t.sourceLabel,
-        }),
-      );
-      setCopy("copied");
-    } catch {
-      setCopy("failed");
-    }
-  }
+  const [copy, copyText] = useCopy();
 
   const CopyIcon = copy === "copied" ? Check : copy === "failed" ? TriangleWarning : Copy;
   return (
@@ -117,7 +94,7 @@ export function RecipeControls({
           size="icon"
           title={copy === "failed" ? t.copyFailed : t.copy}
           aria-label={t.copy}
-          onClick={copyRecipe}
+          onClick={() => void copyText(recipeText(recipe, scale, units, t))}
         >
           <CopyIcon />
         </Button>

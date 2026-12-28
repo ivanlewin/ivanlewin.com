@@ -269,8 +269,6 @@ const en = {
       digits: "Use 6, 7 or 8.",
       period: "Use a whole number, 1 or more.",
       counter: "Use a whole number, 0 or more.",
-      type: "Use TOTP or HOTP.",
-      algorithm: "Use SHA1, SHA256 or SHA512.",
     },
     result: { title: "Key", copy: "Copy", copied: "Copied", showQr: "Show QR code" },
   },
