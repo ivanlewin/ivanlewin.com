@@ -21,17 +21,13 @@ Uso: python3 scripts/09_walking_access.py
 import collections
 import csv
 import heapq
-import json
 import math
-import re
 
 from shapely import STRtree
-from shapely.geometry import LineString, Point
+from shapely.geometry import Point
 
 import common
 
-GTFS = common.ROOT / "data" / "gtfs_frequency"
-STREETS = common.ROOT / "data" / "streets.geojson"
 BLOCKS_CSV = common.ROOT / "output" / "blocks_lines.csv"
 OUTPUT_CSV = common.ROOT / "output" / "blocks_access.csv"
 
@@ -49,11 +45,6 @@ NON_WALKABLE = {
 }
 
 
-def line_number(short_name):
-    match = re.match(r"(\d+)", short_name or "")
-    return int(match.group(1)) if match else None
-
-
 def buses_per_hour_by_service(by_service):
     """{(línea, sentido): colectivos por hora}.
 
@@ -67,13 +58,10 @@ def buses_per_hour_by_service(by_service):
     el error está acotado, y una cuadra que alcanza los dos sentidos recupera
     el total exacto de la línea.
 
-    Las ocho líneas que el GTFS no tiene quedan en cero: cuentan para la
+    Las líneas que el GTFS no tiene quedan en cero: cuentan para la
     métrica de cantidad de líneas pero no aportan a la de colectivos por hora.
     """
-    route_line = {
-        row["route_id"]: common.line_number(row["route_short_name"])
-        for row in common.gtfs_rows("routes.txt")
-    }
+    route_line = common.route_lines()
     per_trip = {m: common.buses_per_hour_by_trip(m) for m in common.MOMENTS}
 
     by_line = collections.defaultdict(collections.Counter)
@@ -130,7 +118,6 @@ class WalkGraph:
         self.adjacency = collections.defaultdict(list)   # id -> [(vecino, metros)]
         self.blocks = []                                 # (block_id, nodo_a, nodo_b)
         self.geometries = []                             # LineString por cuadra
-        self.block_ids = []
 
     def node_id(self, x, y):
         key = (round(x / NODE_SNAP_M), round(y / NODE_SNAP_M))
@@ -138,15 +125,15 @@ class WalkGraph:
             self.nodes[key] = len(self.nodes)
         return self.nodes[key]
 
-    def add_block(self, block_id, coords, walkable):
+    def add_block(self, block_id, geometry, walkable):
+        coords = list(geometry.coords)
         length = sum(math.dist(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
         if length == 0:
             return
         a = self.node_id(*coords[0])
         b = self.node_id(*coords[-1])
         self.blocks.append((block_id, a, b))
-        self.geometries.append(LineString(coords))
-        self.block_ids.append(block_id)
+        self.geometries.append(geometry)
         if walkable and a != b:
             self.adjacency[a].append((b, length))
             self.adjacency[b].append((a, length))
@@ -169,14 +156,11 @@ class WalkGraph:
 
 
 def main():
-    for path in (GTFS, STREETS, BLOCKS_CSV):
+    for path in (common.GTFS, common.STREETS, BLOCKS_CSV):
         if not path.exists():
             raise SystemExit(f"Falta {path}. Ver el encabezado de este script.")
 
-    from pyproj import Transformer
-
-    transformer = Transformer.from_crs("EPSG:4326", common.CABA_CRS, always_xy=True)
-    project = lambda lon, lat: transformer.transform(lon, lat)
+    to_metric = common.to_metric()
 
     common.heading("Acceso caminando")
 
@@ -187,17 +171,14 @@ def main():
           f"{len({c for v in by_service.values() for c in v})}")
     print(f"Líneas                        : {len(lines)}")
     print(f"Combinaciones línea + sentido : {len(by_service)}")
-    print(f"Sin frecuencia en el GTFS 2019: "
-          f"{len({line for line in lines if not any(buses[k] for k in by_service if k[0] == line)})}"
-          f"   (suman 0 col/hora)")
+    no_service = {line for line in lines
+                  if not any(sum(buses[k].values()) for k in by_service if k[0] == line)}
+    print(f"Sin frecuencia en el GTFS 2019: {len(no_service)}   (suman 0 col/hora)")
 
     # --- grafo peatonal ---
     graph = WalkGraph()
-    features = json.loads(STREETS.read_text(encoding="utf-8"))["features"]
-    for feature in features:
-        props = feature["properties"]
-        coords = [project(lon, lat) for lon, lat in feature["geometry"]["coordinates"]]
-        graph.add_block(props["id"], coords, props["tipo_c"] not in NON_WALKABLE)
+    for props, geometry in common.projected_blocks(to_metric):
+        graph.add_block(props["id"], geometry, props["tipo_c"] not in NON_WALKABLE)
 
     print(f"\nGrafo peatonal: {len(graph.blocks)} cuadras, {len(graph.nodes)} esquinas")
     degrees = collections.Counter(len(v) for v in graph.adjacency.values())
@@ -211,7 +192,7 @@ def main():
     entry_points = {}          # (lon, lat) -> [(nodo, metros hasta ese nodo)]
     unmatched = 0
     for coord in {c for coords in by_service.values() for c in coords}:
-        point = Point(*project(*coord))
+        point = Point(*to_metric.transform(*coord))
         index = tree.nearest(point)
         geometry = graph.geometries[index]
         if point.distance(geometry) > 60:
@@ -233,7 +214,6 @@ def main():
     # distintos y alcanzar los dos vale más que alcanzar uno.
     lines_per_block = collections.defaultdict(set)
     buses_per_block = collections.defaultdict(collections.Counter)
-    stops_near = collections.Counter()
 
     print(f"\nCalculando alcance a {WALK_RADIUS_M} m por línea y sentido...")
     for count, (service, coords) in enumerate(sorted(by_service.items()), 1):
@@ -254,17 +234,11 @@ def main():
         if count % 50 == 0:
             print(f"   {count}/{len(by_service)} combinaciones procesadas")
 
-    # Paradas a pie, sin distinguir línea: una sola corrida desde todas.
-    all_sources = {}
-    for entries in entry_points.values():
-        for node, distance in entries:
-            if distance < all_sources.get(node, math.inf):
-                all_sources[node] = distance
-    reached_any = graph.dijkstra(all_sources, WALK_RADIUS_M)
-    for entries in entry_points.values():
-        for node, _ in entries:
-            if node in reached_any:
-                stops_near[node] += 1
+    # Paradas por esquina, sin distinguir línea: cada parada enganchada cuenta
+    # en las dos puntas de su cuadra. La columna n_stops_walk suma las de las
+    # dos esquinas de cada cuadra.
+    stops_near = collections.Counter(
+        node for entries in entry_points.values() for node, _ in entries)
 
     # --- salida ---
     attribution = {}
@@ -312,7 +286,7 @@ def main():
           f"({100 * sum(1 for c in walk_counts if c == 0) / len(rows):.1f}%)")
 
     walk_buses = sorted(r["buses_hour_walk"] for r in rows)
-    print(f"\nColectivos por hora accesibles a pie:")
+    print("\nColectivos por hora accesibles a pie:")
     print(f"   mediana : {walk_buses[len(walk_buses) // 2]:.0f}")
     print(f"   máximo  : {walk_buses[-1]:.0f}")
 

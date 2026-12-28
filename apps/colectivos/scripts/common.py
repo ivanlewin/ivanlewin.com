@@ -1,9 +1,10 @@
 """Utilidades compartidas por los scripts de análisis.
 
-Centraliza tres cosas que todos los scripts necesitan:
-  - dónde está el dataset,
-  - cómo cargarlo,
-  - la definición del sistema de coordenadas en el que vienen las geometrías.
+Centraliza lo que varios scripts necesitan:
+  - dónde están los datos y cómo cargarlos (EPOK, GTFS, callejero, paradas),
+  - la definición del sistema de coordenadas en el que vienen las geometrías,
+  - el padrón de líneas y las frecuencias del GTFS,
+  - cómo enganchar una parada a su cuadra.
 """
 
 import collections
@@ -15,12 +16,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "data" / "routes.json"
-
-# URL de origen (portal EPOK del Gobierno de la Ciudad de Buenos Aires).
-SOURCE_URL = (
-    "https://epok.buenosaires.gob.ar/getGeoLayer/"
-    "?categoria=colectivos&formato=geojson"
-)
 
 # El archivo NO declara un bloque `crs`, y las coordenadas no son lat/lon:
 # son metros en el sistema plano local de CABA (Transversa Mercator con el
@@ -68,6 +63,17 @@ def transformer():
     from pyproj import Transformer
 
     return Transformer.from_crs(CABA_CRS, "EPSG:4326", always_xy=True)
+
+
+def to_metric():
+    """Transformer lat/lon (EPSG:4326) -> coordenadas planas CABA, en metros.
+
+    Es el inverso de transformer(), también con always_xy=True: recibe y
+    devuelve (x, y), o sea (lon, lat) a la entrada.
+    """
+    from pyproj import Transformer
+
+    return Transformer.from_crs("EPSG:4326", CABA_CRS, always_xy=True)
 
 
 def heading(text):
@@ -121,35 +127,114 @@ def buses_per_hour_by_trip(moment=DEFAULT_MOMENT):
     spec = MOMENTS[moment]
 
     windows = collections.defaultdict(list)
-    with (GTFS / "frequencies.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            windows[row["trip_id"]].append((
-                _seconds(row["start_time"]),
-                _seconds(row["end_time"]),
-                int(row["headway_secs"]),
-            ))
+    for row in gtfs_rows("frequencies.txt"):
+        windows[row["trip_id"]].append((
+            _seconds(row["start_time"]),
+            _seconds(row["end_time"]),
+            int(row["headway_secs"]),
+        ))
 
     per_trip = {}
-    with (GTFS / "trips.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            if row["service_id"] != spec["service"]:
-                continue
-            for start, end, headway in windows.get(row["trip_id"], ()):
-                if start <= spec["seconds"] < end and headway:
-                    per_trip[row["trip_id"]] = 3600 / headway
-                    break
+    for row in gtfs_rows("trips.txt"):
+        if row["service_id"] != spec["service"]:
+            continue
+        for start, end, headway in windows.get(row["trip_id"], ()):
+            if start <= spec["seconds"] < end and headway:
+                per_trip[row["trip_id"]] = 3600 / headway
+                break
     return per_trip
 
 
-def gtfs_rows(name):
+def gtfs_rows(name, folder=GTFS):
     """Filas de un archivo del GTFS como diccionarios."""
-    with (GTFS / name).open(encoding="utf-8") as fh:
+    with (folder / name).open(encoding="utf-8") as fh:
         yield from csv.DictReader(fh)
+
+
+def route_lines():
+    """{route_id: número de línea}. Quedan afuera las rutas sin número."""
+    lines = {}
+    for row in gtfs_rows("routes.txt"):
+        number = line_number(row["route_short_name"])
+        if number is not None:
+            lines[row["route_id"]] = number
+    return lines
+
+
+def shape_trips(route_line):
+    """Los trips con traza de las rutas de `route_line`: (fila, número de línea)."""
+    for row in gtfs_rows("trips.txt"):
+        number = route_line.get(row["route_id"])
+        if number is not None and row.get("shape_id"):
+            yield row, number
+
+
+def gtfs_shapes(ids=None, folder=GTFS):
+    """{shape_id: [(lon, lat), ...]} en el orden de shape_pt_sequence.
+
+    Con `ids`, sólo esas trazas. Las trazas quedan en el orden en que aparecen
+    en shapes.txt.
+    """
+    points = collections.defaultdict(list)
+    for row in gtfs_rows("shapes.txt", folder):
+        if ids is None or row["shape_id"] in ids:
+            points[row["shape_id"]].append((
+                int(row["shape_pt_sequence"]),
+                float(row["shape_pt_lon"]),
+                float(row["shape_pt_lat"]),
+            ))
+    return {shape_id: [(lon, lat) for _, lon, lat in sorted(pts)]
+            for shape_id, pts in points.items()}
+
+
+# ------------------------------------------------------------ padrón de líneas
+
+def caba_line_roster():
+    """Números de línea que sirven a la Ciudad.
+
+    Se toma la unión de dos padrones porque ninguno es completo por sí solo.
+
+    Durante un tiempo se usó sólo el de EPOK, y eso escondía un error: EPOK no
+    lista las líneas 5, 6, 99, 112 y 175, así que el filtro las descartaba del
+    GTFS **aunque el GTFS sí las tiene**. Cinco líneas con traza propia
+    quedaban afuera del mapa por un padrón incompleto.
+
+    Las paradas vigentes traen 137 líneas y son la fuente más actual, pero se
+    unen con las de EPOK igual: es gratis y protege del caso simétrico.
+    """
+    from_epok = {int(p["linea"]) for p in properties()}
+    from_stops = {line for *_rest, services in current_stops()
+                  for line, _direction in services}
+    return from_epok | from_stops
+
+
+# ------------------------------------------------------------------ callejero
+
+STREETS = ROOT / "data" / "streets.geojson"
+
+
+def projected_blocks(to_metric):
+    """Cuadras del callejero proyectadas a metros: [(properties, LineString)].
+
+    Van en el orden del archivo; `properties` trae `id` y `nomoficial`.
+    """
+    from shapely.geometry import LineString
+
+    blocks = []
+    for feature in json.loads(STREETS.read_text(encoding="utf-8"))["features"]:
+        coords = feature["geometry"]["coordinates"]
+        xs, ys = to_metric.transform([c[0] for c in coords], [c[1] for c in coords])
+        blocks.append((feature["properties"], LineString(list(zip(xs, ys)))))
+    return blocks
 
 
 # ------------------------------------------------------- paradas vigentes
 
 STOPS_CSV = ROOT / "data" / "stops.csv"
+
+# Distancia máxima de una parada vigente a la cuadra a la que se la asigna.
+# Una parada está sobre la vereda, así que media calzada de margen alcanza.
+STOP_SNAP_M = 30
 
 
 def current_stops():
@@ -206,7 +291,7 @@ def street_tokens(name):
     return frozenset(t for t in re.split(r"[^A-Z0-9]+", plain) if t)
 
 
-def snap_stop(point, tree, geometries, names, street, max_distance=45):
+def snap_stop(point, tree, geometries, names, street, max_distance=STOP_SNAP_M):
     """Índice de la cuadra a la que corresponde una parada, o None.
 
     La cuadra más cercana no siempre es la correcta: una parada cerca de la

@@ -6,7 +6,7 @@
 #   bash scripts/00_download.sh all        # las fuentes que usamos (~50 MB)
 #   bash scripts/00_download.sh gtfsfreq   # una fuente puntual
 #
-# Fuentes: epok | epok4326 | streets | gtfsfreq | cnrt | gtfs
+# Fuentes: epok | epok4326 | stops | barrios | streets | gtfsfreq | cnrt | gtfs
 #
 # `all` NO incluye `gtfs` (el GTFS completo, 209 MB): su único aporte sobre
 # `gtfsfreq` es stop_times.txt con horario exacto por parada, que pesa 1,4 GB
@@ -36,7 +36,7 @@ fetch() {
   echo "  -> $(basename "$dest") ($(du -h "$dest" | cut -f1))"
 }
 
-want() { [[ "${1:-epok}" == "all" || "${1:-epok}" == "$2" ]]; }
+want() { [[ "$1" == "all" || "$1" == "$2" ]]; }
 TARGET="${1:-epok}"
 
 # --- EPOK, recorridos de colectivos que pasan por CABA -----------------------

@@ -33,21 +33,20 @@ Uso: python3 scripts/12_reconstruct_routes.py   (correr ANTES que el 07)
 import collections
 import csv
 import heapq
-import json
 import math
 
 from shapely import STRtree
-from shapely.geometry import LineString, Point
+from shapely.geometry import Point
 
 import common
 
-STREETS = common.ROOT / "data" / "streets.geojson"
 OUTPUT_CSV = common.ROOT / "output" / "stop_routes.csv"
 
 # Dos puntas de cuadra a menos de esto son la misma esquina.
 NODE_SNAP_M = 12
 
-# Distancia máxima de una parada a su cuadra.
+# Distancia máxima de una parada a su cuadra. Este paso usa un margen propio,
+# más amplio que common.STOP_SNAP_M.
 STOP_SNAP_M = 45
 
 # Sólo se intenta unir paradas de la misma línea y sentido separadas por menos
@@ -99,11 +98,12 @@ class DriveGraph:
             self.nodes[key] = len(self.nodes)
         return self.nodes[key]
 
-    def add_block(self, block_id, coords, name, drivable):
+    def add_block(self, block_id, geometry, name, drivable):
+        coords = list(geometry.coords)
         length = sum(math.dist(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
         if length == 0:
             return
-        self.geometries.append(LineString(coords))
+        self.geometries.append(geometry)
         self.block_ids.append(block_id)
         self.names.append(name)
         a, b = self.node_id(*coords[0]), self.node_id(*coords[-1])
@@ -149,23 +149,18 @@ class DriveGraph:
 
 
 def main():
-    if not STREETS.exists():
-        raise SystemExit(f"Falta {STREETS}. Corré: bash scripts/00_download.sh streets")
+    if not common.STREETS.exists():
+        raise SystemExit(f"Falta {common.STREETS}. Corré: bash scripts/00_download.sh streets")
 
-    from pyproj import Transformer
-
-    to_metric = Transformer.from_crs("EPSG:4326", common.CABA_CRS, always_xy=True)
+    to_metric = common.to_metric()
 
     common.heading("Reconstrucción de recorridos desde las paradas")
 
     graph = DriveGraph()
-    for feature in json.loads(STREETS.read_text(encoding="utf-8"))["features"]:
-        props = feature["properties"]
-        coords = feature["geometry"]["coordinates"]
-        xs, ys = to_metric.transform([c[0] for c in coords], [c[1] for c in coords])
+    for props, geometry in common.projected_blocks(to_metric):
         drivable = (props["tipo_c"] not in NOT_DRIVABLE
                     and props["sentido"] != "PEATONAL")
-        graph.add_block(props["id"], list(zip(xs, ys)), props["nomoficial"], drivable)
+        graph.add_block(props["id"], geometry, props["nomoficial"], drivable)
 
     drivable_count = sum(len(v) for v in graph.adjacency.values()) // 2
     print(f"Red circulable: {len(graph.block_ids)} cuadras, "

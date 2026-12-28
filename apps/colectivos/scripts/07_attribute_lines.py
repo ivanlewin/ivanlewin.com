@@ -18,9 +18,9 @@ Una línea se atribuye a la cuadra si cumple todo eso en al menos
 MIN_SAMPLE_RATIO de las muestras, es decir si la acompaña a lo largo y no la
 roza en un punto.
 
-Sólo se consideran las líneas que sirven a la Ciudad —ver caba_line_roster()—,
-así que quedan afuera las 130 y pico de líneas suburbanas que el GTFS trae y
-que nunca entran a CABA.
+Sólo se consideran las líneas que sirven a la Ciudad —ver
+common.caba_line_roster()—, así que quedan afuera las 130 y pico de líneas
+suburbanas que el GTFS trae y que nunca entran a CABA.
 
 Escribe output/blocks_lines.csv con una fila por cuadra.
 
@@ -30,18 +30,14 @@ Uso: python3 scripts/07_attribute_lines.py
 
 import collections
 import csv
-import json
 import math
-import re
 
 import numpy as np
-from shapely import STRtree
-from shapely.geometry import LineString
+from shapely import STRtree, points as make_points
+from shapely.geometry import LineString, Point
 
 import common
 
-GTFS = common.ROOT / "data" / "gtfs_frequency"
-STREETS = common.ROOT / "data" / "streets.geojson"
 OUTPUT_CSV = common.ROOT / "output" / "blocks_lines.csv"
 
 # Distancia máxima entre la muestra de la cuadra y la traza del colectivo.
@@ -66,35 +62,12 @@ INTERSECTION_SKIP_M = 15
 # no que apenas roce la cuadra.
 MIN_SAMPLE_RATIO = 0.6
 
-# Distancia máxima de una parada vigente a la cuadra a la que se la asigna.
-# Una parada está sobre la vereda, así que media calzada de margen alcanza.
-STOP_SNAP_M = 30
-
 # Debajo de esta cobertura de sus propias paradas, se considera que el GTFS
 # 2019 ya no describe bien a esa línea y se le incorpora el recorrido
 # reconstruido. Por encima, el GTFS es mejor fuente y se lo deja solo.
 GTFS_COVERAGE_THRESHOLD = 0.7
 
 STOP_ROUTES_CSV = common.ROOT / "output" / "stop_routes.csv"
-
-
-def caba_line_roster():
-    """Números de línea que sirven a la Ciudad.
-
-    Se toma la unión de dos padrones porque ninguno es completo por sí solo.
-
-    Durante un tiempo se usó sólo el de EPOK, y eso escondía un error: EPOK no
-    lista las líneas 5, 6, 99, 112 y 175, así que el filtro las descartaba del
-    GTFS **aunque el GTFS sí las tiene**. Cinco líneas con traza propia
-    quedaban afuera del mapa por un padrón incompleto.
-
-    Las paradas vigentes traen 137 líneas y son la fuente más actual, pero se
-    unen con las de EPOK igual: es gratis y protege del caso simétrico.
-    """
-    from_epok = {int(p["linea"]) for p in common.properties()}
-    from_stops = {line for *_rest, services in common.current_stops()
-                  for line, _direction in services}
-    return from_epok | from_stops
 
 
 def shape_service(roster):
@@ -107,20 +80,14 @@ def shape_service(roster):
     Varios trips pueden compartir traza (típicamente ida y vuelta tienen la
     suya, pero no siempre), así que la frecuencia se acumula.
     """
-    route_line = {
-        row["route_id"]: common.line_number(row["route_short_name"])
-        for row in common.gtfs_rows("routes.txt")
-        if common.line_number(row["route_short_name"]) in roster
-    }
+    route_line = {route: n for route, n in common.route_lines().items() if n in roster}
 
     per_trip = {m: common.buses_per_hour_by_trip(m) for m in common.MOMENTS}
 
     service = {}
-    for row in common.gtfs_rows("trips.txt"):
-        number = route_line.get(row["route_id"])
-        shape_id = row.get("shape_id")
-        if number is None or not shape_id:
-            continue
+    for row, number in common.shape_trips(route_line):
+        shape_id = row["shape_id"]
+        # Si varias líneas comparten traza, se queda la primera.
         line, buses = service.get(shape_id, (number, collections.Counter()))
         for moment, table in per_trip.items():
             buses[moment] += table.get(row["trip_id"], 0.0)
@@ -134,24 +101,13 @@ def load_shape_segments(project, service):
     Devuelve (lista de LineString, array de rumbos, array de índice de traza) y
     la lista de shape_id en ese mismo orden.
     """
-    points = collections.defaultdict(list)
-    for row in common.gtfs_rows("shapes.txt"):
-        if row["shape_id"] in service:
-            points[row["shape_id"]].append((
-                int(row["shape_pt_sequence"]),
-                float(row["shape_pt_lon"]),
-                float(row["shape_pt_lat"]),
-            ))
-
+    points = common.gtfs_shapes(service)
     shape_ids = sorted(points)
-    index_of = {shape_id: i for i, shape_id in enumerate(shape_ids)}
 
     geoms, bearings, lines = [], [], []
-    for shape_id in shape_ids:
+    for n, shape_id in enumerate(shape_ids):
         pts = points[shape_id]
-        pts.sort()
-        xs, ys = project([p[1] for p in pts], [p[2] for p in pts])
-        n = index_of[shape_id]
+        xs, ys = project([p[0] for p in pts], [p[1] for p in pts])
         for i in range(len(xs) - 1):
             dx, dy = xs[i + 1] - xs[i], ys[i + 1] - ys[i]
             if dx == 0 and dy == 0:
@@ -174,15 +130,12 @@ def stops_to_blocks(block_geometries, block_ids, block_names, to_metric):
     *con* parada —entre parada y parada el recorrido sigue sin conocerse— así
     que es un piso, no una solución completa.
     """
-    from shapely import STRtree
-    from shapely.geometry import Point
-
     tree = STRtree(block_geometries)
     by_block = collections.defaultdict(set)
     for lon, lat, street, _number, services in common.current_stops():
         x, y = to_metric.transform(lon, lat)
         index = common.snap_stop(Point(x, y), tree, block_geometries,
-                                 block_names, street, STOP_SNAP_M)
+                                 block_names, street)
         if index is None:
             continue
         by_block[block_ids[index]].update(line for line, _sentido in services)
@@ -283,21 +236,19 @@ def sample_block(coords):
 
 
 def main():
-    for path in (GTFS, STREETS):
+    for path in (common.GTFS, common.STREETS):
         if not path.exists():
             raise SystemExit(f"Falta {path}. Corré: bash scripts/00_download.sh all")
 
-    from pyproj import Transformer
+    to_metric = common.to_metric()
 
-    to_metric = Transformer.from_crs("EPSG:4326", common.CABA_CRS, always_xy=True)
-    project = lambda lons, lats: to_metric.transform(lons, lats)
-
-    roster = caba_line_roster()
+    roster = common.caba_line_roster()
     common.heading("Atribución de líneas a cuadras")
     print(f"Padrón de líneas de CABA   : {len(roster)} líneas")
 
     service = shape_service(roster)
-    geoms, bearings, seg_shapes, shape_ids = load_shape_segments(project, service)
+    geoms, bearings, seg_shapes, shape_ids = load_shape_segments(to_metric.transform,
+                                                                 service)
     print(f"Trazas (ramales)           : {len(shape_ids)}")
     print(f"Segmentos de traza GTFS    : {len(geoms)}")
     print(f"Líneas con traza           : {len({v[0] for v in service.values()})}")
@@ -307,17 +258,13 @@ def main():
 
     tree = STRtree(geoms)
 
-    blocks = json.loads(STREETS.read_text(encoding="utf-8"))["features"]
+    blocks = common.projected_blocks(to_metric)
     print(f"Cuadras del callejero      : {len(blocks)}")
 
     # Geometrías de las cuadras, para enganchar las paradas vigentes.
-    block_geometries, block_ids, block_names = [], [], []
-    for feature in blocks:
-        coords = feature["geometry"]["coordinates"]
-        xs, ys = project([c[0] for c in coords], [c[1] for c in coords])
-        block_geometries.append(LineString(list(zip(xs, ys))))
-        block_ids.append(feature["properties"]["id"])
-        block_names.append(feature["properties"]["nomoficial"])
+    block_geometries = [geometry for _, geometry in blocks]
+    block_ids = [props["id"] for props, _ in blocks]
+    block_names = [props["nomoficial"] for props, _ in blocks]
 
     stops_by_block = stops_to_blocks(block_geometries, block_ids,
                                      block_names, to_metric)
@@ -331,22 +278,17 @@ def main():
           f"mínimo {MIN_SAMPLE_RATIO:.0%} de muestras.\n")
 
     rows = []
-    for index, feature in enumerate(blocks):
+    for index, (props, geometry) in enumerate(blocks):
         if index and index % 5000 == 0:
             print(f"   {index}/{len(blocks)} cuadras procesadas")
 
-        props = feature["properties"]
-        lonlat = feature["geometry"]["coordinates"]
-        xs, ys = project([p[0] for p in lonlat], [p[1] for p in lonlat])
-        samples = sample_block(list(zip(xs, ys)))
+        samples = sample_block(list(geometry.coords))
 
         matched_shapes = []
         if samples:
             pts_x = np.array([s[0] for s in samples])
             pts_y = np.array([s[1] for s in samples])
             sample_bearings = np.array([s[2] for s in samples])
-
-            from shapely import points as make_points
 
             probes = make_points(pts_x, pts_y)
             pairs = tree.query(probes, predicate="dwithin", distance=MATCH_DISTANCE_M)

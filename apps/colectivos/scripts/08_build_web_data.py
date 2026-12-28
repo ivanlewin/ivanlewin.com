@@ -17,15 +17,12 @@ Uso: python3 scripts/08_build_web_data.py
 import collections
 import csv
 import json
-import re
 
 from shapely.geometry import LineString, mapping, shape
 from shapely.ops import linemerge
 
 import common
 
-GTFS = common.ROOT / "data" / "gtfs_frequency"
-STREETS = common.ROOT / "data" / "streets.geojson"
 BARRIOS = common.ROOT / "data" / "barrios.geojson"
 BLOCKS_CSV = common.ROOT / "output" / "blocks_lines.csv"
 ACCESS_CSV = common.ROOT / "output" / "blocks_access.csv"
@@ -52,10 +49,6 @@ _ideal = import_module("10_ideal_blocks")
 traffic_noise = _ideal.traffic_noise
 NO_ADDRESSES = _ideal.NO_ADDRESSES
 
-# El padrón de líneas se comparte con el Paso A, para que la página no muestre
-# un conjunto de líneas distinto del que se analizó.
-_attribute = import_module("07_attribute_lines")
-
 
 def round_coords(geometry):
     """Recorta la precisión de las coordenadas de un dict GeoJSON."""
@@ -65,11 +58,6 @@ def round_coords(geometry):
         return [walk(x) for x in node]
 
     return {"type": geometry["type"], "coordinates": walk(geometry["coordinates"])}
-
-
-def line_number(short_name):
-    match = re.match(r"(\d+)", short_name or "")
-    return int(match.group(1)) if match else None
 
 
 def house_range(props):
@@ -112,7 +100,7 @@ def build_blocks():
                 access[int(row["block_id"])] = row
 
     features = []
-    for feature in json.loads(STREETS.read_text(encoding="utf-8"))["features"]:
+    for feature in json.loads(common.STREETS.read_text(encoding="utf-8"))["features"]:
         props = feature["properties"]
         row = attribution.get(props["id"])
         if row is None:
@@ -150,36 +138,16 @@ def build_blocks():
 
 def build_routes():
     """Un feature por línea, con todos sus recorridos unidos y simplificados."""
-    roster = _attribute.caba_line_roster()
+    # El padrón de líneas es el mismo del Paso A, para que la página no muestre
+    # un conjunto de líneas distinto del que se analizó.
+    roster = common.caba_line_roster()
+    route_line = {route: n for route, n in common.route_lines().items() if n in roster}
 
-    route_line = {}
-    with (GTFS / "routes.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            n = line_number(row["route_short_name"])
-            if n in roster:
-                route_line[row["route_id"]] = n
-
-    shape_line = {}
-    with (GTFS / "trips.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            n = route_line.get(row["route_id"])
-            if n is not None and row.get("shape_id"):
-                shape_line[row["shape_id"]] = n
-
-    points = collections.defaultdict(list)
-    with (GTFS / "shapes.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            if row["shape_id"] in shape_line:
-                points[row["shape_id"]].append((
-                    int(row["shape_pt_sequence"]),
-                    float(row["shape_pt_lon"]),
-                    float(row["shape_pt_lat"]),
-                ))
+    # Si varias líneas comparten traza, se queda la última.
+    shape_line = {row["shape_id"]: n for row, n in common.shape_trips(route_line)}
 
     by_line = collections.defaultdict(list)
-    for shape_id, pts in points.items():
-        pts.sort()
-        coords = [(lon, lat) for _, lon, lat in pts]
+    for shape_id, coords in common.gtfs_shapes(shape_line).items():
         if len(coords) > 1:
             by_line[shape_line[shape_id]].append(
                 LineString(coords).simplify(SIMPLIFY_DEG)
@@ -190,24 +158,23 @@ def build_routes():
     # uniendo las cuadras que se les atribuyeron. Es menos suave que una traza
     # GTFS —son segmentos de callejero pegados— pero es el recorrido real.
     from_blocks = collections.defaultdict(list)
-    if BLOCKS_CSV.exists():
-        attributed = collections.defaultdict(set)
-        with BLOCKS_CSV.open(encoding="utf-8") as fh:
-            for row in csv.DictReader(fh):
-                for code in row["lines"].split():
-                    attributed[int(code)].add(int(row["block_id"]))
+    attributed = collections.defaultdict(set)
+    with BLOCKS_CSV.open(encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            for code in row["lines"].split():
+                attributed[int(code)].add(int(row["block_id"]))
 
-        missing = {n for n in attributed if n not in by_line}
-        if missing:
-            geometry_by_block = {
-                f["properties"]["id"]: f["geometry"]["coordinates"]
-                for f in json.loads(STREETS.read_text(encoding="utf-8"))["features"]
-            }
-            for number in missing:
-                for block_id in attributed[number]:
-                    coords = geometry_by_block.get(block_id)
-                    if coords and len(coords) > 1:
-                        from_blocks[number].append(LineString(coords))
+    missing = {n for n in attributed if n not in by_line}
+    if missing:
+        geometry_by_block = {
+            f["properties"]["id"]: f["geometry"]["coordinates"]
+            for f in json.loads(common.STREETS.read_text(encoding="utf-8"))["features"]
+        }
+        for number in missing:
+            for block_id in attributed[number]:
+                coords = geometry_by_block.get(block_id)
+                if coords and len(coords) > 1:
+                    from_blocks[number].append(LineString(coords))
 
     features = []
     for number in sorted(set(by_line) | set(from_blocks)):
@@ -350,8 +317,7 @@ def main():
             # Cortes propios para la capa de barrios, en cuartiles.
             norm["barrio_breaks"] = {
                 key: quantile_breaks([f["properties"][key] for f in barrios["features"]])
-                for key in ["n", "nw"] + [f"bh{s}" for s in MOMENT_SUFFIXES]
-                                       + [f"bw{s}" for s in MOMENT_SUFFIXES]
+                for key in BARRIO_KEYS if key != "tf"
             }
         (WEB_DATA / "norm.json").write_text(json.dumps(norm, indent=2), encoding="utf-8")
         print("norm.json         constantes del índice y cortes por barrio")

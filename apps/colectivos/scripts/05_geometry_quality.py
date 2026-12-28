@@ -9,12 +9,11 @@ Mide la separación entre vértices consecutivos en las tres fuentes disponibles
 y las compara. Requiere haber corrido antes:
 
     bash scripts/00_download.sh all
+    bash scripts/00_download.sh gtfs   # el GTFS completo, por su shapes.txt
 
 Uso: python3 scripts/05_geometry_quality.py
 """
 
-import collections
-import csv
 import json
 import math
 import re
@@ -78,18 +77,10 @@ def load_epok():
 
 
 def load_gtfs_shapes():
-    path = common.ROOT / "data" / "gtfs" / "shapes.txt"
-    if not path.exists():
+    folder = common.ROOT / "data" / "gtfs"
+    if not (folder / "shapes.txt").exists():
         return None
-    shapes = collections.defaultdict(list)
-    with path.open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            shapes[row["shape_id"]].append(
-                (int(row["shape_pt_sequence"]),
-                 float(row["shape_pt_lon"]),
-                 float(row["shape_pt_lat"]))
-            )
-    return [[p[1:] for p in sorted(pts)] for pts in shapes.values()]
+    return list(common.gtfs_shapes(folder=folder).values())
 
 
 def load_cnrt_kml():
@@ -117,15 +108,16 @@ def main():
     print("Referencia: una cuadra porteña mide ~110 m. Si la mediana está muy")
     print("por encima de eso, la traza no sigue las calles.")
 
+    # (nombre, cargador, fuente de 00_download.sh que lo baja)
     sources = [
-        ("EPOK  (getGeoLayer, actual)", load_epok),
-        ("GTFS  (Buenos Aires Data, 2019)", load_gtfs_shapes),
-        ("CNRT  (KML jurisdicción nacional, 2023)", load_cnrt_kml),
+        ("EPOK  (getGeoLayer, actual)", load_epok, "epok"),
+        ("GTFS  (Buenos Aires Data, 2019)", load_gtfs_shapes, "gtfs"),
+        ("CNRT  (KML jurisdicción nacional, 2023)", load_cnrt_kml, "cnrt"),
     ]
-    for name, loader in sources:
+    for name, loader, target in sources:
         data = loader()
         if data is None:
-            print(f"\n{name}\n  no descargado — corré: bash scripts/00_download.sh all")
+            print(f"\n{name}\n  no descargado — corré: bash scripts/00_download.sh {target}")
         else:
             report(name, data)
 

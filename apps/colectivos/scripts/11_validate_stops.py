@@ -17,26 +17,18 @@ Uso: python3 scripts/11_validate_stops.py
 
 import collections
 import csv
-import json
 
 from shapely import STRtree
-from shapely.geometry import LineString, Point
+from shapely.geometry import Point
 
 import common
 
 BLOCKS_CSV = common.ROOT / "output" / "blocks_lines.csv"
-STREETS = common.ROOT / "data" / "streets.geojson"
 OUTPUT_CSV = common.ROOT / "output" / "stop_validation.csv"
-
-# Distancia máxima de una parada a la cuadra a la que se la asigna. Una parada
-# está sobre la vereda, así que media calzada de margen alcanza.
-SNAP_DISTANCE_M = 30
 
 
 def main():
-    from pyproj import Transformer
-
-    to_metric = Transformer.from_crs("EPSG:4326", common.CABA_CRS, always_xy=True)
+    to_metric = common.to_metric()
 
     common.heading("Validación contra las paradas vigentes")
 
@@ -45,14 +37,10 @@ def main():
         for row in csv.DictReader(fh):
             attribution[int(row["block_id"])] = row
 
-    blocks = json.loads(STREETS.read_text(encoding="utf-8"))["features"]
-    geometries, block_ids, names = [], [], []
-    for feature in blocks:
-        coords = feature["geometry"]["coordinates"]
-        xs, ys = to_metric.transform([c[0] for c in coords], [c[1] for c in coords])
-        geometries.append(LineString(list(zip(xs, ys))))
-        block_ids.append(feature["properties"]["id"])
-        names.append(feature["properties"]["nomoficial"])
+    blocks = common.projected_blocks(to_metric)
+    geometries = [geometry for _, geometry in blocks]
+    block_ids = [props["id"] for props, _ in blocks]
+    names = [props["nomoficial"] for props, _ in blocks]
     tree = STRtree(geometries)
 
     stops = common.current_stops()
@@ -75,8 +63,7 @@ def main():
 
     for lon, lat, street, number, services in stops:
         x, y = to_metric.transform(lon, lat)
-        index = common.snap_stop(Point(x, y), tree, geometries, names,
-                                 street, SNAP_DISTANCE_M)
+        index = common.snap_stop(Point(x, y), tree, geometries, names, street)
         if index is None:
             far += 1
             continue
@@ -106,7 +93,7 @@ def main():
 
     evaluated = hits + misses
     common.heading("Resultado")
-    print(f"Paradas descartadas por estar a más de {SNAP_DISTANCE_M} m "
+    print(f"Paradas descartadas por estar a más de {common.STOP_SNAP_M} m "
           f"de cualquier cuadra: {far}")
     print(f"\nPares parada-línea evaluados: {evaluated}")
     print(f"   la cuadra ya tiene esa línea : {hits} ({100 * hits / evaluated:.1f} %)")

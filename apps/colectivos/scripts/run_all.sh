@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Corre los cuatro pasos de análisis y guarda la salida de cada uno en output/,
+# Corre todos los pasos de análisis y guarda la salida de cada uno en output/,
 # para que quede registrado el resultado y no sólo el código.
 #
 # Uso: bash scripts/run_all.sh
 #
-# Los pasos 03 y 04 necesitan pyproj. Si no está instalado se saltean con un
-# aviso, en vez de hacer fallar toda la corrida.
+# Los pasos 03 a 12 corren sólo si está pyproj, que usan casi todos; 07, 08,
+# 09, 11 y 12 necesitan además shapely y numpy. Si falta pyproj se saltean con
+# un aviso, en vez de hacer fallar toda la corrida.
 
 set -uo pipefail
 
@@ -58,6 +59,6 @@ if "$PY" -c "import pyproj" 2>/dev/null; then
   run_step 11_validate_stops.py
   run_step 08_build_web_data.py
 else
-  echo "==> 03_crs.py y 04_coverage.py salteados: falta pyproj"
+  echo "==> pasos 03 a 12 salteados: falta pyproj"
   echo "    instalalo con: pip install -r requirements.txt"
 fi

@@ -22,12 +22,10 @@ import collections
 import csv
 import json
 import math
-import re
 import statistics
 
 import common
 
-GTFS = common.ROOT / "data" / "gtfs_frequency"
 EPOK_WGS84 = common.ROOT / "data" / "routes_wgs84.json"
 OUTPUT_CSV = common.ROOT / "output" / "route_coverage.csv"
 
@@ -44,39 +42,18 @@ M_PER_DEG_LAT = 111_320
 M_PER_DEG_LON = 92_000  # a la latitud de Buenos Aires
 
 
-def line_number(short_name):
-    """Número de línea a partir del route_short_name del GTFS ('065A' -> 65)."""
-    match = re.match(r"(\d+)", short_name or "")
-    return int(match.group(1)) if match else None
-
-
 def load_gtfs_shapes_by_line():
-    """{número de línea: {shape_id: índice espacial de sus puntos}}"""
-    route_to_line = {}
-    with (GTFS / "routes.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            n = line_number(row["route_short_name"])
-            if n is not None and n < 200:
-                route_to_line[row["route_id"]] = n
+    """({número de línea: {shape_id}}, {shape_id: índice espacial de sus puntos})"""
+    route_to_line = {route: n for route, n in common.route_lines().items() if n < 200}
 
     line_to_shapes = collections.defaultdict(set)
-    with (GTFS / "trips.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            n = route_to_line.get(row["route_id"])
-            if n is not None and row.get("shape_id"):
-                line_to_shapes[n].add(row["shape_id"])
-
-    points = collections.defaultdict(list)
-    with (GTFS / "shapes.txt").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            points[row["shape_id"]].append(
-                (float(row["shape_pt_lat"]), float(row["shape_pt_lon"]))
-            )
+    for row, n in common.shape_trips(route_to_line):
+        line_to_shapes[n].add(row["shape_id"])
 
     index = {}
-    for shape_id, pts in points.items():
+    for shape_id, pts in common.gtfs_shapes().items():
         grid = collections.defaultdict(list)
-        for lat, lon in pts:
+        for lon, lat in pts:
             grid[(int(lat / CELL), int(lon / CELL))].append((lat, lon))
         index[shape_id] = grid
     return line_to_shapes, index
@@ -95,9 +72,9 @@ def distance_to_shape(grid, lat, lon):
 
 
 def main():
-    if not GTFS.exists():
+    if not common.GTFS.exists():
         raise SystemExit(
-            f"Falta {GTFS}. Corré: bash scripts/00_download.sh gtfsfreq"
+            f"Falta {common.GTFS}. Corré: bash scripts/00_download.sh gtfsfreq"
         )
 
     # EPOK en lat/lon: preferimos la descarga con srid=4326; si no está,
@@ -118,7 +95,7 @@ def main():
     line_to_shapes, index = load_gtfs_shapes_by_line()
 
     common.heading("Vigencia del GTFS 2019 frente al padrón EPOK actual")
-    print(f"Tolerancia: un vértice cuenta como coincidente si hay un punto de la")
+    print("Tolerancia: un vértice cuenta como coincidente si hay un punto de la")
     print(f"traza GTFS a menos de {TOLERANCE_M} m.\n")
 
     results = []

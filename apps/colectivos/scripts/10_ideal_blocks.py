@@ -204,7 +204,7 @@ def main():
     print("Proxy: velocidad máxima legal (Ley 2148, art. 6.2.2).\n")
     by_type = collections.Counter(r["tipo_c"] for r in rows)
     for tipo in sorted(by_type, key=lambda t: (traffic_noise(t), -by_type[t])):
-        speed = SPEED_LIMIT_KMH.get(tipo, DEFAULT_SPEED_KMH)
+        speed = speed_limit(tipo)
         mark = "" if tipo not in NO_ADDRESSES else "   (sin domicilios)"
         print(f"   {str(tipo):20s} {speed:3d} km/h -> ruido {traffic_noise(tipo):.2f}"
               f"   {by_type[tipo]:6d} cuadras{mark}")
