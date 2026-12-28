@@ -25,7 +25,6 @@ export const buttonVariants = variants(
         default:
           "h-9 gap-1.5 px-3 has-[>svg:first-child]:ps-2.5 has-[>svg:last-child]:pe-2.5 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1",
         sm: "h-8 gap-1 rounded-md px-3 text-compact has-[>svg:first-child]:ps-2 has-[>svg:last-child]:pe-2 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1.5",
-        lg: "h-10 gap-1.5 px-4 has-[>svg:first-child]:ps-3 has-[>svg:last-child]:pe-3",
         icon: "size-9 pointer-coarse:before:absolute pointer-coarse:before:-inset-1",
         "icon-sm":
           "size-8 rounded-md before:absolute before:-inset-1 pointer-coarse:before:-inset-1.5",
@@ -37,7 +36,7 @@ export const buttonVariants = variants(
   },
 );
 
-export type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
+type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
   VariantProps<typeof buttonVariants> & { className?: string };
 
 /**

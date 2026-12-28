@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import { cn } from "./utils";
-
 /**
  * Where a page sits: each ancestor as a link, then the page itself. Pages navigate up with
  * breadcrumbs, never a back arrow (DESIGN.md). `renderLink` draws a link, so that an app can pass
@@ -25,9 +23,8 @@ export function Breadcrumbs({
           <li key={item.href} className="flex items-center gap-1.5">
             {renderLink({
               ...item,
-              className: cn(
+              className:
                 "rounded-xs transition-colors duration-hover hover:text-foreground focus-ring",
-              ),
             })}
             <span aria-hidden className="text-border">
               /

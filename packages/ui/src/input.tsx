@@ -25,26 +25,3 @@ export function Input({
     <input data-slot="input" className={cn(inputVariants({ variant }), className)} {...props} />
   );
 }
-
-export const textareaVariants = variants(
-  `field-sizing-content min-h-16 max-w-full resize-none px-3 py-2.5 wrap-anywhere ${FIELD_BASE}`,
-  {
-    variants: { variant: { default: "", mono: "font-mono" } },
-    defaults: { variant: "default" },
-  },
-);
-
-/** Grows with its text (`field-sizing: content`); `className` can cap it with a max height. */
-export function Textarea({
-  className,
-  variant,
-  ...props
-}: ComponentProps<"textarea"> & VariantProps<typeof textareaVariants>) {
-  return (
-    <textarea
-      data-slot="textarea"
-      className={cn(textareaVariants({ variant }), className)}
-      {...props}
-    />
-  );
-}

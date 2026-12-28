@@ -16,27 +16,15 @@ export const Menu = MenuPrimitive.Root;
 /** Pass the control as `render` (a `Button`), so the trigger keeps the control's look. */
 export const MenuTrigger = MenuPrimitive.Trigger;
 
+/** The popup, below the trigger and aligned to its end. */
 export function MenuContent({
   className,
   children,
-  align = "end",
-  side = "bottom",
-  sideOffset = 4,
   ...props
-}: Omit<ComponentProps<typeof MenuPrimitive.Popup>, "className"> & {
-  className?: string;
-  align?: "start" | "center" | "end";
-  side?: "top" | "bottom" | "left" | "right" | "inline-start" | "inline-end";
-  sideOffset?: number;
-}) {
+}: Omit<ComponentProps<typeof MenuPrimitive.Popup>, "className"> & { className?: string }) {
   return (
     <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner
-        className="isolate z-50 outline-none"
-        align={align}
-        side={side}
-        sideOffset={sideOffset}
-      >
+      <MenuPrimitive.Positioner className="isolate z-50 outline-none" align="end" sideOffset={4}>
         <MenuPrimitive.Popup
           data-slot="menu-content"
           className={cn(
@@ -67,34 +55,5 @@ export function MenuLinkItem({
 }: Omit<ComponentProps<typeof MenuPrimitive.LinkItem>, "className"> & { className?: string }) {
   return (
     <MenuPrimitive.LinkItem data-slot="menu-link-item" className={cn(ITEM, className)} {...props} />
-  );
-}
-
-/** Items that belong together, such as the actions on one file. Label it with `MenuGroupLabel`. */
-export const MenuGroup = MenuPrimitive.Group;
-
-/** A group's label: sentence case, never uppercase. */
-export function MenuGroupLabel({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof MenuPrimitive.GroupLabel>, "className"> & { className?: string }) {
-  return (
-    <MenuPrimitive.GroupLabel
-      data-slot="menu-group-label"
-      className={cn("px-3 py-1.5 text-sm font-medium", className)}
-      {...props}
-    />
-  );
-}
-
-export function MenuSeparator({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof MenuPrimitive.Separator>, "className"> & { className?: string }) {
-  return (
-    <MenuPrimitive.Separator
-      className={cn("-mx-(--padding) my-1.5 h-px bg-border", className)}
-      {...props}
-    />
   );
 }

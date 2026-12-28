@@ -88,6 +88,6 @@ export function Field({
 }
 
 /** A message about one field, under its control. */
-export function FieldError({ className, ...props }: ComponentProps<"p">) {
+function FieldError({ className, ...props }: ComponentProps<"p">) {
   return <p role="alert" className={cn("text-xs text-destructive", className)} {...props} />;
 }
