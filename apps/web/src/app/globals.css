@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "@ivanlewin/ui/styles.css";
 
-/* This site's paper texture. `pnpm texture` rebuilds the images and prints their mean tones; those
-   must equal `--background` in the design system's styles.css. */
+/* This site's paper texture. `pnpm texture` rebuilds the images and prints their mean tones. With
+   the text grain below on, the page must show `--background` of the design system's styles.css:
+   #fafafa (light) and #0a0a0a (dark). The dark paper is a little lighter, as the grain dims it. */
 :root {
   --texture: url("/texture-light.png");
 }

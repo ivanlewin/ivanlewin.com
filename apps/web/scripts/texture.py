@@ -10,7 +10,7 @@ stronger, on a text tone. The text grain layer (`body::after` in globals.css)
 blends them over the page, so all text shows its grain at a glance; the page's
 own grain is too fine for that.
 
-Usage: pnpm texture [--dark 10] [--light 250] [--dark-gain 1.25] [--light-gain 1] [--ink-gain 6]
+Usage: pnpm texture [--dark 11] [--light 250] [--dark-gain 1.25] [--light-gain 1] [--ink-gain 6]
 Tones are sRGB grey levels (0-255). Needs only numpy.
 """
 
@@ -104,7 +104,9 @@ def build(name: str, tone: float, gain: float, kind: str = "texture") -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dark", type=float, default=10)
+    # 11, not 10: the text grain layer (globals.css) multiplies dark pages by about 0.92, so the
+    # page shows grey 10 (#0a0a0a), the --background of dark mode.
+    parser.add_argument("--dark", type=float, default=11)
     parser.add_argument("--light", type=float, default=250)
     parser.add_argument("--dark-gain", type=float, default=1.25)
     parser.add_argument("--light-gain", type=float, default=1.0)
