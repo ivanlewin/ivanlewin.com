@@ -1,9 +1,7 @@
 import { CRON_SECRET, ENVIRONMENT, SUPABASE_PROJECT_IDS } from "@/config/server";
 import type { NextRequest } from "next/server";
 import { constantTimeCompare } from "@/utils/crypto";
-import { APIError } from "@/utils/errors/api-error";
-import { buildErrorResponse } from "@/utils/response";
-import { isNonEmptyString } from "@/utils/types";
+import { APIError, errorResponse } from "@/utils/api-error";
 
 export async function GET(request: NextRequest): Promise<Response> {
   try {
@@ -15,7 +13,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       });
     }
 
-    if (!isNonEmptyString(CRON_SECRET)) {
+    if (!CRON_SECRET) {
       throw new APIError({
         code: "MISSING_CRON_SECRET",
         message: "Missing or invalid 'CRON_SECRET' environment variable.",
@@ -37,7 +35,6 @@ export async function GET(request: NextRequest): Promise<Response> {
         code: "UNAUTHORIZED",
         status: 401,
         message: "Unauthorized.",
-        description: "The Bearer token is invalid.",
       });
     }
 
@@ -66,6 +63,6 @@ export async function GET(request: NextRequest): Promise<Response> {
     return new Response();
   } catch (error) {
     console.error(error);
-    return buildErrorResponse(error);
+    return errorResponse(error);
   }
 }

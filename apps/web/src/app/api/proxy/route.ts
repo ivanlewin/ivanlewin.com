@@ -1,8 +1,6 @@
 import { PROXY_ALLOWED_ORIGINS } from "@/config/server";
 import type { NextRequest } from "next/server";
-import { APIError } from "@/utils/errors/api-error";
-import { buildErrorResponse, jsonResponse } from "@/utils/response";
-import { isValidURL } from "@/utils/types";
+import { APIError, errorResponse } from "@/utils/api-error";
 
 export async function GET(request: NextRequest): Promise<Response> {
   try {
@@ -15,7 +13,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     }
 
     const urlParam = request.nextUrl.searchParams.get("url");
-    if (!isValidURL(urlParam)) {
+    if (!urlParam || !URL.canParse(urlParam)) {
       throw new APIError({
         code: "INVALID_URL",
         message: "Invalid `url` search param.",
@@ -45,15 +43,20 @@ export async function GET(request: NextRequest): Promise<Response> {
 
       if (contentType.toLowerCase().includes("application/json")) {
         const body = await response.json();
-        return jsonResponse(body, { status: response.status });
+        return Response.json(body, { status: response.status });
       }
       const body = await response.text();
+      // fetch has already decoded the body, so the upstream encoding and length no longer apply.
+      const headers = new Headers(response.headers);
+      headers.delete("Content-Encoding");
+      headers.delete("Content-Length");
       return new Response(body, {
-        headers: response.headers,
+        headers,
         status: response.status,
         statusText: response.statusText,
       });
     } catch (error) {
+      if (error instanceof APIError) throw error;
       console.error(error);
       throw new APIError({
         code: "FETCH_ERROR",
@@ -62,6 +65,6 @@ export async function GET(request: NextRequest): Promise<Response> {
     }
   } catch (error) {
     console.error(error);
-    return buildErrorResponse(error);
+    return errorResponse(error);
   }
 }
