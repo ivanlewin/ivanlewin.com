@@ -74,6 +74,16 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     return () => clearInterval(timer);
   }, []);
 
+  // No song in the page's HTML (Spotify failed while the page was made): an empty frame of the
+  // card's size holds its place until the first answer, so the cards after it don't move.
+  if (!song && !live) {
+    return (
+      <div aria-hidden className="flex flex-col gap-3">
+        <span className="h-5" />
+        <span className="h-20 rounded-xl surface-tile" />
+      </div>
+    );
+  }
   if (!song) return null;
 
   // The time is relative to now, which the HTML cannot know: it shows after hydration.
