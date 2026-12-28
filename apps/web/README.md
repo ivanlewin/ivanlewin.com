@@ -6,7 +6,7 @@ Its functions run in São Paulo (`gru1`, `vercel.json`), next to the Neon databa
 English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The site redirects the old
 `recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.` and `oscars.` subdomains, the old `/resume/en` and `/resume/es` paths, and the old `/experiments` paths to their pages (`next.config.ts`).
 
-- `src/app/[locale]/(site)/`: the pages that scroll, with the footer. `(app)/`: the full-screen
+- `src/app/[locale]/(site)/`: the pages that scroll. `(app)/`: the full-screen
   apps (the bus map). `src/app/api/`: the cron and proxy route handlers.
 - `/recetas`: the recipe library. Recipes are JSON documents in Neon Postgres (`DATABASE_URL`, see
   `.env.example`); `pnpm --filter web db:seed` loads `data/recipes.json`. The pages are built ahead
@@ -28,6 +28,7 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
 - `/tools`: small tools, such as the 2FA QR code maker and the GPS speedometer. To add one, create
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
-- `src/components/`: the site's own components (header, footer, page frame, link cards). The
-  header has one gear: the preferences menu (language, theme, text grain on or off).
+- `src/components/`: the site's own components (header, page frame, link cards). The header
+  has my GitHub and LinkedIn links, a bar, and a gear: the preferences menu (language, theme,
+  texture on or off).
 - `pnpm --filter web texture`: rebuilds the paper textures (`scripts/texture.py`) and prints their tones.

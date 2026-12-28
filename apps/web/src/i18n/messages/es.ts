@@ -17,9 +17,6 @@ const es: Messages = {
     metar: "METAR",
     oscars: "Oscars",
   },
-  footer: {
-    connect: "Conectá conmigo",
-  },
   language: {
     label: "Idioma",
     names: { en: "English", es: "Español" },

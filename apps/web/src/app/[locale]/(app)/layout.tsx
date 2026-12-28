@@ -1,4 +1,4 @@
-/** The full-screen apps, such as the map: they fill the window under the header, with no footer.
+/** The full-screen apps, such as the map: they fill the window under the header.
  *  They turn off the text grain (globals.css), which would also grain the map. */
 export default function AppLayout({ children }: LayoutProps<"/[locale]">) {
   return (

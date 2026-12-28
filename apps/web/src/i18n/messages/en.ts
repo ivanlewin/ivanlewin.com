@@ -15,9 +15,6 @@ const en = {
     metar: "METAR",
     oscars: "Oscars",
   },
-  footer: {
-    connect: "Connect with me",
-  },
   language: {
     label: "Language",
     names: { en: "English", es: "Español" },
