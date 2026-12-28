@@ -82,7 +82,7 @@ export function DownloadMenu({ nav, formats }: { nav: Resume["nav"]; formats: Re
                 <Eye />
               </MenuLinkItem>
               <MenuLinkItem
-                href={format.href}
+                href={`${format.href}?download`}
                 download={format.fileName}
                 closeOnClick
                 aria-label={`${actions.download} ${format.label}`}
