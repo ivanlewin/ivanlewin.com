@@ -121,9 +121,6 @@ export function ResumePdf({ resume }: { resume: Resume }) {
                 ))}
               </View>
             </View>
-
-            <Compact title={resume.sectionLabels.education} items={resume.education} />
-            <Compact title={resume.sectionLabels.courses} items={resume.courses} />
           </View>
         </View>
       </Page>
@@ -142,33 +139,6 @@ function Meta({ label, value, href }: { label: string; value: string; href?: str
       ) : (
         <Text style={styles.metaValue}>{value}</Text>
       )}
-    </View>
-  );
-}
-
-function Compact({
-  title,
-  items,
-}: {
-  title: string;
-  items: Array<{ period: string; title: string; detail: string }>;
-}) {
-  if (items.length === 0) {
-    return null;
-  }
-
-  return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {items.map((item) => (
-        <View style={styles.compactItem} key={`${item.period}-${item.title}`} wrap={false}>
-          <Text style={styles.period}>{item.period}</Text>
-          <View style={styles.itemBody}>
-            <Text style={styles.compactTitle}>{item.title}</Text>
-            <Text style={styles.compactDetail}>{item.detail}</Text>
-          </View>
-        </View>
-      ))}
     </View>
   );
 }

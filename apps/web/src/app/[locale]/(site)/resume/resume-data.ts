@@ -24,8 +24,6 @@ export type Resume = {
     languages: string;
     experience: string;
     projects: string;
-    education: string;
-    courses: string;
   };
   contactLabels: {
     location: string;
@@ -50,16 +48,6 @@ export type Resume = {
     name: string;
     description: string;
     tags: string[];
-  }>;
-  education: Array<{
-    period: string;
-    title: string;
-    detail: string;
-  }>;
-  courses: Array<{
-    period: string;
-    title: string;
-    detail: string;
   }>;
 };
 
@@ -103,8 +91,6 @@ const resumes: Record<Locale, Resume> = {
       languages: "Languages",
       experience: "Experience",
       projects: "Selected impact",
-      education: "Education",
-      courses: "Courses",
     },
     contactLabels: {
       location: "Location",
@@ -169,8 +155,6 @@ const resumes: Record<Locale, Resume> = {
         tags: ["Product", "Operations", "SaaS"],
       },
     ],
-    education: [],
-    courses: [],
   },
   es: {
     title: "Currículum",
@@ -191,8 +175,6 @@ const resumes: Record<Locale, Resume> = {
       languages: "Idiomas",
       experience: "Experiencia",
       projects: "Impacto seleccionado",
-      education: "Educación",
-      courses: "Cursos",
     },
     contactLabels: {
       location: "Ubicación",
@@ -257,8 +239,6 @@ const resumes: Record<Locale, Resume> = {
         tags: ["Producto", "Operaciones", "SaaS"],
       },
     ],
-    education: [],
-    courses: [],
   },
 };
 

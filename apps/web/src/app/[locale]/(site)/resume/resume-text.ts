@@ -38,14 +38,6 @@ export function renderResumeText(resume: Resume, locale: Locale): string {
         ["", project.name, project.description, project.tags.join(", ")].join("\n"),
       ),
     ].join("\n"),
-    ...[[labels.education, resume.education] as const, [labels.courses, resume.courses] as const]
-      .filter(([, items]) => items.length > 0)
-      .map(([title, items]) =>
-        [
-          heading(title),
-          ...items.map((item) => `${item.title} (${item.period}): ${item.detail}`),
-        ].join("\n"),
-      ),
   ];
 
   return `${blocks.join("\n\n")}\n`;

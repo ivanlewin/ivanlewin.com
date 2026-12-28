@@ -111,14 +111,6 @@ export const styles = StyleSheet.create({
   job: {
     marginBottom: 18,
   },
-  period: {
-    width: 78,
-    color: "#4d4d4d",
-    fontSize: 7.4,
-  },
-  itemBody: {
-    flex: 1,
-  },
   itemTitle: {
     fontSize: 11.2,
     marginBottom: 5,
@@ -171,18 +163,5 @@ export const styles = StyleSheet.create({
   tag: {
     color: "#4d4d4d",
     fontSize: 6.5,
-  },
-  compactItem: {
-    flexDirection: "row",
-    gap: 16,
-    marginBottom: 11,
-  },
-  compactTitle: {
-    fontSize: 10.5,
-    marginBottom: 2,
-  },
-  compactDetail: {
-    color: "#4d4d4d",
-    fontSize: 7.5,
   },
 });

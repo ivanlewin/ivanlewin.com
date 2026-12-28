@@ -8,9 +8,7 @@ export function renderResumeMarkdown(resume: Resume): string {
     renderLanguages(resume),
     renderExperience(resume),
     renderProjects(resume),
-    renderCompactSection(resume.sectionLabels.education, resume.education),
-    renderCompactSection(resume.sectionLabels.courses, resume.courses),
-  ].filter(Boolean);
+  ];
 
   return `${sections.join("\n\n")}\n`;
 }
@@ -67,22 +65,6 @@ function renderProjects(resume: Resume) {
       [`### ${project.name}`, "", project.description, "", `*${project.tags.join(" · ")}*`].join(
         "\n",
       ),
-    ),
-  ].join("\n\n");
-}
-
-function renderCompactSection(
-  title: string,
-  items: Array<{ period: string; title: string; detail: string }>,
-) {
-  if (items.length === 0) {
-    return "";
-  }
-
-  return [
-    `## ${title}`,
-    ...items.map((item) =>
-      [`### ${item.title}`, "", `*${item.period}*`, "", item.detail].join("\n"),
     ),
   ].join("\n\n");
 }

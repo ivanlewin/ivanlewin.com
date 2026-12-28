@@ -6,7 +6,7 @@ import { isLocale, localizedPath } from "@/i18n/config";
 import { CompanyLogo } from "@/components/company-logo";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
-import { getResume, type Resume } from "./resume-data";
+import { getResume } from "./resume-data";
 import { ResumeToolbar } from "./resume-toolbar";
 
 // The resume as a page of the site. The same data makes the PDF (pdf/route.tsx), the Markdown
@@ -140,8 +140,6 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
               ))}
             </ul>
           </Section>
-          <Timeline title={resume.sectionLabels.education} items={resume.education} />
-          <Timeline title={resume.sectionLabels.courses} items={resume.courses} />
         </div>
       </div>
     </div>
@@ -163,23 +161,5 @@ function Meta({ label, children }: { label: string; children: ReactNode }) {
       <dt className="text-muted-foreground">{label}</dt>
       <dd>{children}</dd>
     </div>
-  );
-}
-
-function Timeline({ title, items }: { title: string; items: Resume["education"] }) {
-  if (items.length === 0) return null;
-  return (
-    <Section title={title}>
-      <ol className="flex flex-col gap-4">
-        {items.map((item) => (
-          <li key={`${item.period}-${item.title}`} className="flex flex-col gap-0.5 text-sm">
-            <span className="font-medium">{item.title}</span>
-            <span className="text-muted-foreground">
-              {item.period} · {item.detail}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </Section>
   );
 }
