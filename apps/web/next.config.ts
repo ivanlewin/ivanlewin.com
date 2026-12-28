@@ -44,6 +44,11 @@ const config: NextConfig = {
       ["/experiments/:path*", "/experiments/:path*"],
       ["/:path+", "/experiments/:path+"],
     ]),
+    // The METAR page was its own project, at metar.ivanlewin.com.
+    ...moved("metar.ivanlewin.com", [
+      ["/", "/metar"],
+      ["/:path+", "/metar"],
+    ]),
     // The Spanish word, an address I hand out.
     { source: "/curriculum", destination: "/es/resume", permanent: false },
     { source: "/curriculum/:path+", destination: "/es/resume/:path+", permanent: false },

@@ -1,0 +1,13 @@
+/* The flight categories' usual colors: VFR green, MVFR blue, IFR red, LIFR magenta. */
+:root {
+  --vfr: oklch(0.52 0.14 150);
+  --mvfr: oklch(0.5 0.15 255);
+  --ifr: oklch(0.55 0.2 27);
+  --lifr: oklch(0.5 0.2 330);
+}
+.dark {
+  --vfr: oklch(0.78 0.15 150);
+  --mvfr: oklch(0.75 0.13 250);
+  --ifr: oklch(0.72 0.17 25);
+  --lifr: oklch(0.74 0.16 330);
+}
