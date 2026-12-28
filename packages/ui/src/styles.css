@@ -191,6 +191,31 @@
     0 2px 4px -2px oklch(0 0 0 / 0.1);
 }
 
+/* A text link's underline, drawn as a 1px background line under the whole link. Unlike
+ * `text-decoration`, it also runs under the icons in the link (a logo, the external-link arrow).
+ * The line's color is a registered property, so the hover color fades. Forced colors drop
+ * backgrounds, so there the link gets a plain underline. */
+@property --link-line {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+@utility link-underline {
+  --link-line: var(--border);
+  background-image: linear-gradient(var(--link-line), var(--link-line));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  transition: --link-line var(--transition-duration-hover) ease-out;
+
+  &:hover {
+    --link-line: var(--foreground);
+  }
+  @media (forced-colors: active) {
+    text-decoration-line: underline;
+  }
+}
+
 /* An element that enters: a short fade. On a landing page only the hero enters (DESIGN.md). */
 @keyframes enter {
   from {

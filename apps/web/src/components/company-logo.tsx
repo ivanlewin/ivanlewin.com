@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-// The logos of the companies I worked for, in public/logos/, drawn in the text's color: each file
+// The logos of the companies I worked for, shown before their names, in public/logos/, drawn in the text's color: each file
 // is only a mask (its alpha), and the span paints `currentColor` through it. Sizes are in em, so a
 // logo follows the text around it; each sits on the baseline at about the height of a capital.
 
@@ -12,7 +12,7 @@ const LOGOS = {
 
 export type Company = keyof typeof LOGOS;
 
-/** A company's logo after its name. Decorative: the name next to it says the same. */
+/** A company's logo, before its name. Decorative: the name next to it says the same. */
 export function CompanyLogo({ company }: { company: Company }) {
   const logo = LOGOS[company];
   const style: CSSProperties = {
@@ -25,7 +25,7 @@ export function CompanyLogo({ company }: { company: Company }) {
     <span
       aria-hidden="true"
       style={style}
-      className="ms-[0.3em] inline-block bg-current mask-contain mask-center mask-no-repeat print:[print-color-adjust:exact]"
+      className="me-[0.3em] inline-block bg-current mask-contain mask-center mask-no-repeat print:[print-color-adjust:exact]"
     />
   );
 }

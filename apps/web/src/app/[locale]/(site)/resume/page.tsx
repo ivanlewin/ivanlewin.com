@@ -108,8 +108,9 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
                     <h3 className="font-medium">
                       {job.role},{" "}
                       <ExternalLink href={job.companyUrl}>
-                        {job.company}
                         <CompanyLogo company={job.logo} />
+                        {"\u2060"}
+                        {job.company}
                       </ExternalLink>
                     </h3>
                     <p className="text-sm text-muted-foreground tabular-nums">{job.period}</p>

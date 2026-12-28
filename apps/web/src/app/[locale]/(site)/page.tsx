@@ -32,8 +32,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           {formatRich(messages.home.role, {
             company: (
               <ExternalLink href="https://endless.app">
-                Endless
                 <CompanyLogo company="endless" />
+                {"\u2060"}Endless
               </ExternalLink>
             ),
           })}
