@@ -3,12 +3,12 @@ import type { Metadata, Viewport } from "next";
 import { TikTok_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 
+import { PreferenceScripts } from "@/components/preference-scripts";
 import { SiteHeader } from "@/components/site-header";
+import { PreferencesSync } from "@/components/text-grain";
 import { I18nProvider } from "@/i18n/client";
 import { LOCALES, isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
-import { ThemeSync } from "@ivanlewin/ui/theme";
-import { ThemeScript } from "@ivanlewin/ui/theme-script";
 
 import "../globals.css";
 
@@ -56,10 +56,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} className={sans.variable} suppressHydrationWarning>
       <head>
-        <ThemeScript />
+        <PreferenceScripts />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <ThemeSync />
+        <PreferencesSync />
         <I18nProvider locale={locale} messages={messages}>
           <SiteHeader />
           {children}

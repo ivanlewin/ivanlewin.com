@@ -31,6 +31,14 @@ const es: Messages = {
     dark: "Oscuro",
     system: "Sistema",
   },
+  texture: {
+    label: "Textura",
+    on: "Activada",
+    off: "Desactivada",
+  },
+  preferences: {
+    label: "Preferencias",
+  },
   notFound: {
     title: "Esta página no existe",
     home: "Ir al inicio",

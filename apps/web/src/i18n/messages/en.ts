@@ -29,6 +29,14 @@ const en = {
     dark: "Dark",
     system: "System",
   },
+  texture: {
+    label: "Texture",
+    on: "On",
+    off: "Off",
+  },
+  preferences: {
+    label: "Preferences",
+  },
   notFound: {
     title: "This page doesn't exist",
     home: "Go to the home page",

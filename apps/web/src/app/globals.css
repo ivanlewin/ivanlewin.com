@@ -20,7 +20,8 @@ body {
    dark ones. So all text gets the grain, at every size and color, and muted text gets less of it.
 
    `--text-grain` is the strength, from 0 (off) to 1. A page turns it off with `data-grain="off"`
-   on any element (the map does). Print and forced colors never show it. */
+   on any element (the map does). The visitor turns it off in the preferences menu, which puts
+   `data-grain="off"` on <html> (text-grain.tsx). Print and forced colors never show it. */
 :root {
   --text-grain: 1;
   --grain: url("/ink-dark.png");
@@ -48,6 +49,7 @@ body::after {
     display: none;
   }
 }
+html[data-grain="off"] body::after,
 body:has([data-grain="off"])::after {
   display: none;
 }

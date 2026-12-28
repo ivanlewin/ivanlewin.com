@@ -27,5 +27,6 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
 - `/experiments`: small experiments, such as the GPS speedometer. To add one, create
   `experiments/<name>/page.tsx` and add a card to `experiments/page.tsx`.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
-- `src/components/`: the site's own components (header, footer, page frame, link cards).
+- `src/components/`: the site's own components (header, footer, page frame, link cards). The
+  header has one gear: the preferences menu (language, theme, text grain on or off).
 - `pnpm --filter web texture`: rebuilds the paper textures (`scripts/texture.py`) and prints their tones.
