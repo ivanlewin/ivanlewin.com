@@ -59,7 +59,7 @@ export function DownloadMenu({ nav, formats }: { nav: Resume["nav"]; formats: Re
         render={
           <Button>
             <Download />
-            {nav.download}
+            {nav.export}
             <ChevronDown />
           </Button>
         }
