@@ -25,14 +25,14 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   answers from a 2-minute cache; the page is built with the Buenos Aires airports
   (SABE, SAEZ, SADF, SADP, SADM) and keeps the codes in `?ids=`.
 - `/oscars` ("Oscars predictions", hidden: not in the header or on the home page): a ballot for the 98th Academy Awards. The nominees (`nominees.ts`) and the winners
-  (`winners.ts`) are fixed data; the picks are in Postgres. A name opens its ballot (`/oscars?name=…`), with no password: table
-  `oscar_users` has the names, and `oscar_bets` has one row for each name, year and category. A share link holds the picks as one
+  (`winners.ts`) are fixed data; the picks are in Postgres. A signed-in person opens their own ballot, found by their name in
+  table `users`: table `oscar_users` has the names, and `oscar_bets` has one row for each name, year and category. A share link holds the picks as one
   character per category (the nominee's position in base 36), so do not change the nominee order.
   `/oscars/compare?name=…&votes=…` shows a friend's picks next to the last ballot opened in that browser.
 - `/readinglist` ("My reading list", hidden like `/oscars`): a list of books to read, in Postgres (table `books`). A book added by ISBN gets its details
   from Open Library's Books API, which the browser calls directly (`open-library.ts`).
-- The hidden pages have no sign-in (my choice, for now): anyone with the address can change
-  them. Each saves with server actions (`actions.ts`) that check the data's shape, and renders on
+- The hidden pages need a sign-in: an email link (Resend), for the people in table `users`
+  (`pnpm --filter web db:user` adds one). Only an admin can change the reading list. Each page saves with server actions (`actions.ts`) that check the data's shape, and renders on
   each request. `pnpm --filter web db:tables` makes their tables. Data from the time before, in a
   browser's localStorage, moves to the database when that browser opens the page.
 - The home page shows the song that plays on my Spotify, or the last one. The page goes out at once

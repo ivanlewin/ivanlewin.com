@@ -12,7 +12,7 @@ import { constantTimeCompare } from "@/utils/crypto";
 // table `sessions` and a cookie with `id.secret`. The table has only the SHA-256 hash of the
 // secret, so a copy of the database cannot sign anyone in.
 
-export const SESSION_COOKIE = "session";
+const SESSION_COOKIE = "session";
 const SESSION_DAYS = 90;
 
 export type User = { id: number; email: string; name: string; admin: boolean };

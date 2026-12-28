@@ -19,10 +19,8 @@ body {
    pixels and barely moves light ones; on dark pages `multiply` dims light pixels and barely moves
    dark ones. So all text gets the grain, at every size and color, and muted text gets less of it.
 
-   `--text-grain` is the strength, from 0 (off) to 1. A page turns it off with `data-grain="off"`
-   on any element (the map does). Print and forced colors never show it. */
+   A page turns it off with `data-grain="off"` on any element (the map does). Print and forced colors never show it. */
 :root {
-  --text-grain: 1;
   --grain: url("/ink-dark.png");
   --grain-blend: screen;
 }
@@ -42,7 +40,6 @@ body::after {
   pointer-events: none;
   background: var(--grain) 0 0 / 600px;
   mix-blend-mode: var(--grain-blend);
-  opacity: var(--text-grain);
 
   @media print, (forced-colors: active) {
     display: none;
