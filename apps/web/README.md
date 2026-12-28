@@ -1,8 +1,8 @@
 # web
 
 [ivanlewin.com](https://ivanlewin.com) (Vercel project `ivanlewin.com`, root directory `apps/web`).
-The functions' region is set in the Vercel project settings, not in `vercel.json`. The Neon database is in
-São Paulo (`sa-east-1`).
+The functions run in Washington, D.C. (`iad1`, set in the Vercel project settings, not in `vercel.json`),
+next to the Neon database (`us-east-1`, a Vercel storage connected to the project).
 
 English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The site redirects the old
 `recetas.`, `colectivos.`, `resume.`, `experiments.`, `metar.`, `oscars.` and `readinglist.` subdomains, the old `/resume/en` and `/resume/es` paths, and the old `/experiments` paths to their pages (`next.config.ts`).
