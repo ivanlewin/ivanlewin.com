@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { PreferenceScripts } from "@/components/preference-scripts";
 import { SiteHeader } from "@/components/site-header";
-import { PreferencesSync } from "@/components/text-grain";
+import { PreferencesSync } from "@/components/texture";
 import { I18nProvider } from "@/i18n/client";
 import { LOCALES, isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";

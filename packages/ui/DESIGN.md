@@ -21,13 +21,30 @@ Tokens, primitives and taste rules for the apps in this repository, modeled on E
 - Dark mode is the `.dark` class on `<html>`, set before paint by `ThemeScript`.
 - Check every visual change in light and in dark.
 
+## Layers
+
+The page is a stack. Each layer works on any layer under it.
+
+1. **Base**: `bg-background`, with `--texture` on it when the app sets one. The base is the only
+   thing that knows about the texture. ivanlewin.com turns the texture off with
+   `data-texture="off"` on `<html>`: the base is then plain `--background`, the same tone.
+2. **Layers in the page's flow**: cards (`surface-tile`, `bg-layer`), fields (`bg-field`), tints
+   (`bg-muted`, `bg-secondary`), borders and text. They are see-through, so the base shows through
+   them, and a tint on a card is darker (lighter in dark) than a tint on the base, as it should be.
+   Their alphas give the tones the opaque colors had.
+3. **Opaque layers**: what floats over other content or must hide it. Popups (`surface-popup`),
+   sticky bars (`bg-background`) and sticky table cells (`bg-card`).
+4. **Top**: an app can put an effect over all of it; ivanlewin.com's text grain goes away with the
+   texture.
+
 ## Taste rules
 
 - Neutral by default. Color only where it means something (destructive, invalid). Never on hover.
 - Mute with `text-muted-foreground`, never with opacity. Text has two tones.
 - No pills on buttons, inputs or menus: use the radius scale. Nested corners: inner = outer − padding
   (`rounded-concentric`).
-- No gradients, glow, blur or translucent surfaces. Shadows are subtle; only the top layer has one.
+- No gradients, glow or blur. See-through surfaces only as layers (see "Layers"), never glassy
+  popups. Shadows are subtle; only the top layer has one.
 - No card inside a card. A border or background that means nothing goes.
 - Sentence case everywhere. No uppercase labels, no `tracking-tight`, never below `text-xs`.
 - One page title style (`text-2xl font-semibold`), one section heading style (`text-sm font-medium`).

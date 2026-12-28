@@ -13,6 +13,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-layer: var(--layer);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-field: var(--field);
@@ -54,21 +55,28 @@
 
 :root {
   color-scheme: light;
-  /* An app can put a texture behind the page (`--texture`); this is its mean tone, so a solid
-     surface matches the page. */
+  /* Layers (DESIGN.md, "Layers"). The base is `--background`, with an optional texture image on
+     it (`--texture`, set by the app); `--background` is the texture's mean tone, so the page has
+     the same tone with or without it. Everything in the page's flow is a see-through layer on the
+     base: `--layer` (cards, fields) and the tints (`--muted`, `--secondary`). Their alphas give the
+     tones the old opaque colors had, and the base shows through them. Only what floats over other
+     content or must hide it (popups, sticky bars, sticky table cells) is opaque: `--popover`,
+     `--card`. */
   --background: oklch(0.986 0 0); /* #fafafa: the light paper's mean tone */
   --texture: none;
   --foreground: oklch(0.145 0 0); /* #0a0a0a */
+  --layer: oklch(1 0 0 / 70%);
   --card: oklch(1 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
-  --field: oklch(1 0 0);
+  --field: var(--layer);
   --primary: oklch(0.145 0 0);
   --primary-foreground: oklch(0.985 0 0); /* #fafafa */
-  --secondary: oklch(0.955 0.002 286);
-  --secondary-hover: oklch(0.925 0.003 286);
-  --muted: oklch(0.955 0.002 286);
-  --muted-hover: oklch(0.955 0.002 286);
+  /* Black at 4% on #fafafa is the old oklch(0.955); at 8%, oklch(0.925). */
+  --secondary: oklch(0 0 0 / 4%);
+  --secondary-hover: oklch(0 0 0 / 8%);
+  --muted: oklch(0 0 0 / 4%);
+  --muted-hover: oklch(0 0 0 / 4%);
   --muted-foreground: oklch(0.54 0.009 286);
   --destructive: oklch(0.53 0.22 27);
   --success: oklch(0.52 0.14 150);
@@ -88,16 +96,18 @@
     color-scheme: dark;
     --background: oklch(0.145 0 0); /* #0a0a0a: the dark paper's mean tone */
     --foreground: oklch(0.985 0 0); /* #fafafa */
+    /* White on #0a0a0a: 5% is the old oklch(0.2), 11.5% oklch(0.27), 16.5% oklch(0.32). */
+    --layer: oklch(1 0 0 / 5%);
     --card: oklch(0.2 0.004 286);
     --popover: oklch(0.21 0.004 286);
     --popover-foreground: var(--foreground);
-    --field: oklch(0.2 0.004 286);
+    --field: var(--layer);
     --primary: oklch(0.985 0 0);
     --primary-foreground: oklch(0.145 0 0);
-    --secondary: oklch(0.27 0.005 286);
-    --secondary-hover: oklch(0.32 0.006 286);
-    --muted: oklch(0.27 0.005 286);
-    --muted-hover: color-mix(in oklab, var(--muted) 60%, transparent);
+    --secondary: oklch(1 0 0 / 11.5%);
+    --secondary-hover: oklch(1 0 0 / 16.5%);
+    --muted: oklch(1 0 0 / 11.5%);
+    --muted-hover: oklch(1 0 0 / 7%);
     --muted-foreground: oklch(0.71 0.008 286);
     /* Lifted for dark: at the light value red text fails contrast on the page. */
     --destructive: oklch(0.68 0.19 27);
@@ -149,10 +159,10 @@
   border-radius: calc(var(--radius) - var(--padding, 0.25rem));
 }
 
-/* A content card in the page's flow. Forced colors drop backgrounds, so the edge becomes an
- * outline there; an outline keeps the card's size. */
+/* A content card in the page's flow: a see-through layer, so the base shows through. Forced
+ * colors drop backgrounds, so the edge becomes an outline there; an outline keeps the card's size. */
 @utility surface-tile {
-  background-color: var(--card);
+  background-color: var(--layer);
   box-shadow: 0 0 0 1px var(--hairline);
 
   @media (forced-colors: active) {

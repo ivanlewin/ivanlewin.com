@@ -11,7 +11,7 @@ import { Blend, Globe, Monitor, Moon, Settings, Sun } from "@ivanlewin/ui/icons"
 import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "@ivanlewin/ui/menu";
 import { useTheme, type ThemeChoice } from "@ivanlewin/ui/theme";
 
-import { useTextGrain } from "./text-grain";
+import { useTexture } from "./texture";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 const THEME_ICONS = { light: Sun, dark: Moon, system: Monitor } satisfies Record<
@@ -25,8 +25,8 @@ const NEXT_THEME = { system: "light", light: "dark", dark: "system" } as const s
 >;
 
 /**
- * A gear that opens the visitor's preferences: language, theme and text grain. Each row shows the
- * current value, and a click moves to the next one. Theme and grain keep the menu open, so the
+ * A gear that opens the visitor's preferences: language, theme and texture. Each row shows the
+ * current value, and a click moves to the next one. Theme and texture keep the menu open, so the
  * visitor sees the change at once; the language row is a link to the same page in the next
  * language, and it saves the choice for the proxy.
  */
@@ -35,7 +35,7 @@ export function PreferencesMenu() {
   const locale = useLocale();
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
-  const grain = useTextGrain();
+  const texture = useTexture();
   const nextLocale = LOCALES[(LOCALES.indexOf(locale) + 1) % LOCALES.length] ?? LOCALES[0];
   const ThemeIcon = THEME_ICONS[theme];
 
@@ -74,9 +74,9 @@ export function PreferencesMenu() {
             {messages.theme[theme]}
           </Row>
         </MenuItem>
-        <MenuItem closeOnClick={false} onClick={() => grain.setGrain(!grain.on)}>
+        <MenuItem closeOnClick={false} onClick={() => texture.setTexture(!texture.on)}>
           <Row icon={<Blend />} label={messages.texture.label}>
-            {grain.on ? messages.texture.on : messages.texture.off}
+            {texture.on ? messages.texture.on : messages.texture.off}
           </Row>
         </MenuItem>
       </MenuContent>

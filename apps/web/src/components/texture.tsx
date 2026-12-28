@@ -4,16 +4,17 @@ import { useLayoutEffect, useSyncExternalStore } from "react";
 
 import { ThemeSync } from "@ivanlewin/ui/theme";
 
-import { GRAIN_KEY } from "./text-grain-constants";
+import { TEXTURE_KEY } from "./texture-constants";
 
-// The visitor's choice to show the text grain (globals.css) or not. "off" puts `data-grain="off"`
-// on <html>; `TextGrainScript` does it before the first paint, and the choice syncs across tabs.
+// The visitor's choice of texture (globals.css): on, the base is paper and the text has grain;
+// off, the base is a solid color and the text is plain. "off" puts `data-texture="off"` on <html>;
+// `PreferenceScripts` does it before the first paint, and the choice syncs across tabs.
 
-const CHANGE_EVENT = "graintextchange";
+const CHANGE_EVENT = "texturechange";
 
 function readOn(): boolean {
   try {
-    return localStorage.getItem(GRAIN_KEY) !== "off";
+    return localStorage.getItem(TEXTURE_KEY) !== "off";
   } catch {
     return true;
   }
@@ -21,13 +22,13 @@ function readOn(): boolean {
 
 function apply(on: boolean) {
   const root = document.documentElement;
-  if (on) delete root.dataset.grain;
-  else root.dataset.grain = "off";
+  if (on) delete root.dataset.texture;
+  else root.dataset.texture = "off";
 }
 
 function subscribe(onChange: () => void) {
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== GRAIN_KEY) return;
+    if (event.key !== TEXTURE_KEY) return;
     apply(readOn());
     onChange();
   };
@@ -39,10 +40,10 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function setGrain(on: boolean) {
+function setTexture(on: boolean) {
   try {
-    if (on) localStorage.removeItem(GRAIN_KEY);
-    else localStorage.setItem(GRAIN_KEY, "off");
+    if (on) localStorage.removeItem(TEXTURE_KEY);
+    else localStorage.setItem(TEXTURE_KEY, "off");
   } catch {
     // Storage can be blocked; the choice then holds for this page only.
   }
@@ -50,26 +51,26 @@ function setGrain(on: boolean) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-function TextGrainSync() {
+function TextureSync() {
   useLayoutEffect(() => apply(readOn()), []);
   return null;
 }
 
 /**
- * Puts the theme and the grain choice back on <html> when React renders it again (see
+ * Puts the theme and the texture choice back on <html> when React renders it again (see
  * `ThemeSync`). Render it in the layout that renders <html>.
  */
 export function PreferencesSync() {
   return (
     <>
       <ThemeSync />
-      <TextGrainSync />
+      <TextureSync />
     </>
   );
 }
 
 /** The server knows no choice, so it renders "on"; the client corrects it after hydration. */
-export function useTextGrain(): { on: boolean; setGrain: (on: boolean) => void } {
+export function useTexture(): { on: boolean; setTexture: (on: boolean) => void } {
   const on = useSyncExternalStore(subscribe, readOn, () => true);
-  return { on, setGrain };
+  return { on, setTexture };
 }
