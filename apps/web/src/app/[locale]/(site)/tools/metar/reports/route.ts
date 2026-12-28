@@ -1,7 +1,7 @@
 import { parseIds } from "../stations";
 import { FRESH_FOR, getWeather } from "../weather";
 
-/** GET /metar/reports?ids=SABE,SAME: the reports as JSON, for the page's refreshes and searches. */
+/** GET /tools/metar/reports?ids=SABE,SAME: the reports as JSON, for the page's refreshes and searches. */
 export async function GET(request: Request) {
   const ids = parseIds(new URL(request.url).searchParams.get("ids") ?? "");
   if (ids.length === 0) return Response.json({ error: "No valid ICAO codes" }, { status: 400 });

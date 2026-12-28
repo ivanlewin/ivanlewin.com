@@ -19,8 +19,8 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
 - `/resume`: my resume. One data file (`resume-data.ts`) makes the page, the PDF (`/resume/pdf`,
   react-pdf, with the font and the portrait in `assets/resume/`), the Markdown (`/resume/markdown`) and the plain text
   (`/resume/text`).
-- `/metar`: METARs and TAFs of any airports, from the JSON endpoints behind aviationweather.gov's
-  own METAR page (`weather.ts`). The browser asks `/metar/reports?ids=…`, which this server
+- `/tools/metar` (`/metar` before; it redirects): METARs and TAFs of any airports, from the JSON endpoints behind aviationweather.gov's
+  own METAR page (`weather.ts`). The browser asks `/tools/metar/reports?ids=…`, which this server
   answers from a 2-minute cache; the page is built with the Buenos Aires airports
   (SABE, SAEZ, SADF, SADP, SADM) and keeps the codes in `?ids=`.
 - `/oscars` ("Oscars predictions", hidden: not in the header or on the home page): a ballot for the 98th Academy Awards. The nominees (`nominees.ts`) and the winners

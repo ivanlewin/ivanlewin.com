@@ -37,7 +37,7 @@ export function MetarBoard({ initial }: { initial: Weather | null }) {
     const request = ++latest.current;
     setStatus("loading");
     try {
-      const response = await fetch(`/metar/reports?ids=${next.join(",")}`);
+      const response = await fetch(`/tools/metar/reports?ids=${next.join(",")}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = (await response.json()) as Weather;
       if (request !== latest.current) return;

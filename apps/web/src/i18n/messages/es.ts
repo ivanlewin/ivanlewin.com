@@ -15,7 +15,6 @@ const es: Messages = {
     recetas: "Recetas",
     colectivos: "Colectivos",
     resume: "Currículum",
-    metar: "METAR",
   },
   language: {
     label: "Idioma",

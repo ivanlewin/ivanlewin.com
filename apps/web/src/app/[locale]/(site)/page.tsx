@@ -16,7 +16,6 @@ function summaries(messages: Messages): Record<SitePage, string> {
     tools: messages.tools.summary,
     recetas: messages.recetas.summary,
     colectivos: messages.colectivos.summary,
-    metar: messages.metar.summary,
   };
 }
 

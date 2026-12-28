@@ -13,7 +13,6 @@ const en = {
     recetas: "Recipes",
     colectivos: "Colectivos",
     resume: "Resume",
-    metar: "METAR",
   },
   language: {
     label: "Language",

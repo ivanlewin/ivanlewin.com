@@ -19,14 +19,14 @@ export const revalidate = 120;
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/metar">): Promise<Metadata> {
+}: PageProps<"/[locale]/tools/metar">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { metar } = await getMessages(locale);
   return { title: metar.title, description: metar.summary };
 }
 
-export default async function MetarPage({ params }: PageProps<"/[locale]/metar">) {
+export default async function MetarPage({ params }: PageProps<"/[locale]/tools/metar">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const messages = await getMessages(locale);
@@ -35,6 +35,7 @@ export default async function MetarPage({ params }: PageProps<"/[locale]/metar">
 
   return (
     <ToolPage
+      breadcrumbs={[{ href: "/tools", label: messages.tools.title }]}
       title={messages.metar.title}
       description={
         <p>

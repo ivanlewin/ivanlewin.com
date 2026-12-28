@@ -1,8 +1,8 @@
 /**
  * The site's pages, in the order of the header's navigation and the home page's cards. A page
- * not in the list still opens from its link, but the site doesn't show it: /oscars, /readinglist.
+ * not in the list still opens from its link, but the site doesn't show it: /oscars, /readinglist. METAR is a tool (/tools/metar).
  */
-export const SITE_PAGES = ["resume", "tools", "recetas", "colectivos", "metar"] as const;
+export const SITE_PAGES = ["resume", "tools", "recetas", "colectivos"] as const;
 
 export type SitePage = (typeof SITE_PAGES)[number];
 

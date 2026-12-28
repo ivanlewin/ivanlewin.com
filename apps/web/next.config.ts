@@ -52,8 +52,8 @@ const config: NextConfig = {
     { source: "/es/experiments/:path+", destination: "/es/tools/:path+", permanent: true },
     // The METAR page was its own project, at metar.ivanlewin.com.
     ...moved("metar.ivanlewin.com", [
-      ["/", "/metar"],
-      ["/:path+", "/metar"],
+      ["/", "/tools/metar"],
+      ["/:path+", "/tools/metar"],
     ]),
     // The Oscars ballot was its own project, at oscars.ivanlewin.com. Share links keep their query.
     ...moved("oscars.ivanlewin.com", [
@@ -66,6 +66,9 @@ const config: NextConfig = {
       ["/", "/readinglist"],
       ["/:path+", "/readinglist"],
     ]),
+    // METAR was a page of its own before it became a tool.
+    { source: "/metar", destination: "/tools/metar", permanent: true },
+    { source: "/es/metar", destination: "/es/tools/metar", permanent: true },
     // The OTP tool made only QR codes at first, under this name.
     { source: "/tools/google-auth-qr-gen", destination: "/tools/otp", permanent: true },
     { source: "/es/tools/google-auth-qr-gen", destination: "/es/tools/otp", permanent: true },
