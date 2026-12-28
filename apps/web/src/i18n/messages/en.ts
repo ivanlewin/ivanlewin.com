@@ -45,8 +45,8 @@ const en = {
   },
   speedometer: {
     title: "Speedometer",
-    summary: "Your speed from the phone's GPS, in km/h.",
-    unit: "km/h",
+    summary: "Your speed from the device's GPS.",
+    units: { label: "Units", kmh: "km/h", mph: "mph", ms: "m/s", kt: "kt" },
     waiting: "Waiting for your location",
     unsupported: "This browser can't share your location.",
     denied: "Location access is off. Allow it to see your speed.",

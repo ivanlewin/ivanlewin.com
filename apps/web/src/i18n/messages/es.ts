@@ -47,8 +47,8 @@ const es: Messages = {
   },
   speedometer: {
     title: "Velocímetro",
-    summary: "Tu velocidad según el GPS del teléfono, en km/h.",
-    unit: "km/h",
+    summary: "Tu velocidad según el GPS del dispositivo.",
+    units: { label: "Unidades", kmh: "km/h", mph: "mph", ms: "m/s", kt: "kt" },
     waiting: "Esperando tu ubicación",
     unsupported: "Este navegador no puede compartir tu ubicación.",
     denied: "El acceso a la ubicación está desactivado. Activalo para ver tu velocidad.",
