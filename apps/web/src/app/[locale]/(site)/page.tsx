@@ -16,10 +16,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     // Optically centered: a little above the middle, because a centered block looks low.
     <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pb-[12vh] text-center">
       <div className="flex animate-enter flex-col items-center gap-3">
-        <h1 className="text-5xl font-semibold text-balance text-ink sm:text-6xl">
-          {messages.meta.title}
-        </h1>
-        <p className="text-lg text-balance text-ink-muted">{messages.home.role}</p>
+        <h1 className="text-5xl font-semibold text-balance sm:text-6xl">{messages.meta.title}</h1>
+        <p className="text-lg text-balance text-muted-foreground">{messages.home.role}</p>
       </div>
       <nav className="flex animate-enter flex-wrap justify-center gap-1">
         {LINKS.map((link) => (

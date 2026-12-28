@@ -44,10 +44,8 @@ export default async function ResumePage({ params }: PageProps<"/[locale]/resume
 
       <header className="flex flex-col gap-2">
         <p className="text-sm text-muted-foreground">{resume.person.location}</p>
-        <h1 className="text-4xl font-semibold text-balance text-ink sm:text-5xl">
-          {resume.person.name}
-        </h1>
-        <p className="text-lg text-ink-muted">{resume.person.role}</p>
+        <h1 className="text-4xl font-semibold text-balance sm:text-5xl">{resume.person.name}</h1>
+        <p className="text-lg text-muted-foreground">{resume.person.role}</p>
         <p className="mt-2 max-w-prose text-pretty text-muted-foreground">{resume.summary}</p>
       </header>
 

@@ -6,10 +6,11 @@ It then prints the tone as an OKLCH value: put that value in --background in
 packages/ui/src/styles.css, so that the solid surfaces match the page.
 
 It also builds the ink textures (public/ink-*.png): the same grain, much
-stronger, on a text tone. Text filled with them (`text-ink` in globals.css)
-shows its grain at a glance; the page's own grain is too fine for that.
+stronger, on a text tone. The text grain layer (`body::after` in globals.css)
+blends them over the page, so all text shows its grain at a glance; the page's
+own grain is too fine for that.
 
-Usage: pnpm texture [--dark 20] [--light 250] [--dark-gain 1.25] [--light-gain 1] [--ink-gain 6]
+Usage: pnpm texture [--dark 10] [--light 250] [--dark-gain 1.25] [--light-gain 1] [--ink-gain 6]
 Tones are sRGB grey levels (0-255). Needs only numpy.
 """
 
@@ -103,7 +104,7 @@ def build(name: str, tone: float, gain: float, kind: str = "texture") -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dark", type=float, default=20)
+    parser.add_argument("--dark", type=float, default=10)
     parser.add_argument("--light", type=float, default=250)
     parser.add_argument("--dark-gain", type=float, default=1.25)
     parser.add_argument("--light-gain", type=float, default=1.0)

@@ -13,41 +13,40 @@ body {
   background-size: 600px;
 }
 
-/* Textured ink: text filled with a strong paper grain (`pnpm texture` builds ink-*.png), dark on
-   light pages and light on dark ones, near `--foreground`. Muted ink lays the page's own color
-   over it, to about the tone of `--muted-foreground`. */
+/* Text grain: one layer of strong paper grain over the whole page (`pnpm texture` builds ink-*.png).
+   Its blend mode grains the ink and leaves the paper as it is: on light pages `screen` lifts dark
+   pixels and barely moves light ones; on dark pages `multiply` dims light pixels and barely moves
+   dark ones. So all text gets the grain, at every size and color, and muted text gets less of it.
+
+   `--text-grain` is the strength, from 0 (off) to 1. A page turns it off with `data-grain="off"`
+   on any element (the map does). Print and forced colors never show it. */
 :root {
-  --ink: url("/ink-dark.png");
-  --ink-muted-veil: 42%;
+  --text-grain: 1;
+  --grain: url("/ink-dark.png");
+  --grain-blend: screen;
 }
 .dark {
-  --ink: url("/ink-light.png");
-  --ink-muted-veil: 30%;
+  --grain: url("/ink-light.png");
+  --grain-blend: multiply;
 }
-@utility text-ink {
-  color: transparent;
-  background-image: var(--ink);
-  background-size: 600px;
-  background-clip: text;
-  -webkit-background-clip: text;
-
-  /* Print drops backgrounds and forced colors drop images: solid text there. */
-  @media print, (forced-colors: active) {
-    color: var(--foreground);
-    background: none;
-  }
+body {
+  position: relative;
 }
-@utility text-ink-muted {
-  color: transparent;
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--background) var(--ink-muted-veil), transparent) 0 0),
-    var(--ink);
-  background-size: 600px;
-  background-clip: text;
-  -webkit-background-clip: text;
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Over the page, under menus and popups (z-50). */
+  z-index: 40;
+  pointer-events: none;
+  background: var(--grain) 0 0 / 600px;
+  mix-blend-mode: var(--grain-blend);
+  opacity: var(--text-grain);
 
   @media print, (forced-colors: active) {
-    color: var(--muted-foreground);
-    background: none;
+    display: none;
   }
+}
+body:has([data-grain="off"])::after {
+  display: none;
 }
