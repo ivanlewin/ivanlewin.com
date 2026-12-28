@@ -16,8 +16,6 @@ const es: Messages = {
     colectivos: "Colectivos",
     resume: "Currículum",
     metar: "METAR",
-    oscars: "Oscars",
-    readinglist: "Lista de lectura",
   },
   language: {
     label: "Idioma",
@@ -89,7 +87,7 @@ const es: Messages = {
     },
   },
   oscars: {
-    title: "Oscars 2026",
+    title: "Predicciones de los Óscar",
     summary: "Elegí los ganadores de los 98.º Premios Óscar y compará tus elecciones con amigos.",
     description:
       "Elegí un ganador en cada categoría de los 98.º Premios Óscar (marzo de 2026). Los ganadores están marcados, así que ves tu puntaje al instante. Tus elecciones quedan en este navegador.",
@@ -119,7 +117,7 @@ const es: Messages = {
     },
   },
   readinglist: {
-    title: "Lista de lectura",
+    title: "Mi lista de lectura",
     summary:
       "Una lista de libros para leer. Agregá uno por su ISBN y Open Library completa el resto.",
     description:

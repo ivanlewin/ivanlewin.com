@@ -14,8 +14,6 @@ const en = {
     colectivos: "Colectivos",
     resume: "Resume",
     metar: "METAR",
-    oscars: "Oscars",
-    readinglist: "Reading list",
   },
   language: {
     label: "Language",
@@ -87,7 +85,7 @@ const en = {
     },
   },
   oscars: {
-    title: "Oscars 2026",
+    title: "Oscars predictions",
     summary: "Pick the winners of the 98th Academy Awards and compare your picks with friends.",
     description:
       "Pick a winner in each category of the 98th Academy Awards (March 2026). The winners are marked, so you see your score at once. Your picks stay in this browser.",
@@ -117,7 +115,7 @@ const en = {
     },
   },
   readinglist: {
-    title: "Reading list",
+    title: "My reading list",
     summary: "A list of books to read. Add one by its ISBN and Open Library fills in the rest.",
     description:
       "Books to read. Add one by its ISBN and the details come from Open Library, or type them in. The list stays in this browser.",

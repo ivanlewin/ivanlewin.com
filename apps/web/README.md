@@ -23,11 +23,11 @@ English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). The
   own METAR page (`weather.ts`). The browser asks `/metar/reports?ids=…`, which this server
   answers from a 2-minute cache; the page is built with the Buenos Aires airports
   (SABE, SAEZ, SADF, SADP, SADM) and keeps the codes in `?ids=`.
-- `/oscars`: a ballot for the 98th Academy Awards. The nominees (`nominees.ts`) and the winners
+- `/oscars` ("Oscars predictions", hidden: not in the header or on the home page): a ballot for the 98th Academy Awards. The nominees (`nominees.ts`) and the winners
   (`winners.ts`) are fixed data; the picks stay in localStorage. A share link holds the picks as one
   character per category (the nominee's position in base 36), so do not change the nominee order.
   `/oscars/compare?name=…&votes=…` shows a friend's picks next to yours.
-- `/readinglist`: a list of books to read, in localStorage. A book added by ISBN gets its details
+- `/readinglist` ("My reading list", hidden like `/oscars`): a list of books to read, in localStorage. A book added by ISBN gets its details
   from Open Library's Books API, which the browser calls directly (`open-library.ts`).
 - `/tools`: small tools, such as the OTP key generator (`/tools/otp`) and the GPS speedometer. To add one, create
   `tools/<name>/page.tsx` and add a card to `tools/page.tsx`.
