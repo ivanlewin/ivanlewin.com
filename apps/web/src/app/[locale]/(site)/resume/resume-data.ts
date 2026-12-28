@@ -17,7 +17,6 @@ export type Resume = {
   };
   nav: {
     download: string;
-    print: string;
     formats: { pdf: string; markdown: string; text: string };
   };
   summary: string;
@@ -96,7 +95,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     },
     nav: {
       download: "Download",
-      print: "Print",
       formats: { pdf: "PDF", markdown: "Markdown", text: "Plain text" },
     },
     summary:
@@ -183,7 +181,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     },
     nav: {
       download: "Descargar",
-      print: "Imprimir",
       formats: { pdf: "PDF", markdown: "Markdown", text: "Texto plano" },
     },
     summary:

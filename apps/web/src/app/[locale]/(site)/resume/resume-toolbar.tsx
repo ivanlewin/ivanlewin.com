@@ -3,10 +3,9 @@ import { LocaleLink } from "@/i18n/link";
 import { Breadcrumbs } from "@ivanlewin/ui/breadcrumbs";
 
 import { DownloadMenu } from "./download-menu";
-import { PrintButton } from "./print-button";
 import { resumeFileName, type Resume } from "./resume-data";
 
-// The row above the resume: the way back home, print, and the files. Printed, it is hidden.
+// The row above the resume: the way back home and the files. Printed, it is hidden.
 export function ResumeToolbar({
   locale,
   home,
@@ -28,7 +27,6 @@ export function ResumeToolbar({
         )}
       />
       <div className="flex items-center gap-1">
-        <PrintButton label={resume.nav.print} />
         <DownloadMenu
           label={resume.nav.download}
           formats={[
