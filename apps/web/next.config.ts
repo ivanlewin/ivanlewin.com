@@ -16,7 +16,7 @@ const config: NextConfig = {
   transpilePackages: ["@ivanlewin/ui"],
   poweredByHeader: false,
   // The resume PDF reads its font from disk, so the font ships with that route's function.
-  outputFileTracingIncludes: { "/[locale]/resume/pdf": ["./assets/resume/**"] },
+  outputFileTracingIncludes: { "/[locale]/resume/pdf/[[...action]]": ["./assets/resume/**"] },
   redirects: () => [
     // The recipes and the bus map had their own subdomains before they joined this site.
     ...moved("recetas.ivanlewin.com", [
