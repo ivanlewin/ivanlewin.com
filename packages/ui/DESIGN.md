@@ -55,5 +55,5 @@ The page is a stack. Each layer works on any layer under it.
 - Motion is fast (≤200 ms), opacity-based and interruptible. Popups open at once and fade out. Nothing
   animates on cold load except a landing page's hero.
 - A primitive takes `variant` and `size` for its look; `className` only places it.
-- Navigate up with breadcrumbs, never a back arrow.
+- Navigate up with breadcrumbs, never a back arrow. When the header has the way home and the top-level pages, breadcrumbs start at the section, and a top-level page has none.
 - One focus ring: the `focus-ring` utility (`focus-ring-inset` inside a popup or a scrolling track).
