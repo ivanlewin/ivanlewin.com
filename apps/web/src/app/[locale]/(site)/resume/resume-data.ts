@@ -3,10 +3,7 @@ import type { Company } from "@/components/company-logo";
 
 // The resume, in each language of the site. The web page, the PDF and the Markdown all read it.
 
-export type ResumeLanguage = Locale;
-
 export type Resume = {
-  language: ResumeLanguage;
   title: string;
   fileName: string;
   person: {
@@ -86,9 +83,8 @@ const shared = {
   ],
 };
 
-export const resumes: Record<ResumeLanguage, Resume> = {
+const resumes: Record<Locale, Resume> = {
   en: {
-    language: "en",
     title: "Resume",
     fileName: "ivan-lewin-resume-en.pdf",
     person: {
@@ -177,7 +173,6 @@ export const resumes: Record<ResumeLanguage, Resume> = {
     courses: [],
   },
   es: {
-    language: "es",
     title: "Currículum",
     fileName: "ivan-lewin-cv-es.pdf",
     person: {
@@ -271,7 +266,16 @@ export function getResume(locale: Locale): Resume {
   return resumes[locale];
 }
 
+/** The resume's files. Each key is a route segment (`/resume/pdf`) and a key of `nav.formats`. */
+export const RESUME_FILES = {
+  pdf: { extension: "pdf", contentType: "application/pdf" },
+  markdown: { extension: "md", contentType: "text/markdown; charset=utf-8" },
+  text: { extension: "txt", contentType: "text/plain; charset=utf-8" },
+} as const;
+
+export type ResumeFile = keyof typeof RESUME_FILES;
+
 /** The file name of the resume in one format: the PDF's name with that format's extension. */
-export function resumeFileName(resume: Resume, extension: "pdf" | "md" | "txt") {
-  return resume.fileName.replace(/\.pdf$/u, `.${extension}`);
+export function resumeFileName(resume: Resume, file: ResumeFile) {
+  return resume.fileName.replace(/\.pdf$/u, `.${RESUME_FILES[file].extension}`);
 }

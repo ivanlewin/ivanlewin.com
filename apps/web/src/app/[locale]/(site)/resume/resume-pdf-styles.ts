@@ -1,6 +1,7 @@
 import { StyleSheet } from "@react-pdf/renderer";
 
-// The layout of the PDF resume (resume-pdf.tsx), in points.
+// The layout of the PDF resume (resume-pdf.tsx), in points. Text takes the font and the color of
+// `page` unless a style sets its own; a link is also underlined by default.
 export const styles = StyleSheet.create({
   page: {
     paddingVertical: 32,
@@ -33,7 +34,6 @@ export const styles = StyleSheet.create({
     fontSize: 26,
     lineHeight: 1,
     marginBottom: 6,
-    fontFamily: "Geist",
   },
   role: {
     color: "#1f1f1f",
@@ -60,7 +60,6 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   sectionTitle: {
-    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7.5,
     textTransform: "uppercase",
@@ -73,7 +72,6 @@ export const styles = StyleSheet.create({
     marginBottom: 11,
   },
   metaLabel: {
-    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7,
     textTransform: "uppercase",
@@ -81,17 +79,11 @@ export const styles = StyleSheet.create({
   metaValue: {
     color: "#000000",
     fontSize: 8.2,
-    textDecoration: "none",
-  },
-  metaLink: {
-    textDecoration: "underline",
   },
   skillWrap: {
     gap: 6,
   },
   skill: {
-    fontFamily: "Geist",
-    color: "#000000",
     fontSize: 8,
   },
   languageRow: {
@@ -120,7 +112,6 @@ export const styles = StyleSheet.create({
     marginBottom: 18,
   },
   period: {
-    fontFamily: "Geist",
     width: 78,
     color: "#4d4d4d",
     fontSize: 7.4,
@@ -129,16 +120,14 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   itemTitle: {
-    fontFamily: "Geist",
     fontSize: 11.2,
     marginBottom: 5,
   },
+  // A link is blue by default.
   companyLink: {
     color: "#000000",
-    textDecoration: "underline",
   },
   itemPeriod: {
-    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7.6,
     marginBottom: 8,
@@ -147,9 +136,6 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 6,
     marginBottom: 5,
-  },
-  dash: {
-    color: "#000000",
   },
   bulletText: {
     flex: 1,
@@ -169,7 +155,6 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
   },
   projectTitle: {
-    fontFamily: "Geist",
     fontSize: 10,
     marginBottom: 5,
   },
@@ -184,7 +169,6 @@ export const styles = StyleSheet.create({
     gap: 5,
   },
   tag: {
-    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 6.5,
   },
@@ -194,12 +178,10 @@ export const styles = StyleSheet.create({
     marginBottom: 11,
   },
   compactTitle: {
-    fontFamily: "Geist",
     fontSize: 10.5,
     marginBottom: 2,
   },
   compactDetail: {
-    fontFamily: "Geist",
     color: "#4d4d4d",
     fontSize: 7.5,
   },

@@ -95,7 +95,7 @@ export function ResumePdf({ resume }: { resume: Resume }) {
                   <Text style={styles.itemPeriod}>{job.period}</Text>
                   {job.bullets.map((bullet) => (
                     <View style={styles.bullet} key={bullet}>
-                      <Text style={styles.dash}>-</Text>
+                      <Text>-</Text>
                       <Text style={styles.bulletText}>{bullet}</Text>
                     </View>
                   ))}
@@ -136,7 +136,7 @@ function Meta({ label, value, href }: { label: string; value: string; href?: str
     <View style={styles.metaItem}>
       <Text style={styles.metaLabel}>{label}</Text>
       {href ? (
-        <Link src={href} style={[styles.metaValue, styles.metaLink]}>
+        <Link src={href} style={styles.metaValue}>
           {value}
         </Link>
       ) : (
