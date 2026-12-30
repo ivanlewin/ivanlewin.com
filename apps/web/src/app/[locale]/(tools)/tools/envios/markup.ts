@@ -134,11 +134,12 @@ export function newestFirst<T extends { at: string | null }>(events: T[]): T[] {
 }
 
 /**
- * Whether a courier's words say the shipment arrived: "Entregado" (not "No entregado"), or the
- * postal event "Deliver item" of an item from abroad.
+ * Whether a courier's words say the shipment arrived: "Entregado" (not "No entregado"), Correo
+ * Argentino's "Entrega en sucursal" (collected at the branch it waited at), or the postal event
+ * "Deliver item" of an item from abroad.
  */
 export function saysDelivered(text: string | null): boolean {
   if (!text) return false;
-  if (/^deliver item\b/iu.test(text)) return true;
+  if (/^deliver item\b|entrega en sucursal/iu.test(text)) return true;
   return /entregad[oa]/iu.test(text) && !/no\s+entregad|devuel/iu.test(text);
 }
