@@ -7,7 +7,33 @@ const config: NextConfig = {
   poweredByHeader: false,
   // The resume PDF reads its font from disk, so the font ships with that route's function.
   outputFileTracingIncludes: { "/[locale]/resume/pdf/[[...action]]": ["./assets/resume/**"] },
+  // Security headers on every response, redirects included. The CSP does not restrict scripts:
+  // it blocks plugins, <base> changes, framing and form posts to other sites.
+  headers: () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+        {
+          key: "Content-Security-Policy",
+          value:
+            "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-XSS-Protection", value: "0" },
+      ],
+    },
+  ],
   redirects: () => [
+    // The short domain and the www names go to the same path on ivanlewin.com. The app sends
+    // these redirects, not Vercel's domain settings, so they carry the headers above.
+    ...["ivanlew.in", "www.ivanlew.in", "www.ivanlewin.com"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://ivanlewin.com/:path*",
+      permanent: true,
+    })),
     // The recipes were at the Spanish path /recetas.
     { source: "/recetas", destination: "/recipes", permanent: true },
     { source: "/recetas/:path+", destination: "/recipes/:path+", permanent: true },
