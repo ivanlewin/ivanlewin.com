@@ -198,8 +198,8 @@ const en = {
   recipes: {
     title: "Recipes",
     description:
-      "Recipes laid out as tables: ingredients in rows, steps from left to right. Less scrolling, more cooking.",
-    summary: "Recipes laid out as tables: ingredients in rows, steps in columns.",
+      "My favorite recipes, in the tabular format that Michael Chu invented for {site}: ingredients in rows, steps from left to right.",
+    summary: "My favorite recipes, in the tabular format invented by Michael Chu.",
     categories: { all: "All", Sweet: "Sweet", Savory: "Savory" },
     filter: "Filter recipes",
     search: "Find a recipe or ingredient",

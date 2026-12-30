@@ -201,8 +201,8 @@ const es: Messages = {
   recipes: {
     title: "Recetas",
     description:
-      "Recetas en forma de tabla: los ingredientes en filas y los pasos de izquierda a derecha. Menos scroll, más cocina.",
-    summary: "Recetas en forma de tabla: ingredientes en filas y pasos en columnas.",
+      "Mis recetas favoritas, en el formato de tabla que Michael Chu inventó para {site}: los ingredientes en filas y los pasos de izquierda a derecha.",
+    summary: "Mis recetas favoritas, en el formato de tabla que inventó Michael Chu.",
     categories: { all: "Todas", Sweet: "Dulces", Savory: "Saladas" },
     filter: "Filtrar recetas",
     search: "Buscá una receta o un ingrediente",
