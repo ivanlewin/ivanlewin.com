@@ -43,6 +43,8 @@ function decodeEntities(text: string): string {
 export function plainText(markup: string): string {
   return decodeEntities(markup.replaceAll(/<br\s*\/?>|<\/p>/giu, " ").replaceAll(/<[^>]*>/gu, ""))
     .replaceAll(/\s+/gu, " ")
+    // Andreani writes "Motivo: No Responde Llamado ." with a space before the period.
+    .replaceAll(/ ([.,;:])/gu, "$1")
     .trim();
 }
 
