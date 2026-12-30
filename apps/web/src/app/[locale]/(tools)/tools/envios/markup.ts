@@ -41,11 +41,13 @@ function decodeEntities(text: string): string {
 
 /** The text of an HTML or XML fragment: no tags, entities decoded, spaces collapsed. */
 export function plainText(markup: string): string {
-  return decodeEntities(markup.replaceAll(/<br\s*\/?>|<\/p>/giu, " ").replaceAll(/<[^>]*>/gu, ""))
-    .replaceAll(/\s+/gu, " ")
-    // Andreani writes "Motivo: No Responde Llamado ." with a space before the period.
-    .replaceAll(/ ([.,;:])/gu, "$1")
-    .trim();
+  return (
+    decodeEntities(markup.replaceAll(/<br\s*\/?>|<\/p>/giu, " ").replaceAll(/<[^>]*>/gu, ""))
+      .replaceAll(/\s+/gu, " ")
+      // Andreani writes "Motivo: No Responde Llamado ." with a space before the period.
+      .replaceAll(/ ([.,;:])/gu, "$1")
+      .trim()
+  );
 }
 
 /**

@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type FormEvent,
+} from "react";
 
 import { useMessages } from "@/i18n/client";
 import { Button } from "@ivanlewin/ui/button";
@@ -95,6 +103,16 @@ export function Tracker() {
     if (guess) setCourier(guess);
   }
 
+  // A pasted number whose shape names its courier (36 and 13 more digits: Andreani) is looked up
+  // at once. It takes the place of what the field had.
+  function paste(event: ClipboardEvent<HTMLInputElement>) {
+    const code = normalizeCode(event.clipboardData.getData("text"));
+    const guess = guessCourier(code);
+    if (!guess) return;
+    event.preventDefault();
+    show({ courier: guess, code, kind: "package" });
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const code = normalizeCode(draft);
@@ -118,6 +136,7 @@ export function Tracker() {
             variant="mono"
             value={draft}
             onChange={(event) => changeCode(event.target.value)}
+            onPaste={paste}
             placeholder={text.codePlaceholder}
             autoCapitalize="characters"
             autoComplete="off"

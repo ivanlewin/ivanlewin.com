@@ -32,7 +32,7 @@ export function ResultPanel({
     <div className="flex flex-col gap-3">
       <div className="flex min-h-8 items-center justify-between gap-4 text-sm text-muted-foreground">
         <p aria-live="polite">
-          {loading ? format(text.loading, { courier }) : null}
+          {loading ? text.loading : null}
           {result.state === "not-found" ? format(text.notFound, { courier }) : null}
           {result.state === "error" ? (
             <span className="text-destructive">{format(text.error, { courier })}</span>
