@@ -9,7 +9,7 @@ in both languages. The site redirects the old `recetas.`, `resume.`, `experiment
 `readinglist.` subdomains, the old `/recetas`, `/resume/en`, `/resume/es` and `/experiments` paths to
 their pages (`next.config.ts`).
 
-Each tool has its own subdomain: `colectivos.`, `metar.`, `otp.` and `speedometer.ivanlewin.com`
+Each tool has its own subdomain: `colectivos.`, `envios.`, `metar.`, `otp.` and `speedometer.ivanlewin.com`
 (each one a domain of the Vercel project). The proxy rewrites `otp.ivanlewin.com/es` to the route
 `/es/tools/otp`, sends a path the tool does not have to the tool's first page, and redirects the
 tools' old paths on ivanlewin.com (`/tools/otp`, `/colectivos`) to their subdomains. The list of
@@ -33,6 +33,13 @@ tools, their paths and the URL helpers are in `src/tools.ts`. On the dev server,
 - `/resume`: my resume. One data file (`resume-data.ts`) makes the page, the PDF (`/resume/pdf`,
   react-pdf, with the font and the portrait in `assets/resume/`), the Markdown (`/resume/markdown`) and the plain text
   (`/resume/text`).
+- envios.ivanlewin.com: package tracking for Andreani, Correo Argentino and OCA (from the old
+  mis-envios-frontend and mis-envios-backend repos). The browser asks `/track?courier=…&code=…`,
+  which asks the courier and gives one shape (`shipments.ts`), with the couriers' words in Spanish.
+  Andreani: the API behind andreani.com/envio, with the AES key and IV that its page reads from a
+  public file (`andreani.ts`). Correo Argentino: the endpoint behind its tracking forms, which
+  answers HTML (`correo.ts`). OCA: its e-Pak web service, which answers XML (`oca.ts`). The recent
+  numbers stay in the browser (localStorage).
 - metar.ivanlewin.com (`/metar` and `/tools/metar` before; they redirect): METARs and TAFs of any airports, from the JSON endpoints behind aviationweather.gov's
   own METAR page (`weather.ts`). The browser asks `/reports?ids=…`, which this server
   answers from a 2-minute cache; the page is built with the Buenos Aires airports

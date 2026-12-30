@@ -32,8 +32,8 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
 - ivanlewin.com has the resume (`/resume`, with PDF, Markdown and plain text versions), the recipes
   (`/recipes`), the list of tools (`/tools`), and the hidden Oscars ballot (`/oscars`) and reading
   list (`/readinglist`). All are pages of `apps/web`.
-- Each tool has its own subdomain, served by `apps/web` too: `colectivos.` (the bus map), `metar.`,
-  `otp.` and `speedometer.ivanlewin.com`. The map's data comes from the Python pipeline in
+- Each tool has its own subdomain, served by `apps/web` too: `colectivos.` (the bus map),
+  `envios.` (package tracking), `metar.`, `otp.` and `speedometer.ivanlewin.com`. The map's data comes from the Python pipeline in
   `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
 - The old subdomains `recetas.`, `resume.`, `experiments.`, `oscars.` and `readinglist.ivanlewin.com`
   redirect to their pages, and so do the old paths (`/recetas`, `/colectivos`, `/tools/otp` and the

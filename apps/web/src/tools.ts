@@ -2,7 +2,7 @@
 // app/[locale]/(tools)/tools/<tool>, and the proxy serves them on the subdomain. The site's other
 // pages, such as /tools (the list of tools), stay on ivanlewin.com.
 
-export const TOOLS = ["colectivos", "metar", "otp", "speedometer"] as const;
+export const TOOLS = ["colectivos", "envios", "metar", "otp", "speedometer"] as const;
 export type Tool = (typeof TOOLS)[number];
 
 export function isTool(value: unknown): value is Tool {
@@ -12,6 +12,7 @@ export function isTool(value: unknown): value is Tool {
 /** The paths of each tool on its subdomain, without the locale prefix. Others go to `/`. */
 export const TOOL_PATHS: Record<Tool, readonly string[]> = {
   colectivos: ["/", "/about"],
+  envios: ["/", "/track"],
   metar: ["/", "/reports"],
   otp: ["/"],
   speedometer: ["/"],

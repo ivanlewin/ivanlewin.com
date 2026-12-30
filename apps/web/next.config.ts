@@ -15,6 +15,11 @@ const config: NextConfig = {
   // The design system ships TypeScript source, so Next compiles it with the app.
   transpilePackages: ["@ivanlewin/ui"],
   poweredByHeader: false,
+  // Every host (ivanlewin.com and the tools' subdomains) loads the scripts, styles and fonts from
+  // ivanlewin.com, so the browser caches them once for all. A browser caches a file by its full
+  // URL, host included: without this, the first visit to each subdomain loads them all again.
+  // Only in production: a preview deployment has its own files.
+  assetPrefix: process.env.VERCEL_ENV === "production" ? "https://ivanlewin.com" : undefined,
   // The resume PDF reads its font from disk, so the font ships with that route's function.
   outputFileTracingIncludes: { "/[locale]/resume/pdf/[[...action]]": ["./assets/resume/**"] },
   redirects: () => [

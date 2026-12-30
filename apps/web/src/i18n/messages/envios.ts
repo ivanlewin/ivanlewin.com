@@ -1,0 +1,53 @@
+// The text of the package tracking tool (tools/envios), in its own file to keep en.ts and es.ts short.
+
+export const enviosEn = {
+  title: "Package tracking",
+  summary: "Track a package from Andreani, Correo Argentino or OCA.",
+  description:
+    "The state and history of a package from Andreani, Correo Argentino or OCA, from each courier's own tracking service. The couriers write in Spanish. This browser keeps your recent numbers.",
+  courier: "Courier",
+  code: "Tracking number",
+  codePlaceholder: "Such as 360003268075090",
+  kind: "Type",
+  kinds: { package: "Package or letter", dni: "DNI", passport: "Passport" },
+  track: "Track",
+  refresh: "Refresh",
+  loading: "Asking {courier}",
+  invalid: "Use only letters and digits.",
+  noCourier: "Choose the courier.",
+  notFound: "{courier} has no shipment with this number.",
+  error: "{courier} did not answer. Try again later.",
+  delivered: "Delivered",
+  sender: "From {sender}",
+  history: "History",
+  noEvents: "No events yet.",
+  courierPage: "Open it on {courier}'s site",
+  recent: "Recent",
+  remove: "Remove {code}",
+};
+
+export const enviosEs: typeof enviosEn = {
+  title: "Seguimiento de envíos",
+  summary: "Seguí un envío de Andreani, Correo Argentino u OCA.",
+  description:
+    "El estado y el historial de un envío de Andreani, Correo Argentino u OCA, del servicio de seguimiento de cada empresa. Este navegador guarda tus números recientes.",
+  courier: "Empresa",
+  code: "Número de seguimiento",
+  codePlaceholder: "Por ejemplo, 360003268075090",
+  kind: "Tipo",
+  kinds: { package: "Paquete o carta", dni: "DNI", passport: "Pasaporte" },
+  track: "Buscar",
+  refresh: "Actualizar",
+  loading: "Consultando a {courier}",
+  invalid: "Usá solo letras y números.",
+  noCourier: "Elegí la empresa.",
+  notFound: "{courier} no tiene un envío con este número.",
+  error: "{courier} no respondió. Probá de nuevo más tarde.",
+  delivered: "Entregado",
+  sender: "De {sender}",
+  history: "Historial",
+  noEvents: "Todavía no hay movimientos.",
+  courierPage: "Ver en el sitio de {courier}",
+  recent: "Recientes",
+  remove: "Quitar {code}",
+};

@@ -2,6 +2,7 @@ import type { Messages } from "./en";
 
 import { authEs } from "./auth";
 import { colectivosEs } from "./colectivos";
+import { enviosEs } from "./envios";
 
 const es: Messages = {
   meta: {
@@ -72,6 +73,7 @@ const es: Messages = {
     denied: "El acceso a la ubicación está desactivado. Activalo para ver tu velocidad.",
     unavailable: "Tu ubicación no está disponible ahora.",
   },
+  envios: enviosEs,
   metar: {
     title: "METAR",
     summary: "Reportes del tiempo (METAR) y pronósticos (TAF) de aeropuertos.",

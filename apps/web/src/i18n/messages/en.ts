@@ -1,5 +1,6 @@
 import { authEn } from "./auth";
 import { colectivosEn } from "./colectivos";
+import { enviosEn } from "./envios";
 
 const en = {
   meta: {
@@ -70,6 +71,7 @@ const en = {
     denied: "Location access is off. Allow it to see your speed.",
     unavailable: "Your location is not available now.",
   },
+  envios: enviosEn,
   metar: {
     title: "METAR",
     summary: "Airport weather reports (METAR) and forecasts (TAF).",
