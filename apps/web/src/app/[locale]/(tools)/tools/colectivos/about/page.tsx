@@ -34,7 +34,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/tools/c
     <main className="colectivos flex flex-1 flex-col">
       <ToolPage
         breadcrumbs={[
-          { href: "/tools", label: messages.nav.tools },
+          { href: "/tools", label: messages.tools.title },
           { href: "/", label: messages.colectivos.title, inTool: true },
         ]}
         title={about.title}

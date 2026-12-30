@@ -30,7 +30,7 @@ export default async function OtpPage({ params }: PageProps<"/[locale]/tools/otp
 
   return (
     <ToolPage
-      breadcrumbs={[{ href: "/tools", label: messages.nav.tools }]}
+      breadcrumbs={[{ href: "/tools", label: messages.tools.title }]}
       title={messages.otp.title}
       description={<p>{formatRich(messages.otp.intro, { link })}</p>}
     >

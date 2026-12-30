@@ -3,7 +3,7 @@
  * not in the list still opens from its link, but the site doesn't show it: /oscars, /readinglist.
  * The tools are on their own subdomains (src/tools.ts); /tools lists them.
  */
-export const SITE_PAGES = ["resume", "tools", "recipes"] as const;
+export const SITE_PAGES = ["resume", "recipes", "tools"] as const;
 
 export type SitePage = (typeof SITE_PAGES)[number];
 
