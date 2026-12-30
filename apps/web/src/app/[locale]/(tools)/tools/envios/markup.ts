@@ -100,21 +100,25 @@ function two(part: string | undefined): string {
 
 /**
  * A time in Argentina, as the couriers write it, in ISO 8601 with Argentina's offset (it has had
- * no summer time since 2009): `2026-11-25T12:35:54.98`, `25-11-2026 12:35` or `25/11/2026`.
+ * no summer time since 2009): `2026-11-25T12:35:54.98`, `25-11-2026 12:35` or `25/11/2026`. The
+ * milliseconds stay, as OCA can log two states within one second.
  */
 export function argentinaTime(value: string | null): string | null {
   if (!value) return null;
-  const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/u.exec(value);
+  const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?)?/u.exec(
+    value,
+  );
   const local = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/u.exec(
     value.trim(),
   );
   const parts = iso
-    ? { y: iso[1], mo: iso[2], d: iso[3], h: iso[4], mi: iso[5], s: iso[6] }
+    ? { y: iso[1], mo: iso[2], d: iso[3], h: iso[4], mi: iso[5], s: iso[6], ms: iso[7] }
     : local
-      ? { y: local[3], mo: local[2], d: local[1], h: local[4], mi: local[5], s: local[6] }
+      ? { y: local[3], mo: local[2], d: local[1], h: local[4], mi: local[5], s: local[6], ms: "" }
       : null;
   if (!parts) return null;
-  const text = `${parts.y}-${two(parts.mo)}-${two(parts.d)}T${two(parts.h)}:${two(parts.mi)}:${two(parts.s)}-03:00`;
+  const fraction = parts.ms ? `.${parts.ms.padEnd(3, "0")}` : "";
+  const text = `${parts.y}-${two(parts.mo)}-${two(parts.d)}T${two(parts.h)}:${two(parts.mi)}:${two(parts.s)}${fraction}-03:00`;
   return Number.isNaN(Date.parse(text)) ? null : text;
 }
 
