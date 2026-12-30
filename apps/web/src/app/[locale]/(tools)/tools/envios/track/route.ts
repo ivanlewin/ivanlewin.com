@@ -17,7 +17,7 @@ function track({ courier, code, kind }: Lookup): Promise<Shipment | null> {
   }
 }
 
-/** GET envios.ivanlewin.com/track?courier=andreani&code=…: the shipment as JSON. */
+/** GET ivanlewin.com/tools/envios/track?courier=andreani&code=…: the shipment as JSON. */
 export async function GET(request: Request) {
   const lookup = parseLookup(new URL(request.url).searchParams);
   if (!lookup) return Response.json({ error: "Bad courier or code" }, { status: 400 });
