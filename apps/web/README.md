@@ -5,15 +5,13 @@ The functions run in Washington, D.C. (`iad1`, set in the Vercel project setting
 next to the Neon database (`us-east-1`, a Vercel storage connected to the project).
 
 English is served without a prefix and Spanish under `/es` (`src/proxy.ts`). Every page and tool is
-in both languages. The site redirects the old `recetas.`, `resume.`, `experiments.`, `oscars.` and
-`readinglist.` subdomains, the old `/recetas`, `/resume/en`, `/resume/es` and `/experiments` paths to
-their pages (`next.config.ts`).
+in both languages. The site redirects the old `/recetas`, `/colectivos`, `/metar`, `/resume/en`,
+`/resume/es` and `/experiments` paths to their pages (`next.config.ts`).
 
-The tools are at `/tools/<tool>`, on the same host as every other page, so every link is a
-client-side navigation (a link to another host always loads a whole page). Each tool also has a
-short address, a domain of the Vercel project, that redirects to its page in the same language and
-keeps the query: `otp.ivanlewin.com/es` → `/es/tools/otp`, `envios.ivanlewin.com/?courier=…` →
-`/tools/envios?courier=…` (`toolAlias` in `next.config.ts`; the list of tools is `src/tools.ts`).
+Every page is a path under ivanlewin.com, with no subdomains: the tools are at `/tools/<tool>` (the
+list is `src/tools.ts`), so every link is a client-side navigation (a link to another host always
+loads a whole page). The Vercel project's other domains (www.ivanlewin.com, ivanlew.in) redirect to
+ivanlewin.com.
 
 - `src/app/[locale]/layout.tsx` has the header, so it stays in place on every navigation.
   `(site)/`: the pages that scroll. `(tools)/tools/<tool>/`: the tools; each tool's `layout.tsx`
@@ -61,8 +59,7 @@ keeps the query: `otp.ivanlewin.com/es` → `/es/tools/otp`, `envios.ivanlewin.c
   public RSS feed (`utils/letterboxd.ts`; Letterboxd has no public API). The feed is kept for a minute, as is the page.
 - `/tools`: the list of tools, a card for each. To add a tool, create
   `(tools)/tools/<name>/page.tsx` and a `layout.tsx` like the others, add the name to
-  `src/tools.ts`, and give it `title` and `summary` messages. For a short address, add
-  `<name>.ivanlewin.com` to the Vercel project.
+  `src/tools.ts`, and give it `title` and `summary` messages.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
 - `src/components/`: the site's own components (header, page frame, link cards). The header
   has my name (the way home), the pages (`site-pages.ts`; a row of links on wide screens, a menu

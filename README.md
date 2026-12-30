@@ -33,9 +33,7 @@ Run these at the root. Add `--filter <app>` to run one app's script, such as `pn
   (`/recipes`), the list of tools (`/tools`), and the hidden Oscars ballot (`/oscars`) and reading
   list (`/readinglist`). All are pages of `apps/web`.
 - The tools are pages of `apps/web` too, at `/tools/<tool>`: `colectivos` (the bus map), `envios`
-  (package tracking), `metar`, `otp` and `speedometer`. Each one has a short address that
-  redirects to its page, such as `otp.ivanlewin.com`. The map's data comes from the Python pipeline
-  in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
-- The old subdomains `recetas.`, `resume.`, `experiments.`, `oscars.` and `readinglist.ivanlewin.com`
-  redirect to their pages, and so do the old paths (`/recetas`, `/colectivos`, `/metar`,
-  `/experiments`).
+  (package tracking), `metar`, `otp` and `speedometer`. The map's data comes from the Python
+  pipeline in `apps/colectivos`, which writes `apps/web/public/colectivos/data`.
+- Everything is a path under ivanlewin.com: the site has no subdomains. The old paths (`/recetas`,
+  `/colectivos`, `/metar`, `/experiments`) redirect to their pages.
