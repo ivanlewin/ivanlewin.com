@@ -60,6 +60,9 @@ export function isValidCode(code: string): boolean {
 export function guessCourier(code: string): Courier | null {
   // Correo Argentino's letters and parcels, as the UPU numbers them: CP123456789AR.
   if (/^[A-Z]{2}\d{9}[A-Z]{2}$/u.test(code)) return "correo";
+  // A shop's parcel reference (MiCorreo): 000, the client's digits, a serial with a letter, then
+  // three digits, 23 characters in all.
+  if (/^(?=[0-9A-Z]{23}$)000\d{7,}[A-Z][0-9A-Z]*\d{3}$/u.test(code)) return "correo";
   if (/^36\d{13}$/u.test(code)) return "andreani";
   // OCA's shipping numbers have 19 digits.
   if (/^\d{19}$/u.test(code)) return "oca";

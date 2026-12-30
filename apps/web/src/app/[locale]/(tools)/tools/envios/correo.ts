@@ -5,7 +5,11 @@ import type { CorreoKind, Shipment } from "./shipments";
 
 // Correo Argentino's tracking forms (correoargentino.com.ar/formularios/...) all post to one
 // endpoint, with an `action` for each kind of shipment. It answers with an HTML fragment: a table
-// of events, or an alert when it has none. No captcha guards the tracking actions.
+// of events, newest first (Fecha, Planta, Historia, Estado), or an alert when it has none. An item
+// from abroad has two tables: its international events (Fecha, País, Oficina, Evento, Motivo,
+// Acción), whose times are those of the country of each event, then its national history. No
+// captcha guards the tracking actions, but the site's firewall (Incapsula) can answer instead.
+// The shapes come from github.com/plhery/universal-parcel-scraper (carriers/correo-argentino).
 
 const API = "https://www.correoargentino.com.ar/sites/all/modules/custom/ca_forms/api/wsFacade.php";
 
@@ -50,12 +54,13 @@ function queries(code: string, kind: CorreoKind): Record<string, string>[] {
 function toShipment(code: string, rows: Record<string, string>[]): Shipment {
   const events = rows
     .map((row) => {
-      const what = pick(row, /historia|evento|descrip/u);
+      const what = pick(row, /historia|evento/u);
       const state = pick(row, /estado|motivo/u);
       return {
         at: argentinaTime(pick(row, /fecha/u)),
         text: [what, state].filter((part) => part && part !== "0").join(". "),
-        place: pick(row, /planta|oficina|sucursal|lugar/u),
+        place:
+          [pick(row, /planta|oficina/u), pick(row, /pa[ií]s/u)].filter(Boolean).join(", ") || null,
       };
     })
     .filter((event) => event.text);
@@ -80,11 +85,15 @@ async function ask(query: Record<string, string>): Promise<Record<string, string
     cache: "no-store",
   });
   if (!response.ok) throw new Error(`Correo Argentino: HTTP ${response.status}`);
-  // The table of events is the one with a date column.
-  const rows = htmlTables(await response.text()).find((table) =>
-    table.some((row) => pick(row, /fecha/u)),
-  );
-  return rows && rows.length > 0 ? rows : null;
+  const html = await response.text();
+  if (/Incapsula incident ID|_Incapsula_Resource/u.test(html)) {
+    throw new Error("Correo Argentino: the firewall blocked the request");
+  }
+  // The tables of events are the ones with a date column.
+  const rows = htmlTables(html)
+    .filter((table) => table.some((row) => pick(row, /fecha/u)))
+    .flat();
+  return rows.length > 0 ? rows : null;
 }
 
 /**

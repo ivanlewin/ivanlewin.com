@@ -52,7 +52,8 @@ export function plainText(markup: string): string {
 
 /**
  * The rows of each `<table>` in an HTML page, keyed by their column names in lower case. A table
- * without `<th>` cells has no names, so it gives no rows.
+ * without `<th>` cells has no names, so it gives no rows. A row ends where the next `<tr>` starts:
+ * Correo Argentino leaves its rows open.
  */
 export function htmlTables(html: string): Record<string, string>[][] {
   return [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/giu)].map(([, table = ""]) => {
@@ -60,8 +61,10 @@ export function htmlTables(html: string): Record<string, string>[][] {
       plainText(cell).toLowerCase(),
     );
     if (names.length === 0) return [];
-    return [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/giu)]
-      .map(([, row = ""]) => [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/giu)].map(([, c]) => c))
+    return table
+      .split(/<tr\b[^>]*>/iu)
+      .slice(1)
+      .map((row) => [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/giu)].map(([, c]) => c))
       .filter((cells) => cells.length > 0)
       .map((cells) =>
         Object.fromEntries(names.map((name, i) => [name, plainText(cells[i] ?? "")])),
@@ -130,7 +133,12 @@ export function newestFirst<T extends { at: string | null }>(events: T[]): T[] {
     .map(({ event }) => event);
 }
 
-/** Whether a courier's words say the shipment arrived ("Entregado", not "No entregado"). */
+/**
+ * Whether a courier's words say the shipment arrived: "Entregado" (not "No entregado"), or the
+ * postal event "Deliver item" of an item from abroad.
+ */
 export function saysDelivered(text: string | null): boolean {
-  return !!text && /entregad[oa]/iu.test(text) && !/no\s+entregad|devuel/iu.test(text);
+  if (!text) return false;
+  if (/^deliver item\b/iu.test(text)) return true;
+  return /entregad[oa]/iu.test(text) && !/no\s+entregad|devuel/iu.test(text);
 }
