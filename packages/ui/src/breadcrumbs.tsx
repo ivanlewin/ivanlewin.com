@@ -6,18 +6,21 @@ import type { ReactNode } from "react";
  * its router's link.
  */
 export function Breadcrumbs({
+  label,
   items,
   current,
   renderLink,
   className,
 }: {
+  /** The name of the navigation, such as "Breadcrumb", in the page's language. */
+  label: string;
   items: { href: string; label: string }[];
   current: string;
   renderLink: (item: { href: string; label: string; className: string }) => ReactNode;
   className?: string;
 }) {
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label={label} className={className}>
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         {items.map((item) => (
           <li key={item.href} className="flex items-center gap-1.5">

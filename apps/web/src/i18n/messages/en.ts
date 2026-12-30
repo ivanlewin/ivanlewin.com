@@ -1,4 +1,5 @@
 import { authEn } from "./auth";
+import { colectivosEn } from "./colectivos";
 
 const en = {
   meta: {
@@ -27,9 +28,9 @@ const en = {
   },
   nav: {
     menu: "Pages",
+    breadcrumbs: "Breadcrumb",
     tools: "Tools",
-    recetas: "Recipes",
-    colectivos: "Colectivos",
+    recipes: "Recipes",
     resume: "Resume",
   },
   language: {
@@ -57,8 +58,7 @@ const en = {
   },
   tools: {
     title: "Tools",
-    description:
-      "Small tools I made to solve one task each. Doing the task by hand would have been faster, of course.",
+    description: "Small tools I built for my own use.",
     summary: "Small tools that each do one task.",
   },
   speedometer: {
@@ -193,7 +193,7 @@ const en = {
       cancel: "Cancel",
     },
   },
-  recetas: {
+  recipes: {
     title: "Recipes",
     description:
       "Recipes laid out as tables: ingredients in rows, steps from left to right. Less scrolling, more cooking.",
@@ -247,10 +247,7 @@ const en = {
       retry: "Try again",
     },
   },
-  colectivos: {
-    title: "Colectivos",
-    summary: "A map of bus coverage in Buenos Aires, block by block. In Spanish.",
-  },
+  colectivos: colectivosEn,
   otp: {
     title: "OTP key generator",
     summary: "Turn an OTP secret into a key and a QR code.",

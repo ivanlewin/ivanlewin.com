@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Levanta el sitio (apps/web) para ver el mapa en http://localhost:3000/colectivos
+# Levanta el sitio (apps/web) para ver el mapa en http://colectivos.localhost:3000
 #
 # Uso: bash scripts/serve.sh
 #
@@ -19,6 +19,6 @@ if [[ ! -f "$WEB/public/colectivos/data/blocks.geojson" ]]; then
   exit 1
 fi
 
-echo "Abriendo http://localhost:3000/colectivos"
+echo "Abriendo http://colectivos.localhost:3000"
 cd "$WEB"
 exec pnpm dev

@@ -1,4 +1,11 @@
-/** The pages that scroll. */
+import { SiteHeader } from "@/components/site-header";
+
+/** The pages of ivanlewin.com. They scroll. */
 export default function SiteLayout({ children }: LayoutProps<"/[locale]">) {
-  return <main className="flex flex-1 flex-col">{children}</main>;
+  return (
+    <>
+      <SiteHeader />
+      <main className="flex flex-1 flex-col">{children}</main>
+    </>
+  );
 }

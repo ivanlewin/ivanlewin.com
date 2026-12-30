@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 
 import { LinkCards } from "@/components/link-cards";
 import { ToolPage } from "@/components/tool-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, localizedPath } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
+import { TOOLS, toolUrl } from "@/tools";
 
 export async function generateMetadata({
   params,
@@ -19,8 +20,9 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const messages = await getMessages(locale);
-  const tools = (["otp", "metar", "speedometer"] as const).map((tool) => ({
-    href: `/tools/${tool}`,
+  // Each tool is on its own subdomain.
+  const tools = TOOLS.map((tool) => ({
+    url: toolUrl(tool, localizedPath("/", locale)),
     title: messages[tool].title,
     summary: messages[tool].summary,
   }));

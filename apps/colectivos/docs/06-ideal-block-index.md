@@ -8,7 +8,7 @@ general— con el acceso del [Paso B](04-walking-access.md).
 
 Implementado en dos lugares a propósito:
 [`scripts/10_ideal_blocks.py`](../scripts/10_ideal_blocks.py) para el registro y
-las constantes, y `views.ts` en `apps/web/src/app/[locale]/(app)/colectivos/` para el mapa.
+las constantes, y `views.ts` en `apps/web/src/app/[locale]/(tools)/tools/colectivos/` para el mapa.
 
 ## La fórmula
 

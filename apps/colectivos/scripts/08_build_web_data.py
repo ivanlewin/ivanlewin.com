@@ -1,7 +1,7 @@
 """Paso D (datos) — Preparar los archivos que consume la página web.
 
 Genera los archivos en apps/web/public/colectivos/data/, la carpeta que
-sirve el sitio (ivanlewin.com/colectivos):
+sirve el sitio (colectivos.ivanlewin.com):
 
   blocks.geojson  las 31.961 cuadras con cuántas y cuáles líneas pasan
   routes.geojson  una MultiLineString por línea, con su recorrido

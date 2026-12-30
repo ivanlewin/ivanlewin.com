@@ -1,0 +1,103 @@
+"use client";
+
+import { useEffect, useId, useState } from "react";
+
+import { useMessages } from "@/i18n/client";
+import { ToolLink } from "@/i18n/link";
+import { Button } from "@ivanlewin/ui/button";
+import { ArrowRight, ChevronDown, TriangleWarning } from "@ivanlewin/ui/icons";
+import { textLinkClass } from "@ivanlewin/ui/text-link";
+
+import { LinesField } from "./line-picker";
+import { ViewControls } from "./view-controls";
+import type { Block, MapData, ViewState } from "./views";
+
+// El panel sobre el mapa: qué se mira, la leyenda y el ranking. En pantallas angostas tapa el
+// mapa, así que ahí arranca cerrado.
+
+export function MapPanel({
+  view,
+  onViewChange,
+  selected,
+  onSelectedChange,
+  data,
+  failed,
+  onFly,
+}: {
+  view: ViewState;
+  onViewChange: (view: ViewState) => void;
+  selected: string[];
+  onSelectedChange: (codes: string[]) => void;
+  data: MapData | null;
+  failed: boolean;
+  onFly: (block: Block) => void;
+}) {
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    // The server can't know the screen: it renders the panel open, then a phone closes it.
+    // oxlint-disable-next-line react/set-state-in-effect
+    setNarrow(matchMedia("(max-width: 640px)").matches);
+  }, []);
+  const open = chosen ?? !narrow;
+  const bodyId = useId();
+  const t = useMessages().colectivos.map;
+  const toggleLabel = open ? t.hideControls : t.showControls;
+
+  return (
+    <section
+      aria-label={t.controls}
+      className="absolute top-3 left-3 z-10 flex max-h-[calc(100%-1.5rem)] w-[min(24rem,calc(100%-4.5rem))] flex-col overflow-hidden rounded-xl surface-popup"
+    >
+      <div className="flex items-start gap-2 p-4 pb-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <h1 className="text-lg font-semibold text-balance">{t.title}</h1>
+        </div>
+        <Button
+          variant="muted"
+          size="icon-sm"
+          aria-controls={bodyId}
+          aria-expanded={open}
+          aria-label={toggleLabel}
+          title={toggleLabel}
+          onClick={() => setChosen(!open)}
+        >
+          <ChevronDown
+            className={`transition-transform duration-base ease-snappy ${open ? "" : "-rotate-90"}`}
+          />
+        </Button>
+      </div>
+
+      <div
+        id={bodyId}
+        hidden={!open}
+        className="flex min-h-0 flex-col gap-3.5 overflow-y-auto px-4 pb-4"
+      >
+        <p className="text-sm text-pretty text-muted-foreground">{t.intro}</p>
+
+        {failed ? (
+          <p className="flex items-start gap-2 text-sm">
+            <TriangleWarning className="mt-0.5 size-4 shrink-0 text-destructive" />
+            {t.failed}
+          </p>
+        ) : null}
+
+        <LinesField
+          lines={data?.lines ?? null}
+          selected={selected}
+          onSelectedChange={onSelectedChange}
+        />
+
+        <ViewControls view={view} onViewChange={onViewChange} data={data} onFly={onFly} />
+
+        <p className="border-t border-border pt-3.5 text-sm text-pretty text-muted-foreground">
+          {t.hint}{" "}
+          <ToolLink href="/about" className={`${textLinkClass} text-foreground`}>
+            {t.about}
+          </ToolLink>
+          <ArrowRight className="ms-1 inline size-3.5 align-[-0.125em] text-foreground" />
+        </p>
+      </div>
+    </section>
+  );
+}

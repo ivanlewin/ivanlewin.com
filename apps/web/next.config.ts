@@ -18,16 +18,23 @@ const config: NextConfig = {
   // The resume PDF reads its font from disk, so the font ships with that route's function.
   outputFileTracingIncludes: { "/[locale]/resume/pdf/[[...action]]": ["./assets/resume/**"] },
   redirects: () => [
-    // The recipes and the bus map had their own subdomains before they joined this site.
+    // The recipes had their own subdomain, then the Spanish path /recetas.
     ...moved("recetas.ivanlewin.com", [
-      ["/r/:id", "/recetas/:id"],
-      ["/:path*", "/recetas"],
+      ["/r/:id", "/recipes/:id"],
+      ["/:path*", "/recipes"],
     ]),
-    ...moved("colectivos.ivanlewin.com", [
-      ["/acerca", "/colectivos/acerca"],
-      ["/data/:file", "/colectivos/data/:file"],
-      ["/:path*", "/colectivos"],
-    ]),
+    { source: "/recetas", destination: "/recipes", permanent: true },
+    { source: "/recetas/:path+", destination: "/recipes/:path+", permanent: true },
+    { source: "/es/recetas", destination: "/es/recipes", permanent: true },
+    { source: "/es/recetas/:path+", destination: "/es/recipes/:path+", permanent: true },
+    // The map's data was at colectivos.ivanlewin.com/data before the map joined this site. The
+    // tools' own paths, and their old paths on ivanlewin.com, are in the proxy (src/proxy.ts).
+    {
+      source: "/data/:file",
+      has: [{ type: "host", value: "colectivos.ivanlewin.com" }],
+      destination: "/colectivos/data/:file",
+      permanent: true,
+    },
     // The resume was its own project, served at /resume/en and /resume/es.
     ...moved("resume.ivanlewin.com", [
       ["/", "/resume"],
@@ -39,7 +46,7 @@ const config: NextConfig = {
     { source: "/resume/es", destination: "/es/resume", permanent: true },
     { source: "/resume/es/:path+", destination: "/es/resume/:path+", permanent: true },
     // The experiments were their own project, at experiments.ivanlewin.com, then the /experiments
-    // pages of this site. They are tools now.
+    // pages of this site. They are tools now, and the proxy sends /tools/<tool> to its subdomain.
     ...moved("experiments.ivanlewin.com", [
       ["/", "/tools"],
       ["/experiments", "/tools"],
@@ -50,11 +57,6 @@ const config: NextConfig = {
     { source: "/experiments/:path+", destination: "/tools/:path+", permanent: true },
     { source: "/es/experiments", destination: "/es/tools", permanent: true },
     { source: "/es/experiments/:path+", destination: "/es/tools/:path+", permanent: true },
-    // The METAR page was its own project, at metar.ivanlewin.com.
-    ...moved("metar.ivanlewin.com", [
-      ["/", "/tools/metar"],
-      ["/:path+", "/tools/metar"],
-    ]),
     // The Oscars ballot was its own project, at oscars.ivanlewin.com. Share links keep their query.
     ...moved("oscars.ivanlewin.com", [
       ["/", "/oscars"],
@@ -66,7 +68,7 @@ const config: NextConfig = {
       ["/", "/readinglist"],
       ["/:path+", "/readinglist"],
     ]),
-    // METAR was a page of its own before it became a tool.
+    // METAR was a page of its own before it became a tool. The proxy sends /tools/metar on.
     { source: "/metar", destination: "/tools/metar", permanent: true },
     { source: "/es/metar", destination: "/es/tools/metar", permanent: true },
     // The OTP tool made only QR codes at first, under this name.

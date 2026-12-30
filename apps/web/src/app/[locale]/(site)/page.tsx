@@ -24,8 +24,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const summary: Record<SitePage, string> = {
     resume: messages.home.resume,
     tools: messages.tools.summary,
-    recetas: messages.recetas.summary,
-    colectivos: messages.colectivos.summary,
+    recipes: messages.recipes.summary,
   };
 
   return (

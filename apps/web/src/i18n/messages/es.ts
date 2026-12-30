@@ -1,6 +1,7 @@
 import type { Messages } from "./en";
 
 import { authEs } from "./auth";
+import { colectivosEs } from "./colectivos";
 
 const es: Messages = {
   meta: {
@@ -29,9 +30,9 @@ const es: Messages = {
   },
   nav: {
     menu: "Páginas",
+    breadcrumbs: "Migas de pan",
     tools: "Herramientas",
-    recetas: "Recetas",
-    colectivos: "Colectivos",
+    recipes: "Recetas",
     resume: "Currículum",
   },
   language: {
@@ -59,8 +60,7 @@ const es: Messages = {
   },
   tools: {
     title: "Herramientas",
-    description:
-      "Herramientas chicas que hice para resolver una tarea cada una. Hacer la tarea a mano habría sido más rápido, claro.",
+    description: "Herramientas chicas que hice para uso propio.",
     summary: "Herramientas chicas que hacen una tarea cada una.",
   },
   speedometer: {
@@ -196,7 +196,7 @@ const es: Messages = {
       cancel: "Cancelar",
     },
   },
-  recetas: {
+  recipes: {
     title: "Recetas",
     description:
       "Recetas en forma de tabla: los ingredientes en filas y los pasos de izquierda a derecha. Menos scroll, más cocina.",
@@ -251,10 +251,7 @@ const es: Messages = {
       retry: "Probar de nuevo",
     },
   },
-  colectivos: {
-    title: "Colectivos",
-    summary: "Un mapa de la cobertura de colectivos en Buenos Aires, cuadra por cuadra.",
-  },
+  colectivos: colectivosEs,
   otp: {
     title: "Generador de claves OTP",
     summary: "Convertí un secreto OTP en una clave y un código QR.",
