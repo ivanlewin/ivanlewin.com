@@ -4,6 +4,7 @@ import { TikTok_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import { PreferenceScripts } from "@/components/preference-scripts";
+import { SiteHeader } from "@/components/site-header";
 import { PreferencesSync } from "@/components/texture";
 import { I18nProvider } from "@/i18n/client";
 import { LOCALES, isLocale, localizedPath } from "@/i18n/config";
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body className="flex min-h-dvh flex-col">
         <PreferencesSync />
         <I18nProvider locale={locale} messages={messages}>
+          <SiteHeader />
           {children}
         </I18nProvider>
         <Analytics />

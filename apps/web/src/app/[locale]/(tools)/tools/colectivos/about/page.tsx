@@ -35,7 +35,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/tools/c
       <ToolPage
         breadcrumbs={[
           { href: "/tools", label: messages.tools.title },
-          { href: "/", label: messages.colectivos.title, inTool: true },
+          { href: "/tools/colectivos", label: messages.colectivos.title },
         ]}
         title={about.title}
         description={<p>{about.description}</p>}

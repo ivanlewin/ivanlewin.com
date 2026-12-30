@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from "react";
 
 import { useMessages } from "@/i18n/client";
-import { ToolLink } from "@/i18n/link";
+import { LocaleLink } from "@/i18n/link";
 import { Button } from "@ivanlewin/ui/button";
 import { ArrowRight, ChevronDown, TriangleWarning } from "@ivanlewin/ui/icons";
 import { textLinkClass } from "@ivanlewin/ui/text-link";
@@ -92,9 +92,9 @@ export function MapPanel({
 
         <p className="border-t border-border pt-3.5 text-sm text-pretty text-muted-foreground">
           {t.hint}{" "}
-          <ToolLink href="/about" className={`${textLinkClass} text-foreground`}>
+          <LocaleLink href="/tools/colectivos/about" className={`${textLinkClass} text-foreground`}>
             {t.about}
-          </ToolLink>
+          </LocaleLink>
           <ArrowRight className="ms-1 inline size-3.5 align-[-0.125em] text-foreground" />
         </p>
       </div>

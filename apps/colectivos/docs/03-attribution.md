@@ -72,7 +72,7 @@ se puede contrastar con el mapa oficial del GCBA. Las 347 cuadras atribuidas
 dibujan: Constitución → Barracas → Av. Caseros → Av. La Plata → Av. Corrientes →
 Chacarita → Av. Álvarez Thomas → Cabildo → Juramento → Belgrano C. Coincide.
 
-La página web ([colectivos.ivanlewin.com](https://colectivos.ivanlewin.com)) deja hacer este control con
+La página web ([ivanlewin.com/tools/colectivos](https://ivanlewin.com/tools/colectivos)) deja hacer este control con
 cualquier línea: al elegir una del desplegable dibuja las cuadras atribuidas
 como una banda ancha y encima, fina, la traza del GTFS. Si la atribución está
 bien, la traza cae justo sobre la banda.

@@ -1,12 +1,4 @@
-import { ToolMain, ToolShell, toolMetadata } from "@/components/tool-shell";
-
-/** envios.ivanlewin.com */
-export const metadata = toolMetadata("envios");
-
+/** The tool's page scrolls. */
 export default function EnviosLayout({ children }: LayoutProps<"/[locale]/tools/envios">) {
-  return (
-    <ToolShell tool="envios">
-      <ToolMain>{children}</ToolMain>
-    </ToolShell>
-  );
+  return <main className="flex flex-1 flex-col">{children}</main>;
 }

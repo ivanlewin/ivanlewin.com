@@ -9,17 +9,15 @@ in both languages. The site redirects the old `recetas.`, `resume.`, `experiment
 `readinglist.` subdomains, the old `/recetas`, `/resume/en`, `/resume/es` and `/experiments` paths to
 their pages (`next.config.ts`).
 
-Each tool has its own subdomain: `colectivos.`, `envios.`, `metar.`, `otp.` and `speedometer.ivanlewin.com`
-(each one a domain of the Vercel project). The proxy rewrites `otp.ivanlewin.com/es` to the route
-`/es/tools/otp`, sends a path the tool does not have to the tool's first page, and redirects the
-tools' old paths on ivanlewin.com (`/tools/otp`, `/colectivos`) to their subdomains. The list of
-tools, their paths and the URL helpers are in `src/tools.ts`. On the dev server, a tool is at
-`otp.localhost:3000`.
+The tools are at `/tools/<tool>`, on the same host as every other page, so every link is a
+client-side navigation (a link to another host always loads a whole page). Each tool also has a
+short address, a domain of the Vercel project, that redirects to its page in the same language and
+keeps the query: `otp.ivanlewin.com/es` → `/es/tools/otp`, `envios.ivanlewin.com/?courier=…` →
+`/tools/envios?courier=…` (`toolAlias` in `next.config.ts`; the list of tools is `src/tools.ts`).
 
-- `src/app/[locale]/(site)/`: the pages of ivanlewin.com. `(tools)/tools/<tool>/`: the tools. Each
-  tool's `layout.tsx` uses `ToolShell` (`components/tool-shell.tsx`), which marks the pages as the
-  tool's (`ToolHost`, in `i18n/client.tsx`): their links to the site (`LocaleLink`) go to
-  ivanlewin.com, and their links to their own pages (`ToolLink`) stay on the subdomain.
+- `src/app/[locale]/layout.tsx` has the header, so it stays in place on every navigation.
+  `(site)/`: the pages that scroll. `(tools)/tools/<tool>/`: the tools; each tool's `layout.tsx`
+  has its `<main>` (the bus map's page has its own, as it fills the window).
   `src/app/api/spotify`: the Spotify route handler.
 - `/recipes`: the recipe library. Recipes are JSON documents in Neon Postgres (`DATABASE_URL`, see
   `.env.example`); `pnpm --filter web db:seed` loads `data/recipes.json`. The pages are built ahead
@@ -27,21 +25,21 @@ tools, their paths and the URL helpers are in `src/tools.ts`. On the dev server,
   with a redeploy). Each recipe is written in English, with its Spanish words in `translations.es`
   (one entry per ingredient, step and prep line, in the same order); `recipes/localize.ts` picks
   the page's language and translates the unit names.
-- colectivos.ivanlewin.com: the bus map (MapLibre), and its about page (`/about`; each language has
+- `/tools/colectivos`: the bus map (MapLibre), and its about page (`/tools/colectivos/about`; each language has
   its own article file). Street and neighborhood names stay as in the data, in Spanish. Its data in
   `public/colectivos/data/` comes from the pipeline in `apps/colectivos`.
 - `/resume`: my resume. One data file (`resume-data.ts`) makes the page, the PDF (`/resume/pdf`,
   react-pdf, with the font and the portrait in `assets/resume/`), the Markdown (`/resume/markdown`) and the plain text
   (`/resume/text`).
-- envios.ivanlewin.com: package tracking for Andreani, Correo Argentino and OCA (from the old
-  mis-envios-frontend and mis-envios-backend repos). The browser asks `/track?courier=…&code=…`,
+- `/tools/envios`: package tracking for Andreani, Correo Argentino and OCA (from the old
+  mis-envios-frontend and mis-envios-backend repos). The browser asks `/tools/envios/track?courier=…&code=…`,
   which asks the courier and gives one shape (`shipments.ts`), with the couriers' words in Spanish.
   Andreani: the API behind andreani.com/envio, with the AES key and IV that its page reads from a
   public file (`andreani.ts`). Correo Argentino: the endpoint behind its tracking forms, which
   answers HTML (`correo.ts`). OCA: its e-Pak web service, which answers XML (`oca.ts`). The recent
   numbers stay in the browser (localStorage).
-- metar.ivanlewin.com (`/metar` and `/tools/metar` before; they redirect): METARs and TAFs of any airports, from the JSON endpoints behind aviationweather.gov's
-  own METAR page (`weather.ts`). The browser asks `/reports?ids=…`, which this server
+- `/tools/metar` (`/metar` before; it redirects): METARs and TAFs of any airports, from the JSON endpoints behind aviationweather.gov's
+  own METAR page (`weather.ts`). The browser asks `/tools/metar/reports?ids=…`, which this server
   answers from a 2-minute cache; the page is built with the Buenos Aires airports
   (SABE, SAEZ, SADF, SADP, SADM) and keeps the codes in `?ids=`.
 - `/oscars` ("Oscars predictions", hidden: not in the header or on the home page): a ballot for the 98th Academy Awards. The nominees (`nominees.ts`) and the winners
@@ -61,10 +59,10 @@ tools, their paths and the URL helpers are in `src/tools.ts`. On the dev server,
   `spotify_auth`); run it again when the token expires (180 days).
 - Next to the song, the home page shows the last film in my Letterboxd diary, from the profile's
   public RSS feed (`utils/letterboxd.ts`; Letterboxd has no public API). The feed is kept for a minute, as is the page.
-- `/tools`: the list of tools, with a card for each one that links to its subdomain. To add a tool,
-  create `(tools)/tools/<name>/page.tsx` and a `layout.tsx` like the others, add the name and its
-  paths to `src/tools.ts`, give it `title` and `summary` messages, and add its subdomain to the
-  Vercel project.
+- `/tools`: the list of tools, a card for each. To add a tool, create
+  `(tools)/tools/<name>/page.tsx` and a `layout.tsx` like the others, add the name to
+  `src/tools.ts`, and give it `title` and `summary` messages. For a short address, add
+  `<name>.ivanlewin.com` to the Vercel project.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
 - `src/components/`: the site's own components (header, page frame, link cards). The header
   has my name (the way home), the pages (`site-pages.ts`; a row of links on wide screens, a menu

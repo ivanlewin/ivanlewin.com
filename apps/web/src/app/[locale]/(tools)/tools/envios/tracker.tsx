@@ -63,7 +63,7 @@ export function Tracker() {
           : null,
     }));
     try {
-      const response = await fetch(`/track?${lookupQuery(lookup)}`);
+      const response = await fetch(`/tools/envios/track?${lookupQuery(lookup)}`);
       if (request !== latest.current) return;
       if (response.status === 404) {
         setResult({ state: "not-found", lookup });

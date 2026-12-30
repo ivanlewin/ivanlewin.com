@@ -1,13 +1,36 @@
 import type { NextConfig } from "next";
 
+import { TOOLS } from "./src/tools";
+
 /** Sends every path of an old subdomain to its page on this site. A map's `#` position carries over. */
-function moved(host: string, paths: [source: string, destination: string][]) {
+function moved(host: string, paths: [source: string, destination: string][], permanent = true) {
   return paths.map(([source, destination]) => ({
     source,
     has: [{ type: "host" as const, value: host }],
     destination: `https://ivanlewin.com${destination}`,
-    permanent: true,
+    permanent,
   }));
+}
+
+/**
+ * A tool's short address (otp.ivanlewin.com) goes to its page, in the same language:
+ * otp.ivanlewin.com/es → ivanlewin.com/es/tools/otp. Not permanent, so the address can change role.
+ */
+function toolAlias(tool: string, extra: [source: string, destination: string][] = []) {
+  const page = `/tools/${tool}`;
+  return moved(
+    `${tool}.ivanlewin.com`,
+    [
+      ...extra,
+      ["/es", `/es${page}`],
+      ["/es/:path+", `/es${page}/:path+`],
+      ["/en", page],
+      ["/en/:path+", `${page}/:path+`],
+      ["/", page],
+      ["/:path+", `${page}/:path+`],
+    ],
+    false,
+  );
 }
 
 const config: NextConfig = {
@@ -15,11 +38,6 @@ const config: NextConfig = {
   // The design system ships TypeScript source, so Next compiles it with the app.
   transpilePackages: ["@ivanlewin/ui"],
   poweredByHeader: false,
-  // Every host (ivanlewin.com and the tools' subdomains) loads the scripts, styles and fonts from
-  // ivanlewin.com, so the browser caches them once for all. A browser caches a file by its full
-  // URL, host included: without this, the first visit to each subdomain loads them all again.
-  // Only in production: a preview deployment has its own files.
-  assetPrefix: process.env.VERCEL_ENV === "production" ? "https://ivanlewin.com" : undefined,
   // The resume PDF reads its font from disk, so the font ships with that route's function.
   outputFileTracingIncludes: { "/[locale]/resume/pdf/[[...action]]": ["./assets/resume/**"] },
   redirects: () => [
@@ -32,14 +50,18 @@ const config: NextConfig = {
     { source: "/recetas/:path+", destination: "/recipes/:path+", permanent: true },
     { source: "/es/recetas", destination: "/es/recipes", permanent: true },
     { source: "/es/recetas/:path+", destination: "/es/recipes/:path+", permanent: true },
-    // The map's data was at colectivos.ivanlewin.com/data before the map joined this site. The
-    // tools' own paths, and their old paths on ivanlewin.com, are in the proxy (src/proxy.ts).
-    {
-      source: "/data/:file",
-      has: [{ type: "host", value: "colectivos.ivanlewin.com" }],
-      destination: "/colectivos/data/:file",
-      permanent: true,
-    },
+    // Each tool's subdomain is a short address for its page. The map's subdomain had its data
+    // and its about page (in Spanish) before the map joined this site.
+    ...TOOLS.filter((tool) => tool !== "colectivos").flatMap((tool) => toolAlias(tool)),
+    ...toolAlias("colectivos", [
+      ["/data/:file", "/colectivos/data/:file"],
+      ["/acerca", "/es/tools/colectivos/about"],
+    ]),
+    // The map was at /colectivos, with its about page at /colectivos/acerca.
+    { source: "/colectivos", destination: "/tools/colectivos", permanent: true },
+    { source: "/es/colectivos", destination: "/es/tools/colectivos", permanent: true },
+    { source: "/colectivos/acerca", destination: "/tools/colectivos/about", permanent: true },
+    { source: "/es/colectivos/acerca", destination: "/es/tools/colectivos/about", permanent: true },
     // The resume was its own project, served at /resume/en and /resume/es.
     ...moved("resume.ivanlewin.com", [
       ["/", "/resume"],
@@ -51,7 +73,7 @@ const config: NextConfig = {
     { source: "/resume/es", destination: "/es/resume", permanent: true },
     { source: "/resume/es/:path+", destination: "/es/resume/:path+", permanent: true },
     // The experiments were their own project, at experiments.ivanlewin.com, then the /experiments
-    // pages of this site. They are tools now, and the proxy sends /tools/<tool> to its subdomain.
+    // pages of this site. They are tools now.
     ...moved("experiments.ivanlewin.com", [
       ["/", "/tools"],
       ["/experiments", "/tools"],
@@ -73,7 +95,7 @@ const config: NextConfig = {
       ["/", "/readinglist"],
       ["/:path+", "/readinglist"],
     ]),
-    // METAR was a page of its own before it became a tool. The proxy sends /tools/metar on.
+    // METAR was a page of its own before it became a tool.
     { source: "/metar", destination: "/tools/metar", permanent: true },
     { source: "/es/metar", destination: "/es/tools/metar", permanent: true },
     // The OTP tool made only QR codes at first, under this name.

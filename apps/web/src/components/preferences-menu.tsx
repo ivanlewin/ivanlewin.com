@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
-import { useLocale, useMessages, usePagePath } from "@/i18n/client";
-import { LOCALES, LOCALE_COOKIE, localizedPath } from "@/i18n/config";
+import { useLocale, useMessages } from "@/i18n/client";
+import { LOCALES, LOCALE_COOKIE, localizedPath, stripLocale } from "@/i18n/config";
 import { Button } from "@ivanlewin/ui/button";
 import { Blend, Globe, Monitor, Moon, Settings, Sun } from "@ivanlewin/ui/icons";
 import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "@ivanlewin/ui/menu";
@@ -46,7 +46,7 @@ export function PreferencesMenu() {
   const nextLocale = LOCALES[(LOCALES.indexOf(locale) + 1) % LOCALES.length] ?? LOCALES[0];
   const ThemeIcon = THEME_ICONS[theme];
   const router = useRouter();
-  const href = localizedPath(usePagePath(), nextLocale);
+  const href = localizedPath(stripLocale(usePathname()), nextLocale);
   // Read only here: Strict Mode calls an initializer twice, so the effect below clears the flag.
   const [open, setOpen] = useState(() => reopen);
   useEffect(() => {
@@ -54,10 +54,8 @@ export function PreferencesMenu() {
   }, []);
 
   function changeLanguage(event: MouseEvent<HTMLAnchorElement>) {
-    // On ivanlewin.com, the choice also holds on the tools' subdomains.
-    const domain = location.hostname.endsWith("ivanlewin.com") ? "; domain=ivanlewin.com" : "";
     // oxlint-disable-next-line unicorn/no-document-cookie -- one first-party cookie, read by the proxy
-    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${ONE_YEAR}; samesite=lax${domain}`;
+    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
     // A plain click navigates here, with the query and hash the link's href does not know.
     // Other clicks (a new tab, for example) keep the link's own behavior.
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)

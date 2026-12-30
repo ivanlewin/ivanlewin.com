@@ -1,7 +1,7 @@
 /**
  * The site's pages, in the order of the header's navigation and the home page's cards. A page
  * not in the list still opens from its link, but the site doesn't show it: /oscars, /readinglist.
- * The tools are on their own subdomains (src/tools.ts); /tools lists them.
+ * The tools are at /tools/<tool> (src/tools.ts), and /tools lists them.
  */
 export const SITE_PAGES = ["resume", "recipes", "tools"] as const;
 

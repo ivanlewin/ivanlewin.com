@@ -66,7 +66,7 @@ scripts/    Un script por pregunta que nos hicimos
 output/     La salida de cada script, versionada
 ```
 
-La visualización es una herramienta del sitio: [colectivos.ivanlewin.com](https://colectivos.ivanlewin.com).
+La visualización es una herramienta del sitio: [ivanlewin.com/tools/colectivos](https://ivanlewin.com/tools/colectivos).
 Su código está en `apps/web/src/app/[locale]/(tools)/tools/colectivos/` y sus datos en
 `apps/web/public/colectivos/data/`, que escribe el paso 08.
 
@@ -87,7 +87,7 @@ bash scripts/run_all.sh
 
 ```bash
 # 4. abrir la visualización
-bash scripts/serve.sh          # http://colectivos.localhost:3000
+bash scripts/serve.sh          # http://localhost:3000/tools/colectivos
 ```
 
 `run_all.sh` usa `.venv/bin/python` si existe, y si no el `python3` del sistema;
@@ -170,7 +170,7 @@ promedio, vías locales 0,56, pasajes 1 %), y el recorrido reconstruido de la
 línea 65 coincide con el mapa oficial del GCBA.
 → [docs/03-attribution.md](docs/03-attribution.md)
 
-Se armó además la visualización ([colectivos.ivanlewin.com](https://colectivos.ivanlewin.com)): mapa MapLibre con las cuadras
+Se armó además la visualización ([ivanlewin.com/tools/colectivos](https://ivanlewin.com/tools/colectivos)): mapa MapLibre con las cuadras
 coloreadas por cantidad de líneas y un desplegable para ver el recorrido de
 cualquiera de las 129 líneas. Al elegir una, dibuja las cuadras atribuidas como
 banda ancha y encima la traza del GTFS, así el control de calidad se puede hacer

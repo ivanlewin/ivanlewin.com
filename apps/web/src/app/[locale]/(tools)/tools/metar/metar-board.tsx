@@ -18,7 +18,7 @@ const REFRESH_EVERY_MS = 5 * 60 * 1000;
 
 /**
  * The airports, their reports and the controls. The page comes with the default airports' reports;
- * other airports and refreshes come from /reports. The codes stay in the URL (?ids=), so a
+ * other airports and refreshes come from /tools/metar/reports. The codes stay in the URL (?ids=), so a
  * link opens the same airports.
  */
 export function MetarBoard({ initial }: { initial: Weather | null }) {
@@ -37,7 +37,7 @@ export function MetarBoard({ initial }: { initial: Weather | null }) {
     const request = ++latest.current;
     setStatus("loading");
     try {
-      const response = await fetch(`/reports?ids=${next.join(",")}`);
+      const response = await fetch(`/tools/metar/reports?ids=${next.join(",")}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = (await response.json()) as Weather;
       if (request !== latest.current) return;
