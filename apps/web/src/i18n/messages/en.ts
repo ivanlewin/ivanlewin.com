@@ -196,7 +196,7 @@ const en = {
     title: "Recipes",
     description:
       "My favorite recipes, in the tabular format that Michael Chu invented for {site}: ingredients in rows, steps from left to right.",
-    summary: "My favorite recipes, in the tabular format invented by Michael Chu.",
+    summary: "My favorite recipes, in tabular format.",
     categories: { all: "All", Sweet: "Sweet", Savory: "Savory" },
     filter: "Filter recipes",
     search: "Find a recipe or ingredient",

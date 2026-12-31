@@ -199,7 +199,7 @@ const es: Messages = {
     title: "Recetas",
     description:
       "Mis recetas favoritas, en el formato de tabla que Michael Chu inventó para {site}: los ingredientes en filas y los pasos de izquierda a derecha.",
-    summary: "Mis recetas favoritas, en el formato de tabla que inventó Michael Chu.",
+    summary: "Mis recetas favoritas, en formato de tabla.",
     categories: { all: "Todas", Sweet: "Dulces", Savory: "Saladas" },
     filter: "Filtrar recetas",
     search: "Buscá una receta o un ingrediente",
