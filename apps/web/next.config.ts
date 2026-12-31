@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   reactCompiler: true,
-  // The design system ships TypeScript source, so Next compiles it with the app.
-  transpilePackages: ["@ivanlewin/ui"],
   poweredByHeader: false,
   // The resume PDF reads its font from disk, so the font ships with that route's function.
   outputFileTracingIncludes: { "/[locale]/about/pdf/[[...action]]": ["./assets/resume/**"] },
