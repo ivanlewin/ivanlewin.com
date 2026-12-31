@@ -2,7 +2,7 @@
 
 export const enviosEn = {
   title: "Package tracking",
-  summary: "Track a package from Andreani, Correo Argentino or OCA.",
+  summary: "Track a package in Argentina.",
   description:
     "The state and history of a package from Andreani, Correo Argentino or OCA, from each courier's own tracking service. The couriers write in Spanish. This browser keeps your recent numbers.",
   courier: "Courier",
@@ -28,7 +28,7 @@ export const enviosEn = {
 
 export const enviosEs: typeof enviosEn = {
   title: "Seguimiento de envíos",
-  summary: "Seguí un envío de Andreani, Correo Argentino u OCA.",
+  summary: "Seguí un envío en Argentina.",
   description:
     "El estado y el historial de un envío de Andreani, Correo Argentino u OCA, del servicio de seguimiento de cada empresa. Este navegador guarda tus números recientes.",
   courier: "Empresa",
