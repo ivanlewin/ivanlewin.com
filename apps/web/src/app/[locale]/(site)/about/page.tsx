@@ -7,6 +7,7 @@ import { getMessages } from "@/i18n/messages";
 import { CompanyLogo } from "@/components/company-logo";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
+import { Portrait } from "./portrait";
 import { getResume } from "./resume-data";
 import { ResumeToolbar } from "./resume-toolbar";
 
@@ -43,11 +44,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 pt-6 pb-16 print:max-w-none print:gap-6 print:p-0">
       <ResumeToolbar locale={locale} resume={resume} />
 
-      <header className="flex flex-col gap-2">
-        <p className="text-sm text-muted-foreground">{resume.person.location}</p>
-        <h1 className="text-4xl font-semibold text-balance sm:text-5xl">{resume.person.name}</h1>
-        <p className="text-lg text-muted-foreground">{resume.person.role}</p>
-        <p className="mt-2 max-w-prose text-pretty text-muted-foreground">{resume.summary}</p>
+      <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+        <Portrait />
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-muted-foreground">{resume.person.location}</p>
+          <h1 className="text-4xl font-semibold text-balance sm:text-5xl">{resume.person.name}</h1>
+          <p className="text-lg text-muted-foreground">{resume.person.role}</p>
+          <p className="mt-2 max-w-prose text-pretty text-muted-foreground">{resume.summary}</p>
+        </div>
       </header>
 
       <div className="grid gap-10 md:grid-cols-[13rem_1fr] md:gap-14 print:grid-cols-[11rem_1fr] print:gap-8">
