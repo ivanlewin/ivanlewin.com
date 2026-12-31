@@ -37,7 +37,7 @@ const en = {
   nav: {
     menu: "Pages",
     breadcrumbs: "Breadcrumb",
-    tools: "Other tools",
+    tools: "Tools",
     recipes: "Recipes",
     about: "About",
   },

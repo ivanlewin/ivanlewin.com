@@ -39,7 +39,7 @@ const es: Messages = {
   nav: {
     menu: "Páginas",
     breadcrumbs: "Migas de pan",
-    tools: "Otras herramientas",
+    tools: "Herramientas",
     recipes: "Recetas",
     about: "Sobre mí",
   },
