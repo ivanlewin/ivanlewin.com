@@ -33,6 +33,20 @@ export function spotifyClient(): { id: string; secret: string } {
 }
 //#endregion
 
+//#region Google Health
+/** My Google Health API client, for the steps on the home page. Read on first use. */
+export function googleHealthClient(): { id: string; secret: string } {
+  const id = process.env.GOOGLE_HEALTH_CLIENT_ID;
+  const secret = process.env.GOOGLE_HEALTH_CLIENT_SECRET;
+  if (!id || !secret) {
+    throw new Error(
+      'The environment variables "GOOGLE_HEALTH_CLIENT_ID" and "GOOGLE_HEALTH_CLIENT_SECRET" are missing.',
+    );
+  }
+  return { id, secret };
+}
+//#endregion
+
 //#region Sign-in
 /** Resend's API key, for the sign-in emails. Without it (on my machine), the link goes to the log. */
 export const RESEND_API_KEY = process.env.RESEND_API_KEY;

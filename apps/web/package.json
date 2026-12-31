@@ -11,7 +11,8 @@
     "db:seed": "node --env-file=.env.local scripts/seed-recipes.mjs",
     "db:tables": "node --env-file=.env.local scripts/create-tables.mjs",
     "db:user": "node --env-file=.env.local scripts/add-user.mjs",
-    "spotify:auth": "node --env-file=.env.local scripts/spotify-auth.mjs"
+    "spotify:auth": "node --env-file=.env.local scripts/spotify-auth.mjs",
+    "google-health:auth": "node --env-file=.env.local scripts/google-health-auth.mjs"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
