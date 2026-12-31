@@ -6,52 +6,51 @@ export function TermsEn() {
   return (
     <>
       <p>
-        This is the personal site of Iván Lewin. When you use it, you agree to these terms. If you
-        do not agree, do not use the site.
+        This is Iván Lewin&apos;s personal site. By using it, you agree to these terms. If you
+        don&apos;t agree, please don&apos;t use it.
       </p>
 
       <h2>The tools</h2>
       <ul>
         <li>
-          The site and its tools are free, and they come &quot;as is&quot;, without a warranty of
-          any kind. They can change, stop working or disappear at any time.
+          The site and its tools are free and provided &quot;as is&quot;, with no warranty of any
+          kind. They may change, break or disappear at any time.
         </li>
         <li>
-          The data comes from other services and can be late, incomplete or wrong.{" "}
+          Their data comes from other services and may be late, incomplete or wrong.{" "}
           <strong>
-            Do not use the METAR tool for flight planning or navigation: use the official sources.
+            Don&apos;t use the METAR tool for flight planning or navigation; use official sources.
           </strong>{" "}
-          The bus map and the package tracking are for information only.
+          The bus map and package tracking are for information only.
         </li>
         <li>
-          I am not responsible for any loss or damage that comes from the use of the site, as far as
-          the law allows.
+          As far as the law allows, I&apos;m not liable for any loss or damage that comes from using
+          the site.
         </li>
       </ul>
 
       <h2>Fair use</h2>
       <p>
-        Do not overload the site or its APIs with automated requests, do not try to get around its
-        security, and do not use it to break the law or the terms of the services it uses.
+        Please don&apos;t overload the site or its APIs with automated requests, try to get around
+        its security, or use it to break the law or the terms of the services it relies on.
       </p>
 
       <h2>Content and code</h2>
       <p>
-        The texts on the site are mine, unless the page names another source. The code is on{" "}
-        <ExternalLink href="https://github.com/ivanlewin/ivanlewin.com">GitHub</ExternalLink>, where
-        you can read it.
+        The texts on the site are mine unless a page names another source. The source code is public
+        on <ExternalLink href="https://github.com/ivanlewin/ivanlewin.com">GitHub</ExternalLink>.
       </p>
 
       <h2>Privacy</h2>
       <p>
-        The <LocaleLink href="/privacy">privacy policy</LocaleLink> tells what data the site uses
+        The <LocaleLink href="/privacy">privacy policy</LocaleLink> explains what data the site uses
         and how.
       </p>
 
       <h2>Law and changes</h2>
       <p>
-        The laws of Argentina apply to these terms. If the terms change, this page shows the new
-        date at the top. For questions, write to{" "}
+        These terms are governed by the laws of Argentina. If they change, the date at the top of
+        the page changes too. If you have questions, email me at{" "}
         <a href="mailto:hi@ivanlewin.com">hi@ivanlewin.com</a>.
       </p>
     </>
