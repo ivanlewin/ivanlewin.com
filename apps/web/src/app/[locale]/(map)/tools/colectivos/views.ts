@@ -7,9 +7,9 @@ import type { Messages } from "@/i18n/messages/en";
 // Lo que el mapa sabe pintar, sin React ni MapLibre: las vistas, los cortes de cada escalón, el
 // índice de cuadra ideal y el ranking. El componente (colectivos-map.tsx) sólo arma las capas.
 
-export type LayerMode = "on" | "walk" | "index";
-export type MetricMode = "lines" | "buses";
-export type Grain = "block" | "barrio";
+type LayerMode = "on" | "walk" | "index";
+type MetricMode = "lines" | "buses";
+type Grain = "block" | "barrio";
 /** El momento de referencia: '' día hábil 08:00, '_n' hábil 22:00, '_d' domingo 12:00. */
 export type Moment = "" | "_n" | "_d";
 
@@ -78,7 +78,7 @@ export type LegendText = Messages["colectivos"]["legend"];
 
 type ViewKey = keyof LegendText["captions"];
 
-export const viewKey = (state: ViewState): ViewKey =>
+const viewKey = (state: ViewState): ViewKey =>
   state.layerMode === "index" ? "index" : `${state.layerMode}-${state.metricMode}`;
 
 export const frequency = (base: "bh" | "bw", moment: Moment) => `${base}${moment}` as const;
@@ -161,7 +161,7 @@ const viewBreaks = (state: ViewState) => BREAKS[viewKey(state)];
  * Los promedios por barrio viven en un rango mucho más chico (2,4 líneas contra 29), así que usan
  * sus propios cortes, de norm.json. El índice da 0..100 en las dos capas: usa los mismos.
  */
-export function activeBreaks(state: ViewState, norm: Norm): number[] {
+function activeBreaks(state: ViewState, norm: Norm): number[] {
   const breaks = viewBreaks(state);
   if (state.grain !== "barrio" || state.layerMode === "index") return breaks;
   return [0.0001, ...(norm.barrio_breaks[metric(state.layerMode, state)] ?? [])];

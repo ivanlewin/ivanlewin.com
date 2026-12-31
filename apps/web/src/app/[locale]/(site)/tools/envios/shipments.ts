@@ -17,7 +17,7 @@ export type CorreoKind = (typeof CORREO_KINDS)[number];
 /** What a person looks up. `kind` is Correo Argentino's only. */
 export type Lookup = { courier: Courier; code: string; kind: CorreoKind };
 
-export type ShipmentEvent = {
+type ShipmentEvent = {
   /** ISO 8601 with the offset of Argentina (-03:00), or null when the courier gave no time. */
   at: string | null;
   /** The courier's words, in Spanish, as plain text. */

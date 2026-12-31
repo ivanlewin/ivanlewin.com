@@ -15,7 +15,6 @@ import "../globals.css";
 const sans = TikTok_Sans({
   subsets: ["latin"],
   variable: "--font-tiktok-sans",
-  display: "swap",
   // Next has no metrics for this font, so it cannot size a fallback; the system font stands in.
   adjustFontFallback: false,
 });

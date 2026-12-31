@@ -68,9 +68,7 @@ export function ShipmentCard({ shipment }: { shipment: Shipment }) {
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {event.at ? (
-                    <time dateTime={event.at} suppressHydrationWarning>
-                      {formatTime(event.at, locale)}
-                    </time>
+                    <time dateTime={event.at}>{formatTime(event.at, locale)}</time>
                   ) : null}
                   {event.at && event.place ? " · " : null}
                   {event.place}

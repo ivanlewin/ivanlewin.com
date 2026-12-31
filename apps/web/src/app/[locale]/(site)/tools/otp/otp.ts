@@ -4,7 +4,7 @@ import type { Messages } from "@/i18n/messages/en";
 // URI format: https://github.com/google/google-authenticator/wiki/Key-Uri-Format
 
 export const ALGORITHMS = ["SHA1", "SHA256", "SHA512"] as const;
-export const DIGITS = [6, 7, 8] as const;
+const DIGITS = [6, 7, 8] as const;
 
 export type OtpEntry = {
   type: "totp" | "hotp";

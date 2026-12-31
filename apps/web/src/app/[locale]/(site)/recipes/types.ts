@@ -5,7 +5,7 @@ export type Ingredient = {
   alternative?: { quantity: number; unit: string };
 };
 
-export type RecipeStep = {
+type RecipeStep = {
   label: string;
   start: number;
   end: number;
@@ -13,7 +13,7 @@ export type RecipeStep = {
 };
 
 /** A recipe's words in another language. Each list is in the same order as in the recipe. */
-export type RecipeText = {
+type RecipeText = {
   title: string;
   summary: string;
   tags: string[];
