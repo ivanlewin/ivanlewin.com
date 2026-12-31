@@ -43,7 +43,7 @@ export async function LastFilm({
 
   const date = day(film.watched, locale);
   return (
-    <section aria-label={text.label} className="flex flex-col gap-3">
+    <section aria-label={text.label} className="row-span-2 grid grid-rows-subgrid gap-3">
       <h2 className="text-sm text-muted-foreground">
         {format(film.rewatch ? text.rewatched : text.watched, { date })}
       </h2>
@@ -68,8 +68,10 @@ export async function LastFilm({
           </span>
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate font-medium">{film.title}</span>
-          <span className="flex items-center gap-1.5 truncate text-sm text-muted-foreground">
+          <span dir="auto" className="line-clamp-2 font-medium wrap-anywhere">
+            {film.title}
+          </span>
+          <span className="flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
             {film.year}
             {film.rating === null ? null : (
               <>

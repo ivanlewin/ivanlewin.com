@@ -33,20 +33,24 @@ export async function ActivityLastDay({
   }).format(activity.distance / 1000);
 
   return (
-    <section aria-label={text.label} className="flex flex-col gap-3">
+    <section
+      aria-label={text.label}
+      className="row-span-2 grid grid-rows-subgrid gap-3 md:col-span-2"
+    >
       <h2 className="text-sm text-muted-foreground">{text.lastDay}</h2>
       <div className="flex items-center gap-4 rounded-xl p-3 pe-5 surface-tile">
         <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
           <Footprints className="size-6" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate font-medium tabular-nums">
-            {steps}
+          {/* On a narrow screen the line breaks between the two numbers, never inside one. */}
+          <span className="font-medium tabular-nums">
+            <span className="whitespace-nowrap">{steps}</span>
             <span aria-hidden> · </span>
             <span className="sr-only">, </span>
-            {distance}
+            <span className="whitespace-nowrap">{distance}</span>
           </span>
-          <span className="truncate text-sm text-muted-foreground">{text.source}</span>
+          <span className="text-sm text-muted-foreground">{text.source}</span>
         </span>
       </div>
     </section>

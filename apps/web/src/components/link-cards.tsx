@@ -30,8 +30,8 @@ export function LinkCards({
       {items.map((item) => {
         const content = (
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="font-medium">{item.title}</span>
-            <span className="text-sm text-muted-foreground">{item.summary}</span>
+            <span className="font-medium wrap-break-word">{item.title}</span>
+            <span className="text-sm text-muted-foreground wrap-break-word">{item.summary}</span>
           </span>
         );
         return (

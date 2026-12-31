@@ -1,12 +1,12 @@
 "use client";
 
 import { type ReactNode, useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 import { useLocale, useMessages } from "@/i18n/client";
 import { formatRich } from "@/i18n/format";
 import type { Song } from "@/utils/spotify";
 import { ArrowUpRight, Music } from "@ivanlewin/ui/icons";
-import { cx } from "@ivanlewin/ui/utils";
 
 /** The section asks for the song again this often while the page is visible. */
 const REFRESH_EVERY_MS = 60 * 1000;
@@ -34,6 +34,34 @@ function ago(date: string, locale: string): string {
  */
 function agoScript(locale: string): string {
   return `(function(){try{var e=document.currentScript.parentNode.querySelector("time");var s=(new Date(e.dateTime).getTime()-Date.now())/1000;var f=new Intl.RelativeTimeFormat(${JSON.stringify(locale)},{numeric:"auto"});var u=${JSON.stringify(UNITS)};for(var i=0;i<u.length;i++){if(Math.abs(s)>=u[i][1]){e.textContent=f.format(Math.round(s/u[i][1]),u[i][0]);return}}e.textContent=f.format(0,"minute")}catch(_){}})()`;
+}
+
+type Kind = "none" | "last" | "lastNoTime" | "now" | "paused";
+
+/** Which heading shows. Until the song is known to be recent, playing or paused is only "last played". */
+function kindOf(song: Song | null, live: boolean): Kind {
+  if (!song) return "none";
+  if (song.playedAt) return "last";
+  if (live) return song.playing ? "now" : "paused";
+  return "lastNoTime";
+}
+
+/** What the section shows, as one string: when it changes, the section crossfades. */
+function shown(song: Song | null, live: boolean): string {
+  return [kindOf(song, live), song?.url, song?.playedAt].join(" ");
+}
+
+/**
+ * Runs `update` in a view transition: the browser crossfades the section from the old picture to
+ * the new one (CSS: ::view-transition-group(now-playing)). Without the API, or with reduced motion,
+ * the section changes at once.
+ */
+function crossfade(update: () => void) {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    update();
+    return;
+  }
+  document.startViewTransition(() => flushSync(update));
 }
 
 function subscribeToNothing() {
@@ -72,8 +100,14 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     try {
       const response = await fetch("/api/spotify");
       if (!response.ok) return;
-      setSong(((await response.json()) as { song: Song | null }).song);
-      setLive(true);
+      const next = ((await response.json()) as { song: Song | null }).song;
+      const update = () => {
+        setSong(next);
+        setLive(true);
+      };
+      // Only a visible change crossfades; the same song again changes nothing on the screen.
+      if (shown(next, true) === shown(song, live)) update();
+      else crossfade(update);
     } catch {
       // Keep the song that shows. The next refresh tries again.
     }
@@ -85,28 +119,16 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     return () => clearInterval(timer);
   }, []);
 
-  // Which heading shows. Until the answer is known to be recent, a playing or paused song is only
-  // "last played".
-  let kind: "none" | "last" | "lastNoTime" | "now" | "paused" = "none";
-  if (song) {
-    if (song.playedAt) kind = "last";
-    else if (live) kind = song.playing ? "now" : "paused";
-    else kind = "lastNoTime";
-  }
-  // The heading fades in when it changes after the first paint ("Last played" to "Listening now"),
-  // never on the first paint (DESIGN.md: nothing animates on cold load).
-  const [shownKind, setShownKind] = useState(kind);
-  const [changed, setChanged] = useState(false);
-  if (kind !== shownKind) {
-    setShownKind(kind);
-    setChanged(true);
-  }
+  const kind = kindOf(song, live);
 
   // No song in the page's HTML (Spotify failed while the page was made): an empty frame of the
   // card's size holds its place until the first answer, so the cards after it don't move.
   if (!song && !live) {
     return (
-      <div aria-hidden className="flex flex-col gap-3">
+      <div
+        aria-hidden
+        className="row-span-2 grid grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
+      >
         <span className="h-5" />
         <span className="h-20 rounded-xl surface-tile" />
       </div>
@@ -129,9 +151,12 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
   else if (kind === "paused") status = text.paused;
 
   return (
-    <section aria-label={text.label} className="flex flex-col gap-3">
+    <section
+      aria-label={text.label}
+      className="row-span-2 grid grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
+    >
       <h2 className="text-sm text-muted-foreground">
-        <span key={kind} className={cx("flex items-center gap-2", changed && "animate-enter")}>
+        <span className="flex items-center gap-2">
           {kind === "now" ? <span aria-hidden className="size-2 rounded-full bg-success" /> : null}
           <span>
             {status}
@@ -163,8 +188,10 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
           </span>
         )}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate font-medium">{song.title}</span>
-          <span className="truncate text-sm text-muted-foreground">
+          <span dir="auto" className="line-clamp-2 font-medium wrap-anywhere">
+            {song.title}
+          </span>
+          <span dir="auto" className="truncate text-sm text-muted-foreground">
             {song.artists} · {song.album}
           </span>
         </span>
