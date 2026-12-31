@@ -17,7 +17,7 @@ export type Film = {
   rating: number | null;
   liked: boolean;
   rewatch: boolean;
-  /** My diary entry on Letterboxd. */
+  /** The film's page on Letterboxd, not my diary entry. */
   url: string;
   poster: string | null;
 };
@@ -37,6 +37,15 @@ function decode(text: string): string {
 function field(xml: string, tag: string): string | null {
   const match = new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, "u").exec(xml);
   return match?.[1] === undefined ? null : decode(match[1].trim());
+}
+
+/**
+ * The film's own page, from the link of my diary entry: "letterboxd.com/ivanlewin/film/<slug>/"
+ * (with "<n>/" after it for a rewatch) becomes "letterboxd.com/film/<slug>/".
+ */
+function filmPage(entry: string): string {
+  const slug = /letterboxd\.com\/[^/]+\/film\/([^/]+)/u.exec(entry)?.[1];
+  return slug ? `https://letterboxd.com/film/${slug}/` : entry;
 }
 
 /** The newest film in my diary, or null when the feed has none. Lists in the feed are skipped. */
@@ -61,7 +70,7 @@ export async function getLastFilm(): Promise<Film | null> {
       rating: rating ? Number(rating) : null,
       liked: field(item, "letterboxd:memberLike") === "Yes",
       rewatch: field(item, "letterboxd:rewatch") === "Yes",
-      url,
+      url: filmPage(url),
       poster: poster ? decode(poster) : null,
     };
   }
