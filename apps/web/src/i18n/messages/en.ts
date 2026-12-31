@@ -10,7 +10,7 @@ const en = {
   },
   home: {
     role: "Developer from Buenos Aires working at {company}",
-    resume: "My work, my stack and my languages. Also as a PDF, Markdown or plain text.",
+    resume: "Where I've worked and the stack I use.",
     song: {
       label: "My Spotify",
       now: "Listening now on Spotify",

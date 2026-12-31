@@ -12,7 +12,7 @@ const es: Messages = {
   },
   home: {
     role: "Desarrollador de Buenos Aires que trabaja en {company}",
-    resume: "Mi trabajo, mis herramientas y mis idiomas. También en PDF, Markdown o texto plano.",
+    resume: "Dónde trabajé y con qué herramientas.",
     song: {
       label: "Mi Spotify",
       now: "Escuchando ahora en Spotify",

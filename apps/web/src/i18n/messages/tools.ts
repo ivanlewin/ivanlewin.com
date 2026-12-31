@@ -2,8 +2,8 @@
 
 export const toolsEn = {
   title: "Tools",
-  description: "Small tools I built for my own use.",
-  summary: "Small tools that each do one task.",
+  description: "Things I built because I needed them.",
+  summary: "Things I built because I needed them.",
   github: "Open source apps",
   apps: {
     tether: {
@@ -26,8 +26,8 @@ export const toolsEn = {
 
 export const toolsEs: typeof toolsEn = {
   title: "Herramientas",
-  description: "Herramientas chicas que hice para uso propio.",
-  summary: "Herramientas chicas que hacen una tarea cada una.",
+  description: "Cosas que hice porque las necesitaba.",
+  summary: "Cosas que hice porque las necesitaba.",
   github: "Apps de código abierto",
   apps: {
     tether: {

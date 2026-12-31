@@ -84,7 +84,7 @@ const resumes: Record<Locale, Resume> = {
       formats: { pdf: "PDF", markdown: "Markdown", text: "Plain text" },
     },
     summary:
-      "I build AI-powered tools on a modern product stack, moving comfortably between product, engineering, operations, and go-to-market work.",
+      "I build AI products. Besides engineering, I work on product and operations, and help with go-to-market.",
     sectionLabels: {
       contact: "Contact",
       stack: "Stack",
@@ -168,7 +168,7 @@ const resumes: Record<Locale, Resume> = {
       formats: { pdf: "PDF", markdown: "Markdown", text: "Texto plano" },
     },
     summary:
-      "Construyo herramientas con IA sobre un stack moderno de producto, moviéndome cómodo entre producto, ingeniería, operaciones y go-to-market.",
+      "Construyo productos con IA. Además de ingeniería, trabajo en producto y operaciones, y ayudo con go-to-market.",
     sectionLabels: {
       contact: "Contacto",
       stack: "Stack",
