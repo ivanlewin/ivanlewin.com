@@ -63,6 +63,9 @@ html[data-texture="off"] body::after {
  * other motion (DESIGN.md: 200 ms), because the card changes without a click and should not flash.
  * The old and new pictures take the group's duration.
  */
+html[data-song-crossfade] [data-song-card] {
+  view-transition-name: now-playing;
+}
 ::view-transition-group(now-playing) {
   animation-duration: 450ms;
   animation-timing-function: var(--ease-out-expo);

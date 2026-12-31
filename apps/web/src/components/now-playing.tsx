@@ -60,14 +60,19 @@ function shown(song: Song | null, live: boolean): string {
 /**
  * Runs `update` in a view transition: the browser crossfades the section from the old picture to
  * the new one (CSS: ::view-transition-group(now-playing)). Without the API, or with reduced motion,
- * the section changes at once.
+ * the section changes at once. The section has its view-transition-name only during the transition
+ * (`data-song-crossfade` on <html>, globals.css): the name makes a stacking context, which would keep
+ * the album cover under the text grain.
  */
 function crossfade(update: () => void) {
   if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     update();
     return;
   }
-  document.startViewTransition(() => flushSync(update));
+  const root = document.documentElement;
+  root.dataset.songCrossfade = "";
+  const transition = document.startViewTransition(() => flushSync(update));
+  void transition.finished.finally(() => delete root.dataset.songCrossfade);
 }
 
 function subscribeToNothing() {
@@ -135,7 +140,8 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     return (
       <div
         aria-hidden
-        className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
+        data-song-card
+        className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3"
       >
         <span className="h-5" />
         <span className="h-20 rounded-xl surface-tile" />
@@ -161,7 +167,8 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
   return (
     <section
       aria-label={text.label}
-      className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
+      data-song-card
+      className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3"
     >
       <h2 className="text-sm text-muted-foreground">
         <span className="flex items-center gap-2">
@@ -188,7 +195,7 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
             alt=""
             width={56}
             height={56}
-            className="size-14 shrink-0 rounded-md bg-muted object-cover"
+            className="relative z-41 size-14 shrink-0 rounded-md bg-muted object-cover"
           />
         ) : (
           <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">

@@ -63,7 +63,7 @@ export async function LastFilm({
             alt=""
             width={37}
             height={56}
-            className="h-14 w-[2.33rem] shrink-0 rounded-sm bg-muted object-cover"
+            className="relative z-41 h-14 w-[2.33rem] shrink-0 rounded-sm bg-muted object-cover"
           />
         ) : (
           <span className="flex h-14 w-[2.33rem] shrink-0 items-center justify-center rounded-sm bg-muted text-muted-foreground">
