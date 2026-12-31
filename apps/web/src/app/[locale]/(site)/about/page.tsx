@@ -44,9 +44,11 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 pt-6 pb-16 print:max-w-none print:gap-6 print:p-0">
       <ResumeToolbar locale={locale} resume={resume} />
 
-      {/* The same columns as the content below: the portrait over Contact, the text over Experience. */}
-      <header className="grid items-center gap-6 md:grid-cols-[13rem_1fr] md:gap-14 print:grid-cols-[11rem_1fr] print:gap-8">
-        <Portrait />
+      {/* The text from the left edge of the content, the portrait at its right edge (above the text on a phone). */}
+      <header className="grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-14 print:grid-cols-[1fr_auto] print:gap-8">
+        <div className="md:order-last print:order-last">
+          <Portrait />
+        </div>
         <div className="flex flex-col gap-2">
           <p className="text-sm text-muted-foreground">{resume.person.location}</p>
           <h1 className="text-4xl font-semibold text-balance sm:text-5xl">{resume.person.name}</h1>
