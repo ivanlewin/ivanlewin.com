@@ -39,9 +39,9 @@ type ApiTrack = {
 /** The access token, kept while this server instance lives. */
 let access: { token: string; expiresAt: number } | null = null;
 
-async function accessToken(): Promise<string> {
+async function accessToken(client: { id: string; secret: string }): Promise<string> {
   if (access && access.expiresAt > Date.now()) return access.token;
-  const { id, secret } = spotifyClient();
+  const { id, secret } = client;
   const sql = neon(databaseUrl());
   const rows = await sql`SELECT refresh_token FROM spotify_auth WHERE id = 1`;
   const refreshToken = rows[0]?.refresh_token as string | undefined;
@@ -69,9 +69,9 @@ async function accessToken(): Promise<string> {
   return access.token;
 }
 
-async function get<T>(path: string): Promise<T | null> {
+async function get<T>(path: string, client: { id: string; secret: string }): Promise<T | null> {
   const response = await fetch(`${API}${path}`, {
-    headers: { Authorization: `Bearer ${await accessToken()}` },
+    headers: { Authorization: `Bearer ${await accessToken(client)}` },
   });
   // 204: nothing plays now.
   if (response.status === 204) return null;
@@ -96,14 +96,19 @@ function toSong(track: ApiTrack, playing: boolean, playedAt: string | null): Son
 
 /** The song that plays now, else the last one played. Null when Spotify has neither. */
 export async function getSong(): Promise<Song | null> {
+  // Without the app's id and secret (only allowed outside production), there is no song.
+  const client = spotifyClient();
+  if (!client) return null;
   const now = await get<{ is_playing: boolean; item: ApiTrack | { type: string } | null }>(
     "/me/player/currently-playing",
+    client,
   );
   // A podcast episode or an ad has no track: the last song shows then.
   if (now?.item?.type === "track") return toSong(now.item as ApiTrack, now.is_playing, null);
 
   const recent = await get<{ items: { track: ApiTrack; played_at: string }[] }>(
     "/me/player/recently-played?limit=1",
+    client,
   );
   const last = recent?.items[0];
   return last ? toSong(last.track, false, last.played_at) : null;

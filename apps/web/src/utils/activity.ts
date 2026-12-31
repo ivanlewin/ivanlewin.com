@@ -14,9 +14,9 @@ const API = "https://health.googleapis.com/v4/users/me";
 /** The access token, kept while this server instance lives. */
 let access: { token: string; expiresAt: number } | null = null;
 
-async function accessToken(): Promise<string> {
+async function accessToken(client: { id: string; secret: string }): Promise<string> {
   if (access && access.expiresAt > Date.now()) return access.token;
-  const { id, secret } = googleHealthClient();
+  const { id, secret } = client;
   const sql = neon(databaseUrl());
   const rows = await sql`SELECT refresh_token FROM google_health_auth WHERE id = 1`;
   const refreshToken = rows[0]?.refresh_token as string | undefined;
@@ -97,8 +97,11 @@ function sum(rollup: Rollup, value: (point: Point) => string | undefined): numbe
  * My steps and distance in the last 24 hours. When the band was off my wrist all the time, a point
  * has no value field, so the sum is 0.
  */
-export async function getActivityLastDay(): Promise<Activity> {
-  const token = await accessToken();
+export async function getActivityLastDay(): Promise<Activity | null> {
+  // Without the client's id and secret (only allowed outside production), there is no activity.
+  const client = googleHealthClient();
+  if (!client) return null;
+  const token = await accessToken(client);
   const [steps, distance] = await Promise.all([
     lastDay("steps", token),
     lastDay("distance", token),

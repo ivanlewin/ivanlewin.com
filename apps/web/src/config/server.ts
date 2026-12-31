@@ -19,31 +19,28 @@ export function databaseUrl(): string {
 }
 //#endregion
 
-//#region Spotify
-/** My Spotify app, for the song on the home page. Read on first use, as the database URL is. */
-export function spotifyClient(): { id: string; secret: string } {
-  const id = process.env.SPOTIFY_CLIENT_ID;
-  const secret = process.env.SPOTIFY_CLIENT_SECRET;
-  if (!id || !secret) {
-    throw new Error(
-      'The environment variables "SPOTIFY_CLIENT_ID" and "SPOTIFY_CLIENT_SECRET" are missing.',
-    );
-  }
-  return { id, secret };
+//#region Home page cards
+/**
+ * The id and secret of an OAuth client from two environment variables. Production needs them;
+ * elsewhere (my machine, previews) they are optional: without them the client is null and its card
+ * does not show.
+ */
+function oauthClient(idName: string, secretName: string): { id: string; secret: string } | null {
+  const id = process.env[idName];
+  const secret = process.env[secretName];
+  if (id && secret) return { id, secret };
+  if (ENVIRONMENT !== "production") return null;
+  throw new Error(`The environment variables "${idName}" and "${secretName}" are missing.`);
 }
-//#endregion
 
-//#region Google Health
-/** My Google Health API client, for the steps on the home page. Read on first use. */
-export function googleHealthClient(): { id: string; secret: string } {
-  const id = process.env.GOOGLE_HEALTH_CLIENT_ID;
-  const secret = process.env.GOOGLE_HEALTH_CLIENT_SECRET;
-  if (!id || !secret) {
-    throw new Error(
-      'The environment variables "GOOGLE_HEALTH_CLIENT_ID" and "GOOGLE_HEALTH_CLIENT_SECRET" are missing.',
-    );
-  }
-  return { id, secret };
+/** My Spotify app, for the song on the home page. Read on first use, as the database URL is. */
+export function spotifyClient() {
+  return oauthClient("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET");
+}
+
+/** My Google Health API client, for my activity on the home page. Read on first use. */
+export function googleHealthClient() {
+  return oauthClient("GOOGLE_HEALTH_CLIENT_ID", "GOOGLE_HEALTH_CLIENT_SECRET");
 }
 //#endregion
 

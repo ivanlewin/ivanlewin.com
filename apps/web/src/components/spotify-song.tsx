@@ -1,5 +1,6 @@
 import { unstable_rethrow } from "next/navigation";
 
+import { spotifyClient } from "@/config/server";
 import { getSong } from "@/utils/spotify";
 
 import { NowPlaying } from "./now-playing";
@@ -10,6 +11,8 @@ import { NowPlaying } from "./now-playing";
  * newer one.
  */
 export async function SpotifySong() {
+  // Without my Spotify app (allowed only outside production) there is no card, not even its frame.
+  if (!spotifyClient()) return null;
   const song = await getSong().catch((error: unknown) => {
     // Next's own signals (such as "render this on each request") must pass through.
     unstable_rethrow(error);
