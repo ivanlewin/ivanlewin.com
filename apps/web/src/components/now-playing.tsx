@@ -1,28 +1,38 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
 
 import { useLocale, useMessages } from "@/i18n/client";
-import { format } from "@/i18n/format";
+import { formatRich } from "@/i18n/format";
 import type { Song } from "@/utils/spotify";
 import { ArrowUpRight, Music } from "@ivanlewin/ui/icons";
 
 /** The section asks for the song again this often while the page is visible. */
 const REFRESH_EVERY_MS = 60 * 1000;
 
+const UNITS = [
+  ["day", 86_400],
+  ["hour", 3600],
+  ["minute", 60],
+] as const;
+
 /** "3 minutes ago", in the page's language. */
 function ago(date: string, locale: string): string {
   const seconds = (new Date(date).getTime() - Date.now()) / 1000;
-  const units = [
-    ["day", 86_400],
-    ["hour", 3600],
-    ["minute", 60],
-  ] as const;
   const formatter = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-  for (const [unit, size] of units) {
+  for (const [unit, size] of UNITS) {
     if (Math.abs(seconds) >= size) return formatter.format(Math.round(seconds / size), unit);
   }
   return formatter.format(0, "minute");
+}
+
+/**
+ * The same as `ago`, as plain ES5 in a string: it runs in the page's HTML before the first paint and
+ * puts the right time in the <time> before it. The HTML can be hours old (the first visit after a
+ * quiet time gets the old page while a new one is made), so its own time can be wrong.
+ */
+function agoScript(locale: string): string {
+  return `(function(){try{var e=document.currentScript.parentNode.querySelector("time");var s=(new Date(e.dateTime).getTime()-Date.now())/1000;var f=new Intl.RelativeTimeFormat(${JSON.stringify(locale)},{numeric:"auto"});var u=${JSON.stringify(UNITS)};for(var i=0;i<u.length;i++){if(Math.abs(s)>=u[i][1]){e.textContent=f.format(Math.round(s/u[i][1]),u[i][0]);return}}e.textContent=f.format(0,"minute")}catch(_){}})()`;
 }
 
 function subscribeToNothing() {
@@ -86,11 +96,19 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
   }
   if (!song) return null;
 
-  // The time is relative to now, which the HTML cannot know: it shows after hydration.
   // Until the answer is known to be recent, a playing or paused song is only "last played".
-  let status = text.lastNoTime;
-  if (song.playedAt && hydrated) status = format(text.last, { time: ago(song.playedAt, locale) });
-  else if (!song.playedAt && live) status = song.playing ? text.now : text.paused;
+  let status: ReactNode = text.lastNoTime;
+  if (song.playedAt) {
+    // The time is relative to now. The script corrects the HTML's time before the first paint, and
+    // the browser's own render can differ from it by a minute, so React keeps the text it finds.
+    status = formatRich(text.last, {
+      time: (
+        <time dateTime={song.playedAt} suppressHydrationWarning>
+          {ago(song.playedAt, locale)}
+        </time>
+      ),
+    });
+  } else if (live) status = song.playing ? text.now : text.paused;
 
   return (
     <section aria-label={text.label} className="flex flex-col gap-3">
@@ -98,7 +116,13 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
         {song.playing && live ? (
           <span aria-hidden className="size-2 rounded-full bg-success" />
         ) : null}
-        {status}
+        <span>
+          {status}
+          {song.playedAt && !hydrated ? (
+            // oxlint-disable-next-line react/no-danger -- a fixed script we own, never user input
+            <script dangerouslySetInnerHTML={{ __html: agoScript(locale) }} />
+          ) : null}
+        </span>
       </h2>
       <a
         href={song.url}
