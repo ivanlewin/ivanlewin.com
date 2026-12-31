@@ -9,10 +9,10 @@ export function Portrait() {
       src={portrait}
       // My name is next to it.
       alt=""
-      width={128}
-      height={128}
+      width={144}
+      height={144}
       preload
-      className="size-24 shrink-0 rounded-full bg-muted outline -outline-offset-1 outline-black/10 sm:size-32 dark:outline-white/10 print:size-24"
+      className="size-24 rounded-full bg-muted outline -outline-offset-1 outline-black/10 md:size-36 dark:outline-white/10 print:size-24"
     />
   );
 }
