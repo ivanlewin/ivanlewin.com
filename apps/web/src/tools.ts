@@ -4,7 +4,7 @@
 export const TOOLS = ["colectivos", "envios", "metar", "otp", "speedometer"] as const;
 export type Tool = (typeof TOOLS)[number];
 
-// Tools that are not web pages, such as macOS apps. Their cards link to the GitHub repository.
+// Tools that are not web pages, such as desktop apps. Their cards link to the GitHub repository.
 export const GITHUB_TOOLS = {
   tether: "https://github.com/ivanlewin/tether",
   scroll: "https://github.com/ivanlewin/scroll",

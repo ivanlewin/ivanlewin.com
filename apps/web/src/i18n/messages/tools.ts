@@ -4,7 +4,7 @@ export const toolsEn = {
   title: "Tools",
   description: "Small tools I built for my own use.",
   summary: "Small tools that each do one task.",
-  github: "Mac apps, on GitHub",
+  github: "Open source apps",
   apps: {
     tether: {
       title: "Tether",
@@ -28,7 +28,7 @@ export const toolsEs: typeof toolsEn = {
   title: "Herramientas",
   description: "Herramientas chicas que hice para uso propio.",
   summary: "Herramientas chicas que hacen una tarea cada una.",
-  github: "Apps para Mac, en GitHub",
+  github: "Apps de código abierto",
   apps: {
     tether: {
       title: "Tether",
