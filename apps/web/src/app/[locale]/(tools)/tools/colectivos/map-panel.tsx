@@ -47,7 +47,7 @@ export function MapPanel({
   return (
     <section
       aria-label={t.controls}
-      className="absolute top-3 left-3 z-10 flex max-h-[calc(100%-1.5rem)] w-[min(24rem,calc(100%-4.5rem))] flex-col overflow-hidden rounded-xl surface-popup"
+      className="absolute top-3 left-3 z-10 flex max-h-[calc(100%-1.5rem)] w-[min(24rem,calc(100%-4.5rem))] flex-col overflow-hidden rounded-xl surface-popup paper"
     >
       <div className="flex items-start gap-2 p-4 pb-3">
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">

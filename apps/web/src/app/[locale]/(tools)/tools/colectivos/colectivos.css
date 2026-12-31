@@ -22,9 +22,42 @@
   --edge: #1a1a19;
 }
 
+/* The panel, the zoom buttons and the popup are on the site's paper, with its text grain. The page turns the
+ * site's grain off (`data-grain="off"`), because it would cover the map, so these surfaces draw their
+ * own: the paper as the background, the grain over their content only. The texture switch (data-texture="off") turns both off. */
+.colectivos .paper,
+.colectivos .maplibregl-ctrl-group,
+.colectivos .maplibregl-popup-content {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--background);
+  background-image: var(--texture);
+  background-size: 600px;
+}
+.colectivos .paper::after,
+.colectivos .maplibregl-ctrl-group::after,
+.colectivos .maplibregl-popup-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--grain) 0 0 / 600px;
+  mix-blend-mode: var(--grain-blend);
+
+  @media print, (forced-colors: active) {
+    display: none;
+  }
+}
+html[data-texture="off"] .colectivos .paper::after,
+html[data-texture="off"] .colectivos .maplibregl-ctrl-group::after,
+html[data-texture="off"] .colectivos .maplibregl-popup-content::after {
+  display: none;
+}
+
 /* MapLibre's own controls and popups, on the design system's surfaces. */
 .colectivos .maplibregl-ctrl-group {
-  background: var(--popover);
   box-shadow: 0 0 0 1px var(--hairline);
   border-radius: var(--radius-md);
 }
@@ -50,7 +83,6 @@
   filter: invert(1);
 }
 .colectivos .maplibregl-popup-content {
-  background: var(--popover);
   color: var(--popover-foreground);
   border-radius: var(--radius-lg);
   padding: 0.625rem 0.75rem;
@@ -60,14 +92,14 @@
   font: inherit;
 }
 .colectivos .maplibregl-popup-anchor-top .maplibregl-popup-tip {
-  border-bottom-color: var(--popover);
+  border-bottom-color: var(--background);
 }
 .colectivos .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
-  border-top-color: var(--popover);
+  border-top-color: var(--background);
 }
 .colectivos .maplibregl-popup-anchor-left .maplibregl-popup-tip {
-  border-right-color: var(--popover);
+  border-right-color: var(--background);
 }
 .colectivos .maplibregl-popup-anchor-right .maplibregl-popup-tip {
-  border-left-color: var(--popover);
+  border-left-color: var(--background);
 }
