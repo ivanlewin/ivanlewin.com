@@ -26,7 +26,7 @@ export function ResumeToolbar({ locale, resume }: { locale: Locale; resume: Resu
           {(Object.keys(RESUME_FILES) as ResumeFile[]).map((file) => (
             <MenuLinkItem
               key={file}
-              href={`${localizedPath(`/resume/${file}`, locale)}/download`}
+              href={`${localizedPath(`/about/${file}`, locale)}/download`}
               download={resumeFileName(resume, file)}
               closeOnClick
             >

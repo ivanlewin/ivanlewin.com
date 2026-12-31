@@ -6,7 +6,7 @@ const config: NextConfig = {
   transpilePackages: ["@ivanlewin/ui"],
   poweredByHeader: false,
   // The resume PDF reads its font from disk, so the font ships with that route's function.
-  outputFileTracingIncludes: { "/[locale]/resume/pdf/[[...action]]": ["./assets/resume/**"] },
+  outputFileTracingIncludes: { "/[locale]/about/pdf/[[...action]]": ["./assets/resume/**"] },
   // Security headers on every response, redirects included. The CSP does not restrict scripts:
   // it blocks plugins, <base> changes, framing and form posts to other sites.
   headers: () => [
@@ -34,6 +34,16 @@ const config: NextConfig = {
       destination: "https://ivanlewin.com/:path*",
       permanent: true,
     })),
+    // The about page was at /resume, and before that at /resume/en and /resume/es. The
+    // locale paths come first, so the general /resume/:path+ does not catch them.
+    { source: "/resume/en", destination: "/about", permanent: true },
+    { source: "/resume/en/:path+", destination: "/about/:path+", permanent: true },
+    { source: "/resume/es", destination: "/es/about", permanent: true },
+    { source: "/resume/es/:path+", destination: "/es/about/:path+", permanent: true },
+    { source: "/resume", destination: "/about", permanent: true },
+    { source: "/resume/:path+", destination: "/about/:path+", permanent: true },
+    { source: "/es/resume", destination: "/es/about", permanent: true },
+    { source: "/es/resume/:path+", destination: "/es/about/:path+", permanent: true },
     // The recipes were at the Spanish path /recetas.
     { source: "/recetas", destination: "/recipes", permanent: true },
     { source: "/recetas/:path+", destination: "/recipes/:path+", permanent: true },
@@ -44,11 +54,6 @@ const config: NextConfig = {
     { source: "/es/colectivos", destination: "/es/tools/colectivos", permanent: true },
     { source: "/colectivos/acerca", destination: "/tools/colectivos/about", permanent: true },
     { source: "/es/colectivos/acerca", destination: "/es/tools/colectivos/about", permanent: true },
-    // The resume was once served at /resume/en and /resume/es.
-    { source: "/resume/en", destination: "/resume", permanent: true },
-    { source: "/resume/en/:path+", destination: "/resume/:path+", permanent: true },
-    { source: "/resume/es", destination: "/es/resume", permanent: true },
-    { source: "/resume/es/:path+", destination: "/es/resume/:path+", permanent: true },
     // The experiments were the /experiments pages of this site. They are tools now.
     { source: "/experiments", destination: "/tools", permanent: true },
     { source: "/experiments/:path+", destination: "/tools/:path+", permanent: true },

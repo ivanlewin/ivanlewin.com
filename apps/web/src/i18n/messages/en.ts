@@ -10,7 +10,7 @@ const en = {
   },
   home: {
     role: "Developer from Buenos Aires working at {company}",
-    resume: "Where I've worked and the stack I use.",
+    about: "Where I've worked and the stack I use.",
     song: {
       label: "My Spotify",
       now: "Listening now on Spotify",
@@ -33,7 +33,7 @@ const en = {
     breadcrumbs: "Breadcrumb",
     tools: "Other tools",
     recipes: "Recipes",
-    resume: "Resume",
+    about: "About",
   },
   language: {
     label: "Language",

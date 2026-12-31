@@ -12,7 +12,7 @@ const es: Messages = {
   },
   home: {
     role: "Desarrollador de Buenos Aires que trabaja en {company}",
-    resume: "Dónde trabajé y con qué herramientas.",
+    about: "Dónde trabajé y con qué herramientas.",
     song: {
       label: "Mi Spotify",
       now: "Escuchando ahora en Spotify",
@@ -35,7 +35,7 @@ const es: Messages = {
     breadcrumbs: "Migas de pan",
     tools: "Otras herramientas",
     recipes: "Recetas",
-    resume: "Currículum",
+    about: "Sobre mí",
   },
   language: {
     label: "Idioma",

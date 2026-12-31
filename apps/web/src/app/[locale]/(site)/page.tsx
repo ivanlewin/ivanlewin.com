@@ -22,7 +22,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const messages = await getMessages(locale);
   // One line on each page, for its card.
   const summary: Record<SitePage, string> = {
-    resume: messages.home.resume,
+    about: messages.home.about,
     tools: messages.tools.summary,
     recipes: messages.recipes.summary,
   };

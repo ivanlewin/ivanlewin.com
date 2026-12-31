@@ -3,10 +3,10 @@ import { renderToStream } from "@react-pdf/renderer";
 import { resumeFile } from "../../resume-file";
 import { ResumePdf } from "../../resume-pdf";
 
-/** The resume as an A4 PDF: `/resume/pdf` in English, `/es/resume/pdf` in Spanish; `/download` saves it. */
+/** The resume as an A4 PDF: `/about/pdf` in English, `/es/about/pdf` in Spanish; `/download` saves it. */
 export function GET(
   _request: Request,
-  { params }: RouteContext<"/[locale]/resume/pdf/[[...action]]">,
+  { params }: RouteContext<"/[locale]/about/pdf/[[...action]]">,
 ) {
   return resumeFile(
     params,

@@ -11,8 +11,8 @@ import {
 } from "./resume-data";
 
 /**
- * The response of a resume file route. `/resume/pdf` opens the file in the browser (the menu's view
- * action); `/resume/pdf/download` is an attachment, so the browser saves it. Any other path is not
+ * The response of a resume file route. `/about/pdf` opens the file in the browser (the menu's view
+ * action); `/about/pdf/download` is an attachment, so the browser saves it. Any other path is not
  * found. The choice is in the path, not the query: on Vercel the query does not reach the route
  * after the proxy rewrites an English path. iOS Safari ignores a link's `download` attribute for a
  * PDF, so only this header saves it there.

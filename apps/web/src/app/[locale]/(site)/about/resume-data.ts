@@ -246,7 +246,7 @@ export function getResume(locale: Locale): Resume {
   return resumes[locale];
 }
 
-/** The resume's files. Each key is a route segment (`/resume/pdf`) and a key of `nav.formats`. */
+/** The resume's files. Each key is a route segment (`/about/pdf`) and a key of `nav.formats`. */
 export const RESUME_FILES = {
   pdf: { extension: "pdf", contentType: "application/pdf" },
   markdown: { extension: "md", contentType: "text/markdown; charset=utf-8" },

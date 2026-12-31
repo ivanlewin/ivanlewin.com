@@ -3,36 +3,38 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { isLocale, localizedPath } from "@/i18n/config";
+import { getMessages } from "@/i18n/messages";
 import { CompanyLogo } from "@/components/company-logo";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 import { getResume } from "./resume-data";
 import { ResumeToolbar } from "./resume-toolbar";
 
-// The resume as a page of the site. The same data makes the PDF (pdf/route.tsx), the Markdown
+// The about page: my resume as a page of the site. The same data makes the PDF (pdf/route.tsx), the Markdown
 // (markdown/route.ts) and the plain text (text/route.ts). Printed, the page drops the site's chrome and fits the paper.
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/resume">): Promise<Metadata> {
+}: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const resume = getResume(locale);
+  const { nav } = await getMessages(locale);
   return {
-    title: resume.title,
+    title: nav.about,
     description: `${resume.person.role}. ${resume.summary}`,
     // The same resume as files, for readers that are not people.
     alternates: {
       types: {
-        "application/pdf": localizedPath("/resume/pdf", locale),
-        "text/markdown": localizedPath("/resume/markdown", locale),
-        "text/plain": localizedPath("/resume/text", locale),
+        "application/pdf": localizedPath("/about/pdf", locale),
+        "text/markdown": localizedPath("/about/markdown", locale),
+        "text/plain": localizedPath("/about/text", locale),
       },
     },
   };
 }
 
-export default async function ResumePage({ params }: PageProps<"/[locale]/resume">) {
+export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const resume = getResume(locale);

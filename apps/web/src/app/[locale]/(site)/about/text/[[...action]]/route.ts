@@ -4,7 +4,7 @@ import { renderResumeText } from "../../resume-text";
 /** The resume as plain text, for forms that take no formatting. */
 export function GET(
   _request: Request,
-  { params }: RouteContext<"/[locale]/resume/text/[[...action]]">,
+  { params }: RouteContext<"/[locale]/about/text/[[...action]]">,
 ) {
   return resumeFile(params, "text", renderResumeText);
 }
