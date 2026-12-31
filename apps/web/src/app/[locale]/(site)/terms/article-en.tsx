@@ -51,11 +51,8 @@ export function TermsEn() {
       <h2>Law and changes</h2>
       <p>
         The laws of Argentina apply to these terms. If the terms change, this page shows the new
-        date at the top. For questions, open an issue in the{" "}
-        <ExternalLink href="https://github.com/ivanlewin/ivanlewin.com/issues">
-          site&apos;s repository
-        </ExternalLink>
-        .
+        date at the top. For questions, write to{" "}
+        <a href="mailto:hi@ivanlewin.com">hi@ivanlewin.com</a>.
       </p>
     </>
   );

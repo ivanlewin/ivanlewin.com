@@ -1,4 +1,3 @@
-import { LocaleLink } from "@/i18n/link";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
 /** La política de privacidad, en español. */
@@ -101,11 +100,8 @@ export function PrivacyEs() {
       <h2>Cambios y contacto</h2>
       <p>
         Si esta política cambia, esta página muestra la nueva fecha arriba. Para consultas, o para
-        pedirme que borre tus datos, abrí un issue en el{" "}
-        <ExternalLink href="https://github.com/ivanlewin/ivanlewin.com/issues">
-          repositorio del sitio
-        </ExternalLink>{" "}
-        o escribime por los enlaces de la página <LocaleLink href="/about">Sobre mí</LocaleLink>.
+        pedirme que borre tus datos, escribime a{" "}
+        <a href="mailto:hi@ivanlewin.com">hi@ivanlewin.com</a>.
       </p>
     </>
   );

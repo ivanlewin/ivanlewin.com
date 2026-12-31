@@ -52,11 +52,8 @@ export function TermsEs() {
       <h2>Ley y cambios</h2>
       <p>
         Estos términos se rigen por las leyes de la Argentina. Si cambian, esta página muestra la
-        nueva fecha arriba. Para consultas, abrí un issue en el{" "}
-        <ExternalLink href="https://github.com/ivanlewin/ivanlewin.com/issues">
-          repositorio del sitio
-        </ExternalLink>
-        .
+        nueva fecha arriba. Para consultas, escribime a{" "}
+        <a href="mailto:hi@ivanlewin.com">hi@ivanlewin.com</a>.
       </p>
     </>
   );
