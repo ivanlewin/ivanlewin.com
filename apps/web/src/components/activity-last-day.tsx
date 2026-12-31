@@ -35,7 +35,7 @@ export async function ActivityLastDay({
   return (
     <section
       aria-label={text.label}
-      className="row-span-2 grid grid-rows-subgrid gap-3 md:col-span-2"
+      className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3 md:col-span-2"
     >
       <h2 className="text-sm text-muted-foreground">{text.lastDay}</h2>
       <div className="flex items-center gap-4 rounded-xl p-3 pe-5 surface-tile">

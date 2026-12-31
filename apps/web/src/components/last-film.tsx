@@ -43,7 +43,10 @@ export async function LastFilm({
 
   const date = day(film.watched, locale);
   return (
-    <section aria-label={text.label} className="row-span-2 grid grid-rows-subgrid gap-3">
+    <section
+      aria-label={text.label}
+      className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3"
+    >
       <h2 className="text-sm text-muted-foreground">
         {format(film.rewatch ? text.rewatched : text.watched, { date })}
       </h2>

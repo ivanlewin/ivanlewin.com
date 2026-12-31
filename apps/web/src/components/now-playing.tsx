@@ -127,7 +127,7 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     return (
       <div
         aria-hidden
-        className="row-span-2 grid grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
+        className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
       >
         <span className="h-5" />
         <span className="h-20 rounded-xl surface-tile" />
@@ -153,7 +153,7 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
   return (
     <section
       aria-label={text.label}
-      className="row-span-2 grid grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
+      className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-3 [view-transition-name:now-playing]"
     >
       <h2 className="text-sm text-muted-foreground">
         <span className="flex items-center gap-2">
