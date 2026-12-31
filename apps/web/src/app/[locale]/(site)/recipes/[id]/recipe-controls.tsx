@@ -1,5 +1,3 @@
-"use client";
-
 import { useCopy } from "@/components/use-copy";
 import { useMessages } from "@/i18n/client";
 import { format } from "@/i18n/format";

@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useId, useState } from "react";
 
 import { useMessages } from "@/i18n/client";

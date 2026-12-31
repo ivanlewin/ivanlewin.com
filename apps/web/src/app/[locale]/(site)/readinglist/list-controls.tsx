@@ -1,5 +1,3 @@
-"use client";
-
 import { useMessages } from "@/i18n/client";
 import { Button } from "@ivanlewin/ui/button";
 import { ArrowDown, ArrowUp, ChevronDown, Search, X } from "@ivanlewin/ui/icons";

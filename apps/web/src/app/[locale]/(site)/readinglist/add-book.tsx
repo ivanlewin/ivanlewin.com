@@ -1,5 +1,3 @@
-"use client";
-
 import { useMessages } from "@/i18n/client";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ivanlewin/ui/tabs";
 

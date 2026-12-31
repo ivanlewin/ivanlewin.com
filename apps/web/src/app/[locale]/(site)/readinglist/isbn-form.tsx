@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, type FormEvent } from "react";
 
 import { useMessages } from "@/i18n/client";
