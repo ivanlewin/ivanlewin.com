@@ -9,7 +9,7 @@ export const toolsEn = {
     tether: {
       title: "Tether",
       summary:
-        "Search and continue your Claude Code, Codex and Antigravity sessions by text or voice, from VS Code, a browser or your phone.",
+        "Search and continue your AI coding agent sessions by text or voice, from your editor, a browser or your phone.",
     },
     scroll: {
       title: "Scroll",
@@ -19,7 +19,7 @@ export const toolsEn = {
     tab: {
       title: "Tab",
       summary:
-        "A window switcher that shows every window on every Space, with previews and search.",
+        "A window switcher that shows every window on every desktop, with previews and search.",
     },
   },
 };
@@ -33,7 +33,7 @@ export const toolsEs: typeof toolsEn = {
     tether: {
       title: "Tether",
       summary:
-        "Buscá y seguí tus sesiones de Claude Code, Codex y Antigravity por texto o por voz, desde VS Code, un navegador o tu teléfono.",
+        "Buscá y seguí tus sesiones de agentes de programación con IA por texto o por voz, desde tu editor, un navegador o tu teléfono.",
     },
     scroll: {
       title: "Scroll",
