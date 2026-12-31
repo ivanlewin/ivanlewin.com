@@ -31,9 +31,9 @@ const es: Messages = {
     },
     steps: {
       label: "Mis pasos",
-      today: "Pasos de hoy",
+      lastDay: "Pasos en las últimas 24 horas",
       count: "{count} pasos",
-      source: "Desde la medianoche en Buenos Aires, en mi Fitbit",
+      source: "Según mi pulsera de actividad",
     },
   },
   nav: {

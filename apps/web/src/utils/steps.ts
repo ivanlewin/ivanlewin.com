@@ -4,15 +4,12 @@ import { neon } from "@neondatabase/serverless";
 
 import { databaseUrl, googleHealthClient } from "@/config/server";
 
-// My steps today, from my Fitbit Air through the Google Health API. Google gives them only to a
+// My steps in the last 24 hours, from my Fitbit Air through the Google Health API. Google gives them only to a
 // client I signed in to, so `pnpm google-health:auth` signs in once and keeps the refresh token in
 // Postgres (table google_health_auth), as the Spotify song does. The number grows each time the
 // band syncs with the Google Health app on my phone.
 
 const API = "https://health.googleapis.com/v4/users/me";
-
-/** "Today" is the day where I live. */
-const TIME_ZONE = "America/Argentina/Buenos_Aires";
 
 /** The access token, kept while this server instance lives. */
 let access: { token: string; expiresAt: number } | null = null;
@@ -50,32 +47,14 @@ async function accessToken(): Promise<string> {
   return access.token;
 }
 
-type CivilDate = { year: number; month: number; day: number };
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Today in my time zone. */
-function today(): CivilDate {
-  const parts = new Intl.DateTimeFormat("en", {
-    timeZone: TIME_ZONE,
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-  }).formatToParts(new Date());
-  const part = (type: string) => Number(parts.find((item) => item.type === type)?.value);
-  return { year: part("year"), month: part("month"), day: part("day") };
-}
-
-function nextDay({ year, month, day }: CivilDate): CivilDate {
-  const date = new Date(Date.UTC(year, month - 1, day + 1));
-  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
-}
-
-const MIDNIGHT = { hours: 0, minutes: 0, seconds: 0, nanos: 0 };
-
-/** The steps I took today, from midnight where I live. 0 when the band has no data yet. */
-export async function getStepsToday(): Promise<number> {
-  const start = today();
-  // The range is closed-open: it ends at midnight of the next day.
-  const response = await fetch(`${API}/dataTypes/steps/dataPoints:dailyRollUp`, {
+/** The steps I took in the last 24 hours. 0 when the band has no data for them. */
+export async function getStepsLastDay(): Promise<number> {
+  // To the minute: Google keeps steps by the minute.
+  const end = Math.floor(Date.now() / 60_000) * 60_000;
+  // The range is closed-open, and one window of 24 hours covers it.
+  const response = await fetch(`${API}/dataTypes/steps/dataPoints:rollUp`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${await accessToken()}`,
@@ -83,16 +62,19 @@ export async function getStepsToday(): Promise<number> {
     },
     body: JSON.stringify({
       range: {
-        start: { date: start, time: MIDNIGHT },
-        end: { date: nextDay(start), time: MIDNIGHT },
+        startTime: new Date(end - DAY_MS).toISOString(),
+        endTime: new Date(end).toISOString(),
       },
-      windowSizeDays: 1,
+      windowSize: `${DAY_MS / 1000}s`,
     }),
   });
   if (!response.ok) throw new Error(`Google Health steps: HTTP ${response.status}`);
   const body = (await response.json()) as {
     rollupDataPoints?: { steps?: { countSum?: string } }[];
   };
-  // With no data for the day, the point has no `steps` field.
-  return Number(body.rollupDataPoints?.[0]?.steps?.countSum ?? 0);
+  // When the band was off my wrist all the time, the point has no `steps` field.
+  return (body.rollupDataPoints ?? []).reduce(
+    (sum, point) => sum + Number(point.steps?.countSum ?? 0),
+    0,
+  );
 }

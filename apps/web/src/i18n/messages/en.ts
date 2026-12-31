@@ -14,7 +14,7 @@ const en = {
     song: {
       label: "My music",
       now: "Listening now",
-      last: "Last played {time}",
+      last: "Last played, {time}",
       lastNoTime: "Last played",
       paused: "Paused",
       open: "Open in Spotify",
@@ -29,9 +29,9 @@ const en = {
     },
     steps: {
       label: "My steps",
-      today: "Steps today",
+      lastDay: "Steps in the last 24 hours",
       count: "{count} steps",
-      source: "Since midnight in Buenos Aires, on my Fitbit",
+      source: "From my fitness tracker",
     },
   },
   nav: {
