@@ -20,8 +20,9 @@ const sans = TikTok_Sans({
   adjustFontFallback: false,
 });
 
-export const dynamicParams = false;
-
+// No `dynamicParams = false` here: Next applies it to every route under this layout, and then a
+// recipe added after the build is a 404. The proxy sends only `en` and `es` to `[locale]`, and the
+// layout calls notFound() for any other value.
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
