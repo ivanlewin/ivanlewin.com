@@ -57,3 +57,17 @@ html[data-texture="off"] {
 html[data-texture="off"] body::after {
   display: none;
 }
+
+/*
+ * The song card's crossfade when Spotify brings news (now-playing.tsx). Slower and softer than the
+ * other motion (DESIGN.md: 200 ms), because the card changes without a click and should not flash.
+ * The old and new pictures take the group's duration.
+ */
+::view-transition-group(now-playing) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(now-playing),
+::view-transition-new(now-playing) {
+  animation-timing-function: ease-in-out;
+}

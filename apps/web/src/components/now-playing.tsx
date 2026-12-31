@@ -11,6 +11,12 @@ import { ArrowUpRight, Music } from "@ivanlewin/ui/icons";
 /** The section asks for the song again this often while the page is visible. */
 const REFRESH_EVERY_MS = 60 * 1000;
 
+/**
+ * The first request waits this long after the page shows. A change at once looks like the page
+ * correcting itself while it loads; a change a moment later reads as news.
+ */
+const FIRST_REFRESH_AFTER_MS = 1500;
+
 const UNITS = [
   ["day", 86_400],
   ["hour", 3600],
@@ -113,10 +119,12 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     }
   });
   useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- the state changes after the fetch, not at once
-    void load();
+    const first = setTimeout(() => void load(), FIRST_REFRESH_AFTER_MS);
     const timer = setInterval(() => void load(), REFRESH_EVERY_MS);
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(first);
+      clearInterval(timer);
+    };
   }, []);
 
   const kind = kindOf(song, live);
