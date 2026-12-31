@@ -29,10 +29,10 @@ const es: Messages = {
       liked: "Me gustó",
       open: "Abrir en Letterboxd",
     },
-    steps: {
-      label: "Mis pasos",
+    activity: {
+      label: "Mi actividad",
       lastDay: "Actividad en las últimas 24 horas",
-      count: "{count} pasos",
+      steps: "{count} pasos",
       source: "Según mi pulsera de actividad",
     },
   },

@@ -27,10 +27,10 @@ const en = {
       liked: "Liked",
       open: "Open on Letterboxd",
     },
-    steps: {
-      label: "My steps",
+    activity: {
+      label: "My activity",
       lastDay: "Activity in the last 24 hours",
-      count: "{count} steps",
+      steps: "{count} steps",
       source: "From my fitness tracker",
     },
   },

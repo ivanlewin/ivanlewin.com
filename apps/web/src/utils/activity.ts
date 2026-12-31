@@ -4,7 +4,7 @@ import { neon } from "@neondatabase/serverless";
 
 import { databaseUrl, googleHealthClient } from "@/config/server";
 
-// My steps in the last 24 hours, from my Fitbit Air through the Google Health API. Google gives them only to a
+// My steps and distance in the last 24 hours, from my Fitbit Air through the Google Health API. Google gives them only to a
 // client I signed in to, so `pnpm google-health:auth` signs in once and keeps the refresh token in
 // Postgres (table google_health_auth), as the Spotify song does. The number grows each time the
 // band syncs with the Google Health app on my phone.
@@ -49,17 +49,28 @@ async function accessToken(): Promise<string> {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** The steps I took in the last 24 hours. 0 when the band has no data for them. */
-export async function getStepsLastDay(): Promise<number> {
-  // To the minute: Google keeps steps by the minute.
+/** What the home page shows of my last 24 hours. */
+export type Activity = {
+  steps: number;
+  /** In meters. */
+  distance: number;
+};
+
+type Rollup = {
+  rollupDataPoints?: {
+    steps?: { countSum?: string };
+    distance?: { millimetersSum?: string };
+  }[];
+};
+
+/** The sum of `type` in the last 24 hours, as one rolled-up window. */
+async function lastDay(type: "steps" | "distance", token: string): Promise<Rollup> {
+  // To the minute: Google keeps steps and distance by the minute.
   const end = Math.floor(Date.now() / 60_000) * 60_000;
   // The range is closed-open, and one window of 24 hours covers it.
-  const response = await fetch(`${API}/dataTypes/steps/dataPoints:rollUp`, {
+  const response = await fetch(`${API}/dataTypes/${type}/dataPoints:rollUp`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${await accessToken()}`,
-      "Content-Type": "application/json",
-    },
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       range: {
         startTime: new Date(end - DAY_MS).toISOString(),
@@ -68,13 +79,32 @@ export async function getStepsLastDay(): Promise<number> {
       windowSize: `${DAY_MS / 1000}s`,
     }),
   });
-  if (!response.ok) throw new Error(`Google Health steps: HTTP ${response.status}`);
-  const body = (await response.json()) as {
-    rollupDataPoints?: { steps?: { countSum?: string } }[];
-  };
-  // When the band was off my wrist all the time, the point has no `steps` field.
-  return (body.rollupDataPoints ?? []).reduce(
-    (sum, point) => sum + Number(point.steps?.countSum ?? 0),
+  if (!response.ok) throw new Error(`Google Health ${type}: HTTP ${response.status}`);
+  return (await response.json()) as Rollup;
+}
+
+type Point = NonNullable<Rollup["rollupDataPoints"]>[number];
+
+/** The sum of one value over the points of `rollup`. */
+function sum(rollup: Rollup, value: (point: Point) => string | undefined): number {
+  return (rollup.rollupDataPoints ?? []).reduce(
+    (total, point) => total + Number(value(point) ?? 0),
     0,
   );
+}
+
+/**
+ * My steps and distance in the last 24 hours. When the band was off my wrist all the time, a point
+ * has no value field, so the sum is 0.
+ */
+export async function getActivityLastDay(): Promise<Activity> {
+  const token = await accessToken();
+  const [steps, distance] = await Promise.all([
+    lastDay("steps", token),
+    lastDay("distance", token),
+  ]);
+  return {
+    steps: sum(steps, (point) => point.steps?.countSum),
+    distance: sum(distance, (point) => point.distance?.millimetersSum) / 1000,
+  };
 }
