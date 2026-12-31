@@ -1,19 +1,14 @@
 import { LocaleLink } from "@/i18n/link";
 import { buttonVariants } from "@ivanlewin/ui/button";
-import { GitHub, LinkedIn, XLogo } from "@ivanlewin/ui/icons";
 
 import { PreferencesMenu } from "./preferences-menu";
 import { SiteNav, SiteNavMenu } from "./site-nav";
-
-const PROFILES = [
-  { href: "https://github.com/ivanlewin", label: "GitHub", Icon: GitHub },
-  { href: "https://www.linkedin.com/in/ivanlewin", label: "LinkedIn", Icon: LinkedIn },
-  { href: "https://x.com/ivanlewin", label: "X", Icon: XLogo },
-];
+import { PROFILES } from "./site-profiles";
 
 /**
  * My name (the way home) and the pages; then my profiles, a bar, the preferences gear, and on
- * narrow screens the pages' menu.
+ * narrow screens the pages' menu. On a phone the profiles move into that menu, so that the row fits
+ * at 320 px also with a larger text size.
  */
 export function SiteHeader() {
   return (
@@ -31,12 +26,12 @@ export function SiteHeader() {
             rel="noopener noreferrer"
             title={label}
             aria-label={label}
-            className={buttonVariants({ variant: "muted", size: "icon-sm" })}
+            className={`${buttonVariants({ variant: "muted", size: "icon-sm" })} max-sm:hidden`}
           >
             <Icon />
           </a>
         ))}
-        <span aria-hidden="true" className="mx-1.5 h-4 w-px bg-border" />
+        <span aria-hidden="true" className="mx-1.5 h-4 w-px bg-border max-sm:hidden" />
         <PreferencesMenu />
         <SiteNavMenu />
       </div>
