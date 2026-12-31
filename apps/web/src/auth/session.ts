@@ -73,9 +73,20 @@ export async function endSession(): Promise<void> {
   store.delete(SESSION_COOKIE);
 }
 
-/** A path on this site, safe to redirect to after sign-in. Not `//other.site` or a full URL. */
+/**
+ * A path on this site, safe to redirect to after sign-in. Not `//other.site` or a full URL.
+ *
+ * The URL parser decides, not a check of the first characters: browsers remove tabs and line
+ * breaks and read `\` as `/`, so `/<tab>/other.site` and `/\other.site` go to another site. The
+ * value is parsed against a placeholder origin, and only a result on that origin is kept. The
+ * parser can also make a path that starts with `//` (`/.//other.site`), so the result is checked
+ * the same way again.
+ */
 export function safeNext(value: unknown): string {
-  if (typeof value !== "string" || value.length > 500) return "/";
-  if (!value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return "/";
-  return value;
+  if (typeof value !== "string" || value.length > 500 || !value.startsWith("/")) return "/";
+  const base = "https://next.invalid";
+  const url = new URL(value, base);
+  if (url.origin !== base) return "/";
+  const path = `${url.pathname}${url.search}${url.hash}`;
+  return new URL(path, base).origin === base ? path : "/";
 }
