@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ToolPage } from "@/components/tool-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 
 import "../colectivos.css";
@@ -20,7 +20,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { about } = (await getMessages(locale)).colectivos;
-  return { title: about.metaTitle, description: about.description };
+  return {
+    title: about.metaTitle,
+    description: about.description,
+    alternates: pageAlternates("/tools/colectivos/about", locale),
+  };
 }
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/tools/colectivos/about">) {

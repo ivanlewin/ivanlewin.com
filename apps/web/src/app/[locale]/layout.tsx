@@ -7,7 +7,7 @@ import { PreferenceScripts } from "@/components/preference-scripts";
 import { SiteHeader } from "@/components/site-header";
 import { PreferencesSync } from "@/components/texture";
 import { I18nProvider } from "@/i18n/client";
-import { LOCALES, isLocale, localizedPath } from "@/i18n/config";
+import { LOCALES, isLocale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 
 import "../globals.css";
@@ -43,9 +43,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: messages.meta.title, template: `%s · ${messages.meta.title}` },
     description: messages.meta.description,
     icons: { icon: "/favicon.ico" },
-    alternates: {
-      languages: Object.fromEntries(LOCALES.map((l) => [l, localizedPath("/", l)])),
-    },
+    // No `alternates` here: each page sets its own (pageAlternates).
   };
 }
 

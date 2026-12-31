@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getUser } from "@/auth/session";
 import { SignedInAs, SignInPrompt } from "@/components/account";
 import { ToolPage } from "@/components/tool-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 
 import { ReadingList } from "./reading-list";
@@ -16,7 +16,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { readinglist } = await getMessages(locale);
-  return { title: readinglist.title, description: readinglist.summary };
+  return {
+    title: readinglist.title,
+    description: readinglist.summary,
+    alternates: pageAlternates("/readinglist", locale),
+  };
 }
 
 export default async function ReadingListPage({ params }: PageProps<"/[locale]/readinglist">) {

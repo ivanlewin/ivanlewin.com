@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 export const LOCALES = ["en", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
@@ -15,6 +17,24 @@ export function isLocale(value: unknown): value is Locale {
 export function localizedPath(pathname: string, locale: Locale): string {
   if (locale === DEFAULT_LOCALE) return pathname;
   return pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
+}
+
+/**
+ * A page's canonical URL and its URL in each language, for `alternates` in its metadata. Each page
+ * sets its own: a layout's `alternates` would give every page under it the layout's links.
+ * `pathname` has no locale prefix.
+ */
+export function pageAlternates(
+  pathname: string,
+  locale: Locale,
+): NonNullable<Metadata["alternates"]> {
+  return {
+    canonical: localizedPath(pathname, locale),
+    languages: {
+      ...Object.fromEntries(LOCALES.map((l) => [l, localizedPath(pathname, l)])),
+      "x-default": localizedPath(pathname, DEFAULT_LOCALE),
+    },
+  };
 }
 
 /** Removes the locale prefix: `/es/tools` → `/tools`. */

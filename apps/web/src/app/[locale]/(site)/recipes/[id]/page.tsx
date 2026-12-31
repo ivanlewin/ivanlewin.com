@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 
 import { getRecipe, getRecipeIds } from "../recipes";
 import { RecipeView } from "./recipe-view";
@@ -21,7 +21,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const recipe = await getRecipe(id, locale);
   if (!recipe) return {};
-  return { title: recipe.title, description: recipe.summary };
+  return {
+    title: recipe.title,
+    description: recipe.summary,
+    alternates: pageAlternates(`/recipes/${id}`, locale),
+  };
 }
 
 export default async function RecipePage({ params }: PageProps<"/[locale]/recipes/[id]">) {

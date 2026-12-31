@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { LinkCards } from "@/components/link-cards";
 import { ToolPage } from "@/components/tool-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { GITHUB_TOOLS, TOOLS, type GitHubTool } from "@/tools";
 import { GitHub } from "@ivanlewin/ui/icons";
@@ -14,7 +14,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { tools } = await getMessages(locale);
-  return { title: tools.title, description: tools.description };
+  return {
+    title: tools.title,
+    description: tools.description,
+    alternates: pageAlternates("/tools", locale),
+  };
 }
 
 export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">) {

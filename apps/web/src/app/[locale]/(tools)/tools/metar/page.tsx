@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ToolPage } from "@/components/tool-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { formatRich } from "@/i18n/format";
 import { getMessages } from "@/i18n/messages";
 
@@ -23,7 +23,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { metar } = await getMessages(locale);
-  return { title: metar.title, description: metar.summary };
+  return {
+    title: metar.title,
+    description: metar.summary,
+    alternates: pageAlternates("/tools/metar", locale),
+  };
 }
 
 export default async function MetarPage({ params }: PageProps<"/[locale]/tools/metar">) {

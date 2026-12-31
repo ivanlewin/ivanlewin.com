@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { isLocale, localizedPath } from "@/i18n/config";
+import { isLocale, localizedPath, pageAlternates } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { CompanyLogo } from "@/components/company-logo";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
@@ -26,6 +26,7 @@ export async function generateMetadata({
     description: `${resume.person.role}. ${resume.summary}`,
     // The same resume as files, for readers that are not people.
     alternates: {
+      ...pageAlternates("/about", locale),
       types: {
         "application/pdf": localizedPath("/about/pdf", locale),
         "text/markdown": localizedPath("/about/markdown", locale),

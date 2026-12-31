@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ToolPage } from "@/components/tool-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { format, formatRich } from "@/i18n/format";
 import { getMessages } from "@/i18n/messages";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: recipes.title,
     description: format(recipes.description, { site: CHU_SITE.name }),
+    alternates: pageAlternates("/recipes", locale),
   };
 }
 

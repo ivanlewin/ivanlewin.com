@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { getUser } from "@/auth/session";
 import { ToolPage } from "@/components/tool-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 
 import { getBallot } from "../store";
@@ -16,7 +16,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { oscars } = await getMessages(locale);
-  return { title: oscars.compare.title, description: oscars.shareHint };
+  return {
+    title: oscars.compare.title,
+    description: oscars.shareHint,
+    alternates: pageAlternates("/oscars/compare", locale),
+  };
 }
 
 export default async function ComparePage({ params }: PageProps<"/[locale]/oscars/compare">) {

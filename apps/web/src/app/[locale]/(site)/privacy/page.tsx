@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { LegalPage } from "@/components/legal-page";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 
 import { PrivacyEn } from "./article-en";
@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { title, description } = (await getMessages(locale)).legal.privacy;
-  return { title, description };
+  return { title, description, alternates: pageAlternates("/privacy", locale) };
 }
 
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/privacy">) {

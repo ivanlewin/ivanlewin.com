@@ -6,7 +6,7 @@ import { LinkCards } from "@/components/link-cards";
 import { SITE_PAGES, type SitePage } from "@/components/site-pages";
 import { ToolPage } from "@/components/tool-page";
 import { formatRich } from "@/i18n/format";
-import { isLocale } from "@/i18n/config";
+import { isLocale, pageAlternates } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { ExternalLink } from "@ivanlewin/ui/external-link";
 
@@ -15,6 +15,12 @@ import { ExternalLink } from "@ivanlewin/ui/external-link";
  * rebuilt at most once a minute. The browser then asks for a newer song (spotify-song.tsx).
  */
 export const revalidate = 60;
+
+export async function generateMetadata({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return { alternates: pageAlternates("/", locale) };
+}
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
