@@ -3,6 +3,7 @@ import type { Messages } from "./en";
 import { authEs } from "./auth";
 import { colectivosEs } from "./colectivos";
 import { enviosEs } from "./envios";
+import { toolsEs } from "./tools";
 
 const es: Messages = {
   meta: {
@@ -59,11 +60,7 @@ const es: Messages = {
     title: "Esta página no existe",
     home: "Ir al inicio",
   },
-  tools: {
-    title: "Herramientas",
-    description: "Herramientas chicas que hice para uso propio.",
-    summary: "Herramientas chicas que hacen una tarea cada una.",
-  },
+  tools: toolsEs,
   speedometer: {
     title: "Velocímetro",
     summary: "Tu velocidad según el GPS del dispositivo.",

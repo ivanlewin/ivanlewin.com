@@ -1,6 +1,7 @@
 import { authEn } from "./auth";
 import { colectivosEn } from "./colectivos";
 import { enviosEn } from "./envios";
+import { toolsEn } from "./tools";
 
 const en = {
   meta: {
@@ -57,11 +58,7 @@ const en = {
     title: "This page doesn't exist",
     home: "Go to the home page",
   },
-  tools: {
-    title: "Tools",
-    description: "Small tools I built for my own use.",
-    summary: "Small tools that each do one task.",
-  },
+  tools: toolsEn,
   speedometer: {
     title: "Speedometer",
     summary: "Your speed from the device's GPS.",
