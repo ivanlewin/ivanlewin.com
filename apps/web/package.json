@@ -20,7 +20,7 @@
     "@neondatabase/serverless": "1.2.2",
     "@react-pdf/renderer": "4.9.2",
     "@vercel/analytics": "catalog:",
-    "maplibre-gl": "6.22.0",
+    "maplibre-gl": "6.23.1",
     "next": "catalog:",
     "qrcode": "1.5.4",
     "react": "catalog:",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@ivanlewin/config": "workspace:*",
-    "@maplibre/maplibre-gl-style-spec": "27.6.0",
+    "@maplibre/maplibre-gl-style-spec": "27.7.0",
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",
     "@types/qrcode": "1.5.6",

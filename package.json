@@ -12,8 +12,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm build"
   },
   "devDependencies": {
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "turbo": "2.11.17",
     "typescript": "catalog:"
   },
