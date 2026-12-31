@@ -55,7 +55,7 @@ export default async function RecipePage({ params }: PageProps<"/[locale]/recipe
         type="application/ld+json"
         // oxlint-disable-next-line react/no-danger -- JSON we build, with "<" escaped
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structured).replaceAll("<", String.raw`<`),
+          __html: JSON.stringify(structured).replaceAll("<", String.raw`\u003c`),
         }}
       />
       <RecipeView key={recipe.id} recipe={recipe} />
