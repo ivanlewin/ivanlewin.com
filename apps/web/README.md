@@ -14,8 +14,8 @@ loads a whole page). The Vercel project's other domains (www.ivanlewin.com, ivan
 ivanlewin.com.
 
 - `src/app/[locale]/layout.tsx` has the header, so it stays in place on every navigation.
-  `(site)/`: the pages that scroll. `(tools)/tools/<tool>/`: the tools; each tool's `layout.tsx`
-  has its `<main>` (the bus map's page has its own, as it fills the window).
+  `(site)/`: the pages that scroll, the tools too; its `layout.tsx` has their `<main>`.
+  `(map)/tools/colectivos/`: the bus map, which fills the window, so its pages draw their own `<main>`.
   `src/app/api/spotify`: the Spotify route handler.
 - `/recipes`: the recipe library. Recipes are JSON documents in Neon Postgres (`DATABASE_URL`, see
   `.env.example`); `pnpm --filter web db:seed` loads `data/recipes.json`. The pages are built ahead
@@ -58,7 +58,7 @@ ivanlewin.com.
 - Next to the song, the home page shows the last film in my Letterboxd diary, from the profile's
   public RSS feed (`utils/letterboxd.ts`; Letterboxd has no public API). The feed is kept for a minute, as is the page.
 - `/tools`: the list of tools, a card for each. To add a tool, create
-  `(tools)/tools/<name>/page.tsx` and a `layout.tsx` like the others, add the name to
+  `(site)/tools/<name>/page.tsx`, add the name to
   `src/tools.ts`, and give it `title` and `summary` messages.
 - `src/i18n/`: locales and typed messages. `messages/en.ts` is the source; `es.ts` must match its shape.
 - `src/components/`: the site's own components (header, page frame, link cards). The header
