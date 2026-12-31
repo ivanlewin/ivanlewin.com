@@ -23,9 +23,9 @@ const UNITS = [
   ["minute", 60],
 ] as const;
 
-/** "3 minutes ago", in the page's language. */
-function ago(date: string, locale: string): string {
-  const seconds = (new Date(date).getTime() - Date.now()) / 1000;
+/** "3 minutes ago" at the time `now`, in the page's language. */
+function ago(date: string, locale: string, now: number): string {
+  const seconds = (new Date(date).getTime() - now) / 1000;
   const formatter = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
   for (const [unit, size] of UNITS) {
     if (Math.abs(seconds) >= size) return formatter.format(Math.round(seconds / size), unit);
@@ -105,6 +105,12 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
    * it never says "now".
    */
   const [live, setLive] = useState(false);
+  /**
+   * The time that "3 minutes ago" counts from. It is state, and not Date.now() during render: the
+   * React Compiler keeps a render's result while its inputs stay the same, so the text would stop
+   * at its first value. Each refresh moves it on.
+   */
+  const [now, setNow] = useState(() => Date.now());
 
   const load = useEffectEvent(async () => {
     if (document.visibilityState !== "visible") return;
@@ -124,8 +130,12 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     }
   });
   useEffect(() => {
-    const first = setTimeout(() => void load(), FIRST_REFRESH_AFTER_MS);
-    const timer = setInterval(() => void load(), REFRESH_EVERY_MS);
+    const refresh = () => {
+      setNow(Date.now());
+      void load();
+    };
+    const first = setTimeout(refresh, FIRST_REFRESH_AFTER_MS);
+    const timer = setInterval(refresh, REFRESH_EVERY_MS);
     return () => {
       clearTimeout(first);
       clearInterval(timer);
@@ -157,7 +167,7 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     status = formatRich(text.last, {
       time: (
         <time dateTime={song.playedAt} suppressHydrationWarning>
-          {ago(song.playedAt, locale)}
+          {ago(song.playedAt, locale, now)}
         </time>
       ),
     });
