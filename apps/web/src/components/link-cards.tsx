@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { LocaleLink } from "@/i18n/link";
 import { ArrowRight, ArrowUpRight } from "@ivanlewin/ui/icons";
 
@@ -9,11 +11,19 @@ const iconClass =
 /**
  * A list of pages, one card each, as on /tools. The whole card is the link. An `external` card
  * links to another site (a full URL), opens in a new tab and has an arrow up and to the right.
+ * `icon` shows that site's mark next to the arrow, and `label` names it for screen readers.
  */
 export function LinkCards({
   items,
 }: {
-  items: { href: string; title: string; summary: string; external?: boolean }[];
+  items: {
+    href: string;
+    title: string;
+    summary: string;
+    external?: boolean;
+    icon?: ReactNode;
+    label?: string;
+  }[];
 }) {
   return (
     <ul className="flex flex-col gap-3">
@@ -29,7 +39,11 @@ export function LinkCards({
             {item.external ? (
               <a href={item.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
                 {content}
-                <ArrowUpRight className={iconClass} />
+                {item.label ? <span className="sr-only">{item.label}</span> : null}
+                <span className="flex shrink-0 items-center gap-2 text-muted-foreground transition-colors duration-hover group-hover:text-foreground">
+                  {item.icon}
+                  <ArrowUpRight className="size-4" />
+                </span>
               </a>
             ) : (
               <LocaleLink href={item.href} className={cardClass}>

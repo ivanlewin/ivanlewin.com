@@ -4,7 +4,7 @@ export const toolsEn = {
   title: "Tools",
   description: "Things I built because I needed them.",
   summary: "Things I built because I needed them.",
-  github: "Open source apps",
+  github: "Open source, on GitHub. Opens in a new tab.",
   apps: {
     tether: {
       title: "Tether",
@@ -28,7 +28,7 @@ export const toolsEs: typeof toolsEn = {
   title: "Herramientas",
   description: "Cosas que hice porque las necesitaba.",
   summary: "Cosas que hice porque las necesitaba.",
-  github: "Apps de código abierto",
+  github: "Código abierto, en GitHub. Se abre en una pestaña nueva.",
   apps: {
     tether: {
       title: "Tether",

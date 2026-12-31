@@ -6,6 +6,7 @@ import { ToolPage } from "@/components/tool-page";
 import { isLocale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import { GITHUB_TOOLS, TOOLS, type GitHubTool } from "@/tools";
+import { GitHub } from "@ivanlewin/ui/icons";
 
 export async function generateMetadata({
   params,
@@ -30,14 +31,13 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
     title: messages.tools.apps[app].title,
     summary: messages.tools.apps[app].summary,
     external: true,
+    icon: <GitHub className="size-4" />,
+    label: messages.tools.github,
   }));
   return (
     <ToolPage title={messages.tools.title} description={<p>{messages.tools.description}</p>}>
-      <LinkCards items={tools} />
-      <section className="flex flex-col gap-3">
-        <h2 className="text-sm text-muted-foreground">{messages.tools.github}</h2>
-        <LinkCards items={apps} />
-      </section>
+      {/* One list: the GitHub mark and the arrow up and to the right mark the apps on GitHub. */}
+      <LinkCards items={[...tools, ...apps]} />
     </ToolPage>
   );
 }
