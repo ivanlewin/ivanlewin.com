@@ -1,6 +1,7 @@
 import { authEn } from "./auth";
 import { colectivosEn } from "./colectivos";
 import { enviosEn } from "./envios";
+import { legalEn } from "./legal";
 import { toolsEn } from "./tools";
 
 const en = {
@@ -60,6 +61,7 @@ const en = {
   preferences: {
     label: "Preferences",
   },
+  legal: legalEn,
   notFound: {
     title: "This page doesn't exist",
     home: "Go to the home page",

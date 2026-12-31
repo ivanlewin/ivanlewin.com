@@ -3,6 +3,7 @@ import type { Messages } from "./en";
 import { authEs } from "./auth";
 import { colectivosEs } from "./colectivos";
 import { enviosEs } from "./envios";
+import { legalEs } from "./legal";
 import { toolsEs } from "./tools";
 
 const es: Messages = {
@@ -62,6 +63,7 @@ const es: Messages = {
   preferences: {
     label: "Preferencias",
   },
+  legal: legalEs,
   notFound: {
     title: "Esta página no existe",
     home: "Ir al inicio",
