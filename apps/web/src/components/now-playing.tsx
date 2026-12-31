@@ -6,6 +6,7 @@ import { useLocale, useMessages } from "@/i18n/client";
 import { formatRich } from "@/i18n/format";
 import type { Song } from "@/utils/spotify";
 import { ArrowUpRight, Music } from "@ivanlewin/ui/icons";
+import { cx } from "@ivanlewin/ui/utils";
 
 /** The section asks for the song again this often while the page is visible. */
 const REFRESH_EVERY_MS = 60 * 1000;
@@ -84,6 +85,23 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
     return () => clearInterval(timer);
   }, []);
 
+  // Which heading shows. Until the answer is known to be recent, a playing or paused song is only
+  // "last played".
+  let kind: "none" | "last" | "lastNoTime" | "now" | "paused" = "none";
+  if (song) {
+    if (song.playedAt) kind = "last";
+    else if (live) kind = song.playing ? "now" : "paused";
+    else kind = "lastNoTime";
+  }
+  // The heading fades in when it changes after the first paint ("Last played" to "Listening now"),
+  // never on the first paint (DESIGN.md: nothing animates on cold load).
+  const [shownKind, setShownKind] = useState(kind);
+  const [changed, setChanged] = useState(false);
+  if (kind !== shownKind) {
+    setShownKind(kind);
+    setChanged(true);
+  }
+
   // No song in the page's HTML (Spotify failed while the page was made): an empty frame of the
   // card's size holds its place until the first answer, so the cards after it don't move.
   if (!song && !live) {
@@ -96,7 +114,6 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
   }
   if (!song) return null;
 
-  // Until the answer is known to be recent, a playing or paused song is only "last played".
   let status: ReactNode = text.lastNoTime;
   if (song.playedAt) {
     // The time is relative to now. The script corrects the HTML's time before the first paint, and
@@ -108,20 +125,21 @@ export function NowPlaying({ initial }: { initial: Song | null }) {
         </time>
       ),
     });
-  } else if (live) status = song.playing ? text.now : text.paused;
+  } else if (kind === "now") status = text.now;
+  else if (kind === "paused") status = text.paused;
 
   return (
     <section aria-label={text.label} className="flex flex-col gap-3">
-      <h2 className="flex items-center gap-2 text-sm text-muted-foreground">
-        {song.playing && live ? (
-          <span aria-hidden className="size-2 rounded-full bg-success" />
-        ) : null}
-        <span>
-          {status}
-          {song.playedAt && !hydrated ? (
-            // oxlint-disable-next-line react/no-danger -- a fixed script we own, never user input
-            <script dangerouslySetInnerHTML={{ __html: agoScript(locale) }} />
-          ) : null}
+      <h2 className="text-sm text-muted-foreground">
+        <span key={kind} className={cx("flex items-center gap-2", changed && "animate-enter")}>
+          {kind === "now" ? <span aria-hidden className="size-2 rounded-full bg-success" /> : null}
+          <span>
+            {status}
+            {song.playedAt && !hydrated ? (
+              // oxlint-disable-next-line react/no-danger -- a fixed script we own, never user input
+              <script dangerouslySetInnerHTML={{ __html: agoScript(locale) }} />
+            ) : null}
+          </span>
         </span>
       </h2>
       <a
