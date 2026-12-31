@@ -29,7 +29,7 @@ const en = {
     },
     steps: {
       label: "My steps",
-      lastDay: "Steps in the last 24 hours",
+      lastDay: "Activity in the last 24 hours",
       count: "{count} steps",
       source: "From my fitness tracker",
     },

@@ -31,7 +31,7 @@ const es: Messages = {
     },
     steps: {
       label: "Mis pasos",
-      lastDay: "Pasos en las últimas 24 horas",
+      lastDay: "Actividad en las últimas 24 horas",
       count: "{count} pasos",
       source: "Según mi pulsera de actividad",
     },
